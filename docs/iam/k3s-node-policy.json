@@ -1,0 +1,64 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOwnAppSecretsOnly",
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": [
+        "arn:aws:secretsmanager:us-east-1:ACCOUNT_ID:secret:ci-aibol-amantai-2384/app/secret_key-*",
+        "arn:aws:secretsmanager:us-east-1:ACCOUNT_ID:secret:ci-aibol-amantai-2384/db/app_rw-*",
+        "arn:aws:secretsmanager:us-east-1:ACCOUNT_ID:secret:ci-aibol-amantai-2384/k3s/token-*"
+      ]
+    },
+    {
+      "Sid": "DecryptOnlyThroughSecretsManagerAndS3",
+      "Effect": "Allow",
+      "Action": ["kms:Decrypt", "kms:GenerateDataKey"],
+      "Resource": "arn:aws:kms:us-east-1:ACCOUNT_ID:key/KMS_KEY_ID",
+      "Condition": {
+        "StringEquals": {
+          "kms:ViaService": ["secretsmanager.us-east-1.amazonaws.com", "s3.us-east-1.amazonaws.com"]
+        }
+      }
+    },
+    {
+      "Sid": "ReadWriteOwnAttachmentPrefix",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": "arn:aws:s3:::ci-aibol-amantai-2384-files/items/*"
+    },
+    {
+      "Sid": "HeadBucketForReadiness",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::ci-aibol-amantai-2384-files",
+      "Condition": { "StringLike": { "s3:prefix": ["items/*", ""] } }
+    },
+    {
+      "Sid": "EcrLoginIsAccountWide",
+      "Effect": "Allow",
+      "Action": "ecr:GetAuthorizationToken",
+      "Resource": "*"
+    },
+    {
+      "Sid": "PullOwnImageOnly",
+      "Effect": "Allow",
+      "Action": ["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer", "ecr:BatchCheckLayerAvailability"],
+      "Resource": "arn:aws:ecr:us-east-1:ACCOUNT_ID:repository/ci-aibol-amantai-2384-app"
+    },
+    {
+      "Sid": "ShipOwnLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents", "logs:DescribeLogStreams"],
+      "Resource": "arn:aws:logs:us-east-1:ACCOUNT_ID:log-group:/ci-aibol-amantai-2384/*"
+    },
+    {
+      "Sid": "PublishOwnMetrics",
+      "Effect": "Allow",
+      "Action": "cloudwatch:PutMetricData",
+      "Resource": "*",
+      "Condition": { "StringEquals": { "cloudwatch:namespace": "ci-aibol-amantai-2384" } }
+    }
+  ]
+}

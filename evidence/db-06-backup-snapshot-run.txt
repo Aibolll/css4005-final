@@ -1,0 +1,21 @@
+NEXT                         LEFT LAST                             PASSED UNIT               ACTIVATES
+Wed 2026-12-09 17:00:03 UTC 11min Wed 2026-12-09 16:45:35 UTC 3min 8s ago pg-backup.timer    pg-backup.service
+Wed 2026-12-09 17:00:29 UTC 11min Wed 2026-12-09 16:45:35 UTC 3min 8s ago ebs-snapshot.timer ebs-snapshot.service
+
+2 timers listed.
+Pass --all to see loaded but inactive timers, too.
+
+Finished ebs-snapshot.service - EBS snapshot of the PostgreSQL data disk + 14-day retention.
+ebs-snapshot.service: Consumed 4.200s CPU time.
+Starting pg-backup.service - Logical backup of PostgreSQL to S3 (pg_dump)...
+Starting ebs-snapshot.service - EBS snapshot of the PostgreSQL data disk + 14-day retention...
+pg-backup: OK s3://ci-aibol-amantai-2384-files/backups/campus/campus-20261209T164838Z.dump size=5038B took=3s
+pg-backup.service: Deactivated successfully.
+Finished pg-backup.service - Logical backup of PostgreSQL to S3 (pg_dump).
+pg-backup.service: Consumed 2.705s CPU time.
+ebs-snapshot: created snap-060af74b267fc5064 of vol-022ced103df8299eb
+ebs-snapshot.service: Deactivated successfully.
+Finished ebs-snapshot.service - EBS snapshot of the PostgreSQL data disk + 14-day retention.
+ebs-snapshot.service: Consumed 3.996s CPU time.
+
+--- status: Success

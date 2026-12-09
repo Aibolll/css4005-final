@@ -1,0 +1,61 @@
+################ app_rw ################
+ current_user | inet_server_addr 
+--------------+------------------
+ app_rw       | 127.0.0.1
+(1 row)
+
+-- ALLOWED: INSERT + SELECT
+ id |    title     
+----+--------------
+  1 | Demo startup
+(1 row)
+
+INSERT 0 1
+-- DENIED: CREATE TABLE (app_rw has no DDL rights)
+-- DENIED: DROP TABLE items (only the owner admin may)
+################ app_ro ################
+ current_user 
+--------------
+ app_ro
+(1 row)
+
+-- ALLOWED: SELECT
+ startups 
+----------
+        1
+(1 row)
+
+-- DENIED: INSERT (default read-only transaction)
+-- DENIED: INSERT even in an explicit READ WRITE transaction (no INSERT privilege)
+BEGIN
+ROLLBACK
+################ password policy (credcheck) ################
+SET
+ credcheck.password_min_length 
+-------------------------------
+ 13
+(1 row)
+
+ credcheck.password_min_special 
+--------------------------------
+ 0
+(1 row)
+
+-- REJECTED: 9 characters (min 13)
+-- REJECTED: 12 characters, one below the minimum
+-- REJECTED: no upper-case letter
+-- ACCEPTED: 19 characters, upper/lower/digit, NO symbol (symbol not required)
+CREATE ROLE
+DROP ROLE
+
+--- stderr:
+ERROR:  permission denied for schema public
+LINE 1: CREATE TABLE hack (id int);
+                     ^
+ERROR:  must be owner of table items
+ERROR:  cannot execute INSERT in a read-only transaction
+ERROR:  permission denied for table items
+ERROR:  password length should match the configured credcheck.password_min_length (13)
+ERROR:  password length should match the configured credcheck.password_min_length (13)
+ERROR:  password does not contain the configured credcheck.password_min_upper characters (1)
+--- status: Success

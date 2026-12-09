@@ -12,7 +12,15 @@ COMMON_PASSWORDS = {
 # fmt: on
 
 
-def check_password(password: str, min_length: int = 12) -> dict:
+# Defaults = the personal variant (ci-aibol-amantai-2384): min length 13, symbol NOT required.
+# The same policy is enforced in PostgreSQL (credcheck) and tested in CI.
+DEFAULT_MIN_LENGTH = 13
+DEFAULT_REQUIRE_SYMBOL = False
+
+
+def check_password(
+    password: str, min_length: int = DEFAULT_MIN_LENGTH, require_symbol: bool = DEFAULT_REQUIRE_SYMBOL
+) -> dict:
     rules = {
         "min_length": len(password) >= min_length,
         "has_upper": any(c.isupper() for c in password),
@@ -21,4 +29,11 @@ def check_password(password: str, min_length: int = 12) -> dict:
         "has_symbol": any(c in string.punctuation for c in password),
         "not_common": password.lower() not in COMMON_PASSWORDS,
     }
-    return {"ok": all(rules.values()), "min_length": min_length, "rules": rules}
+    # has_symbol is always reported, but it only counts when the policy requires it.
+    required = [name for name in rules if name != "has_symbol" or require_symbol]
+    return {
+        "ok": all(rules[name] for name in required),
+        "min_length": min_length,
+        "require_symbol": require_symbol,
+        "rules": rules,
+    }

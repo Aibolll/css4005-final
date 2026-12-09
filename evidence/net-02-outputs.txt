@@ -1,0 +1,46 @@
+{
+  "ci-aibol-amantai-2384-app-a" = {
+    "az" = "us-east-1a"
+    "cidr" = "10.204.10.0/24"
+    "id" = "subnet-0d01753cec76769d5"
+    "tier" = "app"
+  }
+  "ci-aibol-amantai-2384-app-b" = {
+    "az" = "us-east-1b"
+    "cidr" = "10.204.11.0/24"
+    "id" = "subnet-0d6a0d60c81c16e31"
+    "tier" = "app"
+  }
+  "ci-aibol-amantai-2384-db-a" = {
+    "az" = "us-east-1a"
+    "cidr" = "10.204.20.0/24"
+    "id" = "subnet-0bf3477049e880198"
+    "tier" = "db"
+  }
+  "ci-aibol-amantai-2384-db-b" = {
+    "az" = "us-east-1b"
+    "cidr" = "10.204.21.0/24"
+    "id" = "subnet-0909b9134a8008d2d"
+    "tier" = "db"
+  }
+  "ci-aibol-amantai-2384-public-a" = {
+    "az" = "us-east-1a"
+    "cidr" = "10.204.0.0/24"
+    "id" = "subnet-0788b4b85fd01d329"
+    "tier" = "public"
+  }
+  "ci-aibol-amantai-2384-public-b" = {
+    "az" = "us-east-1b"
+    "cidr" = "10.204.1.0/24"
+    "id" = "subnet-0abe264900a728bef"
+    "tier" = "public"
+  }
+}
+{
+  "alb" = "sg-0107a6f98d99f3346"
+  "app" = "sg-0352e55f7b33248f0"
+  "db" = "sg-01e746e228fac3b08"
+}
+[
+  "184.198.42.238",
+]

@@ -1,0 +1,15 @@
+== Teardown check 2026-12-09T13:35:13Z ==
+VPCs:
+NAT gateways (not deleted):
+Elastic IPs:
+All EIPs in account:
+Tagged resources left (tagging API):
+arn:aws:ec2:us-east-1:633116844163:subnet/subnet-04c31345405edea95	arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0d7790b9c1e088c5a	arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-07075dfa5c380b486	arn:aws:ec2:us-east-1:633116844163:natgateway/nat-0506a5abb8d03fdd3	arn:aws:ec2:us-east-1:633116844163:subnet/subnet-0954f100be389d9b6	arn:aws:ec2:us-east-1:633116844163:security-group/sg-0fda57cb49c524a9e	arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-02c6ffea7586b79b4	arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-00c3c44cc70c3c0c8	arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-06f7279f20d300705	arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-00b44ab0857499d36	arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0467449ea47b5694b	arn:aws:ec2:us-east-1:633116844163:vpc-endpoint/vpce-0d39730a2fc4a5335	arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0807ee3a83f7c4fa9	arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0645b8068134e4e2c	arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0dcc1dc350f908f97	arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0f608c7cca5f36c05	arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-07266a747c44c2735	arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0d28f8fac005bf2d7	arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-03ad947e8a288a7cf	arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0940c10cb8f3b26eb	arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0499247f4bebfb12a
+== Direct EC2 API check 2026-12-09T13:35:29Z ==
+describe-subnets: []
+describe-security-groups: []
+describe-vpc-endpoints: []
+describe-route-tables: []
+describe-network-acls: []
+describe-internet-gateways: []
+describe-nat-gateways: [deleted]

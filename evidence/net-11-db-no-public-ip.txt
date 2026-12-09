@@ -1,0 +1,15 @@
+== net-11: DB and probe instances (DB has NO public IP) 2026-12-09T16:31:34Z
+-------------------------------------------------------------------------------------------------
+|                                       DescribeInstances                                       |
++------------+--------------------------------------+---------------+--------------+------------+
+|     AZ     |                Name                  |    Private    |   Public     |   Type     |
++------------+--------------------------------------+---------------+--------------+------------+
+|  us-east-1a|  ci-aibol-amantai-2384-probe-public  |  10.204.0.166 |  54.80.9.143 |  t3.micro  |
+|  us-east-1a|  ci-aibol-amantai-2384-db-primary    |  10.204.20.10 |  None        |  t3.small  |
+|  us-east-1a|  ci-aibol-amantai-2384-probe-app     |  10.204.10.61 |  None        |  t3.micro  |
+|  us-east-1b|  ci-aibol-amantai-2384-db-replica    |  10.204.21.10 |  None        |  t3.small  |
++------------+--------------------------------------+---------------+--------------+------------+
+== Internet -> NAT EIP 34.230.104.145 :5432 (the only public IP in front of the private tiers), from the student laptop
+TcpTestSucceeded = False
+== Internet -> DB private IP 10.204.20.10:5432 from the laptop (not routable from the internet)
+TcpTestSucceeded = False

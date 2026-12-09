@@ -1,0 +1,71 @@
+module.network.aws_route_table.private[0]: Creating...
+module.network.aws_route_table.private[1]: Creating...
+module.network.aws_route_table.private[1]: Creation complete after 3s [id=rtb-0b5c57188b1e4e3ef]
+module.network.aws_route_table.private[0]: Creation complete after 3s [id=rtb-0f15f06e14e036547]
+module.network.aws_route_table_association.this["public-a"]: Creating...
+module.network.aws_route_table_association.this["app-b"]: Creating...
+module.network.aws_route_table_association.this["public-b"]: Creating...
+module.network.aws_route_table_association.this["app-a"]: Creating...
+module.network.aws_route_table_association.this["db-a"]: Creating...
+module.network.aws_route_table_association.this["db-b"]: Creating...
+module.network.aws_vpc_endpoint.s3: Creating...
+module.network.aws_route_table_association.this["app-b"]: Creation complete after 1s [id=rtbassoc-0ff3302ae1f971db8]
+module.network.aws_route_table_association.this["public-b"]: Creation complete after 1s [id=rtbassoc-0a525aabb3e691949]
+module.network.aws_route_table_association.this["app-a"]: Creation complete after 1s [id=rtbassoc-00212cb02070e4f8a]
+module.network.aws_route_table_association.this["public-a"]: Creation complete after 1s [id=rtbassoc-0d4a3ea06efb8159e]
+module.network.aws_route_table_association.this["db-b"]: Creation complete after 1s [id=rtbassoc-0d1aa8cd6f698b4f2]
+module.network.aws_route_table_association.this["db-a"]: Creation complete after 1s [id=rtbassoc-01ee7fd905ab6c5c9]
+module.network.aws_vpc_endpoint.s3: Creation complete after 8s [id=vpce-0d39730a2fc4a5335]
+
+Apply complete! Resources: 9 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+nat_public_ips = [
+  "184.198.42.238",
+]
+security_group_ids = {
+  "alb" = "sg-0107a6f98d99f3346"
+  "app" = "sg-0352e55f7b33248f0"
+  "db" = "sg-01e746e228fac3b08"
+}
+subnet_plan = {
+  "ci-aibol-amantai-2384-app-a" = {
+    "az" = "us-east-1a"
+    "cidr" = "10.204.10.0/24"
+    "id" = "subnet-0d01753cec76769d5"
+    "tier" = "app"
+  }
+  "ci-aibol-amantai-2384-app-b" = {
+    "az" = "us-east-1b"
+    "cidr" = "10.204.11.0/24"
+    "id" = "subnet-0d6a0d60c81c16e31"
+    "tier" = "app"
+  }
+  "ci-aibol-amantai-2384-db-a" = {
+    "az" = "us-east-1a"
+    "cidr" = "10.204.20.0/24"
+    "id" = "subnet-0bf3477049e880198"
+    "tier" = "db"
+  }
+  "ci-aibol-amantai-2384-db-b" = {
+    "az" = "us-east-1b"
+    "cidr" = "10.204.21.0/24"
+    "id" = "subnet-0909b9134a8008d2d"
+    "tier" = "db"
+  }
+  "ci-aibol-amantai-2384-public-a" = {
+    "az" = "us-east-1a"
+    "cidr" = "10.204.0.0/24"
+    "id" = "subnet-0788b4b85fd01d329"
+    "tier" = "public"
+  }
+  "ci-aibol-amantai-2384-public-b" = {
+    "az" = "us-east-1b"
+    "cidr" = "10.204.1.0/24"
+    "id" = "subnet-0abe264900a728bef"
+    "tier" = "public"
+  }
+}
+vpc_cidr = "10.204.0.0/16"
+vpc_id = "vpc-096d8ca4c04e25aed"

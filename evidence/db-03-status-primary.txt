@@ -1,0 +1,92 @@
+== host: ip-10-204-20-10 2026-12-09T16:45:35Z
+== role: in_recovery=f (t = replica, f = primary)
+PostgreSQL 17.12 (Ubuntu 17.12-1.pgdg24.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+== data disk (separate EBS volume)
+NAME          SIZE MOUNTPOINT                   FSTYPE
+loop0        28.4M /snap/amazon-ssm-agent/13349 squashfs
+loop1          74M /snap/core22/3177            squashfs
+loop2        32.5M /snap/snapd/28332            squashfs
+nvme0n1        10G                              
+├─nvme0n1p1     9G /                            ext4
+├─nvme0n1p14    4M                              
+├─nvme0n1p15  106M /boot/efi                    vfat
+└─nvme0n1p16  913M /boot                        ext4
+nvme1n1        10G /var/lib/postgresql          ext4
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme1n1    9.8G   73M  9.2G   1% /var/lib/postgresql
+== services
+● postgresql@17-main.service - PostgreSQL Cluster 17-main
+     Loaded: loaded (/usr/lib/systemd/system/postgresql@.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-09 16:42:08 UTC; 3min 27s ago
+   Main PID: 5674 (postgres)
+      Tasks: 8 (limit: 1753)
+     Memory: 33.8M (peak: 36.3M)
+        CPU: 547ms
+     CGroup: /system.slice/system-postgresql.slice/postgresql@17-main.service
+             ├─5674 /usr/lib/postgresql/17/bin/postgres -D /var/lib/postgresql/17/main -c config_file=/etc/postgresql/17/main/postgresql.conf
+             ├─5675 "postgres: checkpointer "
+             ├─5676 "postgres: background writer "
+             ├─5678 "postgres: walwriter "
+             ├─5679 "postgres: autovacuum launcher "
+             ├─5680 "postgres: logical replication launcher "
+             ├─5866 "postgres: walsender replicator 10.204.21.10(37124) streaming 0/15001DA8"
+             └─5985 "postgres: postgres campus [local] idle in transaction"
+
+○ db-secrets.service - Fetch PostgreSQL secrets from AWS Secrets Manager (ci platform)
+     Loaded: loaded (/etc/systemd/system/db-secrets.service; enabled; preset: enabled)
+     Active: inactive (dead)
+NEXT LEFT LAST                           PASSED UNIT               ACTIVATES
+-       - Wed 2026-12-09 16:45:35 UTC 297ms ago ebs-snapshot.timer ebs-snapshot.service
+-       - Wed 2026-12-09 16:45:35 UTC 298ms ago pg-backup.timer    pg-backup.service
+
+2 timers listed.
+Pass --all to see loaded but inactive timers, too.
+== listening ports
+Netid State  Recv-Q Send-Q     Local Address:Port Peer Address:PortProcess                                   
+udp   UNCONN 0      0              127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=772,fd=5))         
+udp   UNCONN 0      0             127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=328,fd=16))
+udp   UNCONN 0      0          127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=328,fd=14))
+udp   UNCONN 0      0      10.204.20.10%ens5:68        0.0.0.0:*    users:(("systemd-network",pid=534,fd=21))
+udp   UNCONN 0      0                  [::1]:323          [::]:*    users:(("chronyd",pid=772,fd=6))         
+tcp   LISTEN 0      4096             0.0.0.0:22        0.0.0.0:*    users:(("systemd",pid=1,fd=158))         
+tcp   LISTEN 0      200         10.204.20.10:5432      0.0.0.0:*    users:(("postgres",pid=5674,fd=7))       
+tcp   LISTEN 0      4096          127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=328,fd=17))
+tcp   LISTEN 0      4096       127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=328,fd=15))
+tcp   LISTEN 0      200            127.0.0.1:5432      0.0.0.0:*    users:(("postgres",pid=5674,fd=6))       
+tcp   LISTEN 0      4096                [::]:22           [::]:*    users:(("systemd",pid=1,fd=160))         
+== secret files (expect -r-------- postgres)
+total 16
+-r-------- 1 postgres postgres 25 Dec  9 16:42 admin
+-r-------- 1 postgres postgres 25 Dec  9 16:42 app_ro
+-r-------- 1 postgres postgres 25 Dec  9 16:42 app_rw
+-r-------- 1 postgres postgres 25 Dec  9 16:42 replicator
+== replication (on the primary)
+ application_name | client_addr  |   state   | sync_state |    write_lag    |   replay_lag    
+------------------+--------------+-----------+------------+-----------------+-----------------
+ replica          | 10.204.21.10 | streaming | async      | 00:00:00.001234 | 00:00:00.003835
+(1 row)
+
+  slot_name   | active | restart_lsn 
+--------------+--------+-------------
+ replica_slot | t      | 0/1500A000
+(1 row)
+
+== replication (on the replica)
+ status | sender_host | replay_age 
+--------+-------------+------------
+(0 rows)
+
+== roles
+  rolname   | rolsuper | rolcreaterole | rolreplication | rolconnlimit 
+------------+----------+---------------+----------------+--------------
+ admin      | f        | f             | f              |           -1
+ app_rw     | f        | f             | f              |           50
+ app_ro     | f        | f             | f              |           10
+ replicator | f        | f             | t              |            5
+(4 rows)
+
+== last backups
+Starting pg-backup.service - Logical backup of PostgreSQL to S3 (pg_dump)...
+2026-12-09 16:45:38       4986 campus-20261209T164535Z.dump
+
+--- status: Success

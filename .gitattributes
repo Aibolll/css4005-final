@@ -1,0 +1,8 @@
+# Scripts run on Linux VMs: they must keep LF line endings even when the repo
+# is checked out on Windows (CRLF breaks bash: "$'\r': command not found").
+*.sh    text eol=lf
+*.sql   text eol=lf
+*.tftpl text eol=lf
+*.tf    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf

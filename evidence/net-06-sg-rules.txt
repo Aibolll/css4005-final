@@ -1,0 +1,22 @@
+---------------------------------------------------------------------------------------------------------------------------
+|                                               DescribeSecurityGroupRules                                                |
++-----------+---------+--------+-----------------------------------------------+--------+-----------------------+---------+
+|   Cidr    | Egress  | From   |                     Name                      | Proto  |         RefSG         |   To    |
++-----------+---------+--------+-----------------------------------------------+--------+-----------------------+---------+
+|  None     |  True   |  30080 |  ci-aibol-amantai-2384-sg-alb-out-to-app      |  tcp   |  sg-0352e55f7b33248f0 |  30080  |
+|  0.0.0.0/0|  False  |  80    |  ci-aibol-amantai-2384-sg-alb-in-http         |  tcp   |  None                 |  80     |
+|  0.0.0.0/0|  False  |  443   |  ci-aibol-amantai-2384-sg-alb-in-https        |  tcp   |  None                 |  443    |
+|  0.0.0.0/0|  True   |  443   |  ci-aibol-amantai-2384-sg-db-out-https        |  tcp   |  None                 |  443    |
+|  0.0.0.0/0|  True   |  80    |  ci-aibol-amantai-2384-sg-db-out-http         |  tcp   |  None                 |  80     |
+|  None     |  False  |  5432  |  ci-aibol-amantai-2384-sg-db-in-from-app      |  tcp   |  sg-0352e55f7b33248f0 |  5432   |
+|  None     |  False  |  5432  |  ci-aibol-amantai-2384-sg-db-in-replication   |  tcp   |  sg-01e746e228fac3b08 |  5432   |
+|  None     |  True   |  5432  |  ci-aibol-amantai-2384-sg-db-out-replication  |  tcp   |  sg-01e746e228fac3b08 |  5432   |
+|  None     |  False  |  10250 |  ci-aibol-amantai-2384-sg-app-in-kubelet      |  tcp   |  sg-0352e55f7b33248f0 |  10250  |
+|  None     |  True   |  -1    |  ci-aibol-amantai-2384-sg-app-out-to-app      |  -1    |  sg-0352e55f7b33248f0 |  -1     |
+|  0.0.0.0/0|  True   |  443   |  ci-aibol-amantai-2384-sg-app-out-https       |  tcp   |  None                 |  443    |
+|  None     |  True   |  5432  |  ci-aibol-amantai-2384-sg-app-out-to-db       |  tcp   |  sg-01e746e228fac3b08 |  5432   |
+|  None     |  False  |  6443  |  ci-aibol-amantai-2384-sg-app-in-k3s-api      |  tcp   |  sg-0352e55f7b33248f0 |  6443   |
+|  None     |  False  |  8472  |  ci-aibol-amantai-2384-sg-app-in-flannel      |  udp   |  sg-0352e55f7b33248f0 |  8472   |
+|  0.0.0.0/0|  True   |  80    |  ci-aibol-amantai-2384-sg-app-out-http        |  tcp   |  None                 |  80     |
+|  None     |  False  |  30080 |  ci-aibol-amantai-2384-sg-app-in-from-alb     |  tcp   |  sg-0107a6f98d99f3346 |  30080  |
++-----------+---------+--------+-----------------------------------------------+--------+-----------------------+---------+

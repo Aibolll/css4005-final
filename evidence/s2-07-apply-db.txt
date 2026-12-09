@@ -1,0 +1,92 @@
+module.database.aws_launch_template.db: Modifying... [id=lt-03d3a5ee8798605a9]
+module.database.aws_launch_template.db: Still modifying... [id=lt-03d3a5ee8798605a9, 00m10s elapsed]
+module.database.aws_launch_template.db: Modifications complete after 18s [id=lt-03d3a5ee8798605a9]
+module.database.aws_instance.db["primary"]: Creating...
+module.database.aws_instance.db["replica"]: Creating...
+module.database.aws_instance.db["primary"]: Still creating... [00m10s elapsed]
+module.database.aws_instance.db["replica"]: Still creating... [00m10s elapsed]
+module.database.aws_instance.db["primary"]: Creation complete after 20s [id=i-096cf3dcdf88b84b1]
+module.database.aws_instance.db["replica"]: Creation complete after 20s [id=i-010df7ede6325c657]
+module.database.aws_volume_attachment.pgdata["primary"]: Creating...
+module.database.aws_volume_attachment.pgdata["replica"]: Creating...
+module.database.aws_volume_attachment.pgdata["primary"]: Still creating... [00m10s elapsed]
+module.database.aws_volume_attachment.pgdata["replica"]: Still creating... [00m10s elapsed]
+module.database.aws_volume_attachment.pgdata["primary"]: Still creating... [00m20s elapsed]
+module.database.aws_volume_attachment.pgdata["replica"]: Still creating... [00m20s elapsed]
+module.database.aws_volume_attachment.pgdata["replica"]: Creation complete after 22s [id=vai-666874249]
+module.database.aws_volume_attachment.pgdata["primary"]: Creation complete after 22s [id=vai-10187225]
+
+Apply complete! Resources: 4 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+bucket_name = "ci-aibol-amantai-2384-files"
+db_ami = "ami-0f3cf53976cd62294 (ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261205)"
+db_instance_ids = {
+  "primary" = "i-096cf3dcdf88b84b1"
+  "replica" = "i-010df7ede6325c657"
+}
+db_primary_ip = "10.204.20.10"
+db_replica_ip = "10.204.21.10"
+instance_profile_name = "LabInstanceProfile"
+kms_alias = "alias/ci-aibol-amantai-2384"
+nat_public_ips = [
+  "34.230.104.145",
+]
+probe_instance_ids = {
+  "app" = "i-0af31e4b7e773872d"
+  "public" = "i-0075d942f5bf3564a"
+}
+secret_names = {
+  "app_secret_key" = "ci-aibol-amantai-2384/app/secret_key"
+  "db_admin" = "ci-aibol-amantai-2384/db/admin"
+  "db_app_ro" = "ci-aibol-amantai-2384/db/app_ro"
+  "db_app_rw" = "ci-aibol-amantai-2384/db/app_rw"
+  "db_replicator" = "ci-aibol-amantai-2384/db/replicator"
+  "k3s_token" = "ci-aibol-amantai-2384/k3s/token"
+}
+security_group_ids = {
+  "alb" = "sg-0ec056a12d7638ac5"
+  "app" = "sg-061197f13b15c68c7"
+  "db" = "sg-09b1e6fea5ed9d91a"
+}
+subnet_plan = {
+  "ci-aibol-amantai-2384-app-a" = {
+    "az" = "us-east-1a"
+    "cidr" = "10.204.10.0/24"
+    "id" = "subnet-05a598677b2429755"
+    "tier" = "app"
+  }
+  "ci-aibol-amantai-2384-app-b" = {
+    "az" = "us-east-1b"
+    "cidr" = "10.204.11.0/24"
+    "id" = "subnet-05e1151b10a4afcb3"
+    "tier" = "app"
+  }
+  "ci-aibol-amantai-2384-db-a" = {
+    "az" = "us-east-1a"
+    "cidr" = "10.204.20.0/24"
+    "id" = "subnet-05116d6e941aa1d6e"
+    "tier" = "db"
+  }
+  "ci-aibol-amantai-2384-db-b" = {
+    "az" = "us-east-1b"
+    "cidr" = "10.204.21.0/24"
+    "id" = "subnet-09a19a8bf4951030e"
+    "tier" = "db"
+  }
+  "ci-aibol-amantai-2384-public-a" = {
+    "az" = "us-east-1a"
+    "cidr" = "10.204.0.0/24"
+    "id" = "subnet-0c2621786c543b916"
+    "tier" = "public"
+  }
+  "ci-aibol-amantai-2384-public-b" = {
+    "az" = "us-east-1b"
+    "cidr" = "10.204.1.0/24"
+    "id" = "subnet-01a1a5fe693d0329c"
+    "tier" = "public"
+  }
+}
+vpc_cidr = "10.204.0.0/16"
+vpc_id = "vpc-0e8b3f4613b1a0dde"

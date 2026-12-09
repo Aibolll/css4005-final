@@ -1,0 +1,1748 @@
+module.network.data.aws_region.current: Reading...
+module.network.aws_vpc.this: Refreshing state... [id=vpc-096d8ca4c04e25aed]
+module.network.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.network.aws_default_security_group.this: Refreshing state... [id=sg-0fda57cb49c524a9e]
+module.network.aws_subnet.this["public-a"]: Refreshing state... [id=subnet-0788b4b85fd01d329]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-09314d210e802ef9b]
+module.network.aws_subnet.this["public-b"]: Refreshing state... [id=subnet-0abe264900a728bef]
+module.network.aws_subnet.this["app-a"]: Refreshing state... [id=subnet-0d01753cec76769d5]
+module.network.aws_subnet.this["db-b"]: Refreshing state... [id=subnet-0909b9134a8008d2d]
+module.network.aws_subnet.this["db-a"]: Refreshing state... [id=subnet-0bf3477049e880198]
+module.network.aws_subnet.this["app-b"]: Refreshing state... [id=subnet-0d6a0d60c81c16e31]
+module.network.aws_security_group.alb: Refreshing state... [id=sg-0107a6f98d99f3346]
+module.network.aws_security_group.db: Refreshing state... [id=sg-01e746e228fac3b08]
+module.network.aws_security_group.app: Refreshing state... [id=sg-0352e55f7b33248f0]
+module.network.aws_vpc_security_group_egress_rule.db_https: Refreshing state... [id=sgr-03ad947e8a288a7cf]
+module.network.aws_vpc_security_group_egress_rule.db_http: Refreshing state... [id=sgr-0d7790b9c1e088c5a]
+module.network.aws_vpc_security_group_egress_rule.db_replication: Refreshing state... [id=sgr-06f7279f20d300705]
+module.network.aws_vpc_security_group_ingress_rule.db_replication: Refreshing state... [id=sgr-00b44ab0857499d36]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-03da1d75d0aa3a7f0]
+module.network.aws_eip.nat[0]: Refreshing state... [id=eipalloc-04afcb1ce4b844743]
+module.network.aws_vpc_security_group_ingress_rule.alb_https: Refreshing state... [id=sgr-0dcc1dc350f908f97]
+module.network.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-07075dfa5c380b486]
+module.network.aws_vpc_security_group_ingress_rule.db_from_app: Refreshing state... [id=sgr-0940c10cb8f3b26eb]
+module.network.aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-0f608c7cca5f36c05]
+module.network.aws_vpc_security_group_egress_rule.app_to_db: Refreshing state... [id=sgr-02c6ffea7586b79b4]
+module.network.aws_vpc_security_group_ingress_rule.app_k3s_api: Refreshing state... [id=sgr-0499247f4bebfb12a]
+module.network.aws_vpc_security_group_egress_rule.app_to_app: Refreshing state... [id=sgr-00c3c44cc70c3c0c8]
+module.network.aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-0645b8068134e4e2c]
+module.network.aws_vpc_security_group_ingress_rule.app_flannel: Refreshing state... [id=sgr-0807ee3a83f7c4fa9]
+module.network.aws_vpc_security_group_egress_rule.app_http: Refreshing state... [id=sgr-0d28f8fac005bf2d7]
+module.network.aws_vpc_security_group_egress_rule.app_https: Refreshing state... [id=sgr-0467449ea47b5694b]
+module.network.aws_vpc_security_group_ingress_rule.app_kubelet: Refreshing state... [id=sgr-07266a747c44c2735]
+module.network.aws_network_acl.db: Refreshing state... [id=acl-0481d574e20042a2d]
+module.network.aws_nat_gateway.this[0]: Refreshing state... [id=nat-0506a5abb8d03fdd3]
+module.network.aws_network_acl_rule.db_out_http: Refreshing state... [id=nacl-80898527]
+module.network.aws_network_acl_rule.db_in_pg_from_db[0]: Refreshing state... [id=nacl-985056167]
+module.network.aws_network_acl_rule.db_out_replies_vpc: Refreshing state... [id=nacl-1934408495]
+module.network.aws_network_acl_rule.db_in_pg_from_db[1]: Refreshing state... [id=nacl-2702413768]
+module.network.aws_network_acl_rule.db_out_https: Refreshing state... [id=nacl-2675385776]
+module.network.aws_network_acl_rule.db_in_ephemeral: Refreshing state... [id=nacl-2604744697]
+module.network.aws_network_acl_rule.db_in_pg_deny_all: Refreshing state... [id=nacl-1622479050]
+module.network.aws_network_acl_rule.db_out_pg_to_db[0]: Refreshing state... [id=nacl-3907647296]
+module.network.aws_network_acl_rule.db_out_pg_to_db[1]: Refreshing state... [id=nacl-694626432]
+module.network.aws_network_acl_rule.db_in_pg_from_app[0]: Refreshing state... [id=nacl-3877640738]
+module.network.aws_network_acl_rule.db_in_pg_from_app[1]: Refreshing state... [id=nacl-2089113165]
+module.network.aws_route_table.private[1]: Refreshing state... [id=rtb-0b5c57188b1e4e3ef]
+module.network.aws_route_table.private[0]: Refreshing state... [id=rtb-0f15f06e14e036547]
+module.network.aws_route_table_association.this["app-a"]: Refreshing state... [id=rtbassoc-00212cb02070e4f8a]
+module.network.aws_route_table_association.this["db-b"]: Refreshing state... [id=rtbassoc-0d1aa8cd6f698b4f2]
+module.network.aws_route_table_association.this["db-a"]: Refreshing state... [id=rtbassoc-01ee7fd905ab6c5c9]
+module.network.aws_route_table_association.this["app-b"]: Refreshing state... [id=rtbassoc-0ff3302ae1f971db8]
+module.network.aws_route_table_association.this["public-a"]: Refreshing state... [id=rtbassoc-0d4a3ea06efb8159e]
+module.network.aws_route_table_association.this["public-b"]: Refreshing state... [id=rtbassoc-0a525aabb3e691949]
+module.network.aws_vpc_endpoint.s3: Refreshing state... [id=vpce-0d39730a2fc4a5335]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.network.aws_default_security_group.this will be destroyed
+  - resource "aws_default_security_group" "this" {
+      - arn                    = "arn:aws:ec2:us-east-1:633116844163:security-group/sg-0fda57cb49c524a9e" -> null
+      - description            = "default VPC security group" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-0fda57cb49c524a9e" -> null
+      - ingress                = [] -> null
+      - name                   = "default" -> null
+      - owner_id               = "633116844163" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "ci-aibol-amantai-2384-default-sg-locked"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-default-sg-locked"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - vpc_id                 = "vpc-096d8ca4c04e25aed" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_eip.nat[0] will be destroyed
+  - resource "aws_eip" "nat" {
+      - allocation_id            = "eipalloc-04afcb1ce4b844743" -> null
+      - arn                      = "arn:aws:ec2:us-east-1:633116844163:elastic-ip/eipalloc-04afcb1ce4b844743" -> null
+      - association_id           = "eipassoc-079fe3b3eef4d479d" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-04afcb1ce4b844743" -> null
+      - network_border_group     = "us-east-1" -> null
+      - network_interface        = "eni-0f46107e0e0cfbb6a" -> null
+      - private_dns              = "ip-10-204-0-109.ec2.internal" -> null
+      - private_ip               = "10.204.0.109" -> null
+      - public_dns               = "ec2-184-198-42-238.compute-1.amazonaws.com" -> null
+      - public_ip                = "184.198.42.238" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - region                   = "us-east-1" -> null
+      - tags                     = {
+          - "Name" = "ci-aibol-amantai-2384-nat-eip-a"
+        } -> null
+      - tags_all                 = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-nat-eip-a"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.network.aws_internet_gateway.this will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:us-east-1:633116844163:internet-gateway/igw-09314d210e802ef9b" -> null
+      - id       = "igw-09314d210e802ef9b" -> null
+      - owner_id = "633116844163" -> null
+      - region   = "us-east-1" -> null
+      - tags     = {
+          - "Name" = "ci-aibol-amantai-2384-igw"
+        } -> null
+      - tags_all = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-igw"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - vpc_id   = "vpc-096d8ca4c04e25aed" -> null
+    }
+
+  # module.network.aws_nat_gateway.this[0] will be destroyed
+  - resource "aws_nat_gateway" "this" {
+      - allocation_id                      = "eipalloc-04afcb1ce4b844743" -> null
+      - association_id                     = "eipassoc-079fe3b3eef4d479d" -> null
+      - availability_mode                  = "zonal" -> null
+      - connectivity_type                  = "public" -> null
+      - id                                 = "nat-0506a5abb8d03fdd3" -> null
+      - network_interface_id               = "eni-0f46107e0e0cfbb6a" -> null
+      - private_ip                         = "10.204.0.109" -> null
+      - public_ip                          = "184.198.42.238" -> null
+      - region                             = "us-east-1" -> null
+      - regional_nat_gateway_address       = [] -> null
+      - secondary_allocation_ids           = [] -> null
+      - secondary_private_ip_address_count = 0 -> null
+      - secondary_private_ip_addresses     = [] -> null
+      - subnet_id                          = "subnet-0788b4b85fd01d329" -> null
+      - tags                               = {
+          - "Name" = "ci-aibol-amantai-2384-nat-a"
+        } -> null
+      - tags_all                           = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-nat-a"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - vpc_id                             = "vpc-096d8ca4c04e25aed" -> null
+    }
+
+  # module.network.aws_network_acl.db will be destroyed
+  - resource "aws_network_acl" "db" {
+      - arn        = "arn:aws:ec2:us-east-1:633116844163:network-acl/acl-0481d574e20042a2d" -> null
+      - egress     = [
+          - {
+              - action          = "allow"
+              - cidr_block      = "0.0.0.0/0"
+              - from_port       = 443
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 120
+              - to_port         = 443
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - action          = "allow"
+              - cidr_block      = "0.0.0.0/0"
+              - from_port       = 80
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 130
+              - to_port         = 80
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - action          = "allow"
+              - cidr_block      = "10.204.0.0/16"
+              - from_port       = 1024
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 100
+              - to_port         = 65535
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - action          = "allow"
+              - cidr_block      = "10.204.20.0/24"
+              - from_port       = 5432
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 110
+              - to_port         = 5432
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - action          = "allow"
+              - cidr_block      = "10.204.21.0/24"
+              - from_port       = 5432
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 111
+              - to_port         = 5432
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id         = "acl-0481d574e20042a2d" -> null
+      - ingress    = [
+          - {
+              - action          = "allow"
+              - cidr_block      = "0.0.0.0/0"
+              - from_port       = 32768
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 200
+              - to_port         = 65535
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - action          = "allow"
+              - cidr_block      = "10.204.10.0/24"
+              - from_port       = 5432
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 100
+              - to_port         = 5432
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - action          = "allow"
+              - cidr_block      = "10.204.11.0/24"
+              - from_port       = 5432
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 101
+              - to_port         = 5432
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - action          = "allow"
+              - cidr_block      = "10.204.20.0/24"
+              - from_port       = 5432
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 110
+              - to_port         = 5432
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - action          = "allow"
+              - cidr_block      = "10.204.21.0/24"
+              - from_port       = 5432
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 111
+              - to_port         = 5432
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - action          = "deny"
+              - cidr_block      = "0.0.0.0/0"
+              - from_port       = 5432
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 190
+              - to_port         = 5432
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - owner_id   = "633116844163" -> null
+      - region     = "us-east-1" -> null
+      - subnet_ids = [
+          - "subnet-0909b9134a8008d2d",
+          - "subnet-0bf3477049e880198",
+        ] -> null
+      - tags       = {
+          - "Name" = "ci-aibol-amantai-2384-nacl-db"
+          - "Tier" = "db"
+        } -> null
+      - tags_all   = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-nacl-db"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+          - "Tier"        = "db"
+        } -> null
+      - vpc_id     = "vpc-096d8ca4c04e25aed" -> null
+    }
+
+  # module.network.aws_network_acl_rule.db_in_ephemeral will be destroyed
+  - resource "aws_network_acl_rule" "db_in_ephemeral" {
+      - cidr_block      = "0.0.0.0/0" -> null
+      - egress          = false -> null
+      - from_port       = 32768 -> null
+      - id              = "nacl-2604744697" -> null
+      - network_acl_id  = "acl-0481d574e20042a2d" -> null
+      - protocol        = "6" -> null
+      - region          = "us-east-1" -> null
+      - rule_action     = "allow" -> null
+      - rule_number     = 200 -> null
+      - to_port         = 65535 -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_network_acl_rule.db_in_pg_deny_all will be destroyed
+  - resource "aws_network_acl_rule" "db_in_pg_deny_all" {
+      - cidr_block      = "0.0.0.0/0" -> null
+      - egress          = false -> null
+      - from_port       = 5432 -> null
+      - id              = "nacl-1622479050" -> null
+      - network_acl_id  = "acl-0481d574e20042a2d" -> null
+      - protocol        = "6" -> null
+      - region          = "us-east-1" -> null
+      - rule_action     = "deny" -> null
+      - rule_number     = 190 -> null
+      - to_port         = 5432 -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_network_acl_rule.db_in_pg_from_app[0] will be destroyed
+  - resource "aws_network_acl_rule" "db_in_pg_from_app" {
+      - cidr_block      = "10.204.10.0/24" -> null
+      - egress          = false -> null
+      - from_port       = 5432 -> null
+      - id              = "nacl-3877640738" -> null
+      - network_acl_id  = "acl-0481d574e20042a2d" -> null
+      - protocol        = "6" -> null
+      - region          = "us-east-1" -> null
+      - rule_action     = "allow" -> null
+      - rule_number     = 100 -> null
+      - to_port         = 5432 -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_network_acl_rule.db_in_pg_from_app[1] will be destroyed
+  - resource "aws_network_acl_rule" "db_in_pg_from_app" {
+      - cidr_block      = "10.204.11.0/24" -> null
+      - egress          = false -> null
+      - from_port       = 5432 -> null
+      - id              = "nacl-2089113165" -> null
+      - network_acl_id  = "acl-0481d574e20042a2d" -> null
+      - protocol        = "6" -> null
+      - region          = "us-east-1" -> null
+      - rule_action     = "allow" -> null
+      - rule_number     = 101 -> null
+      - to_port         = 5432 -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_network_acl_rule.db_in_pg_from_db[0] will be destroyed
+  - resource "aws_network_acl_rule" "db_in_pg_from_db" {
+      - cidr_block      = "10.204.20.0/24" -> null
+      - egress          = false -> null
+      - from_port       = 5432 -> null
+      - id              = "nacl-985056167" -> null
+      - network_acl_id  = "acl-0481d574e20042a2d" -> null
+      - protocol        = "6" -> null
+      - region          = "us-east-1" -> null
+      - rule_action     = "allow" -> null
+      - rule_number     = 110 -> null
+      - to_port         = 5432 -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_network_acl_rule.db_in_pg_from_db[1] will be destroyed
+  - resource "aws_network_acl_rule" "db_in_pg_from_db" {
+      - cidr_block      = "10.204.21.0/24" -> null
+      - egress          = false -> null
+      - from_port       = 5432 -> null
+      - id              = "nacl-2702413768" -> null
+      - network_acl_id  = "acl-0481d574e20042a2d" -> null
+      - protocol        = "6" -> null
+      - region          = "us-east-1" -> null
+      - rule_action     = "allow" -> null
+      - rule_number     = 111 -> null
+      - to_port         = 5432 -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_network_acl_rule.db_out_http will be destroyed
+  - resource "aws_network_acl_rule" "db_out_http" {
+      - cidr_block      = "0.0.0.0/0" -> null
+      - egress          = true -> null
+      - from_port       = 80 -> null
+      - id              = "nacl-80898527" -> null
+      - network_acl_id  = "acl-0481d574e20042a2d" -> null
+      - protocol        = "6" -> null
+      - region          = "us-east-1" -> null
+      - rule_action     = "allow" -> null
+      - rule_number     = 130 -> null
+      - to_port         = 80 -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_network_acl_rule.db_out_https will be destroyed
+  - resource "aws_network_acl_rule" "db_out_https" {
+      - cidr_block      = "0.0.0.0/0" -> null
+      - egress          = true -> null
+      - from_port       = 443 -> null
+      - id              = "nacl-2675385776" -> null
+      - network_acl_id  = "acl-0481d574e20042a2d" -> null
+      - protocol        = "6" -> null
+      - region          = "us-east-1" -> null
+      - rule_action     = "allow" -> null
+      - rule_number     = 120 -> null
+      - to_port         = 443 -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_network_acl_rule.db_out_pg_to_db[0] will be destroyed
+  - resource "aws_network_acl_rule" "db_out_pg_to_db" {
+      - cidr_block      = "10.204.20.0/24" -> null
+      - egress          = true -> null
+      - from_port       = 5432 -> null
+      - id              = "nacl-3907647296" -> null
+      - network_acl_id  = "acl-0481d574e20042a2d" -> null
+      - protocol        = "6" -> null
+      - region          = "us-east-1" -> null
+      - rule_action     = "allow" -> null
+      - rule_number     = 110 -> null
+      - to_port         = 5432 -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_network_acl_rule.db_out_pg_to_db[1] will be destroyed
+  - resource "aws_network_acl_rule" "db_out_pg_to_db" {
+      - cidr_block      = "10.204.21.0/24" -> null
+      - egress          = true -> null
+      - from_port       = 5432 -> null
+      - id              = "nacl-694626432" -> null
+      - network_acl_id  = "acl-0481d574e20042a2d" -> null
+      - protocol        = "6" -> null
+      - region          = "us-east-1" -> null
+      - rule_action     = "allow" -> null
+      - rule_number     = 111 -> null
+      - to_port         = 5432 -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_network_acl_rule.db_out_replies_vpc will be destroyed
+  - resource "aws_network_acl_rule" "db_out_replies_vpc" {
+      - cidr_block      = "10.204.0.0/16" -> null
+      - egress          = true -> null
+      - from_port       = 1024 -> null
+      - id              = "nacl-1934408495" -> null
+      - network_acl_id  = "acl-0481d574e20042a2d" -> null
+      - protocol        = "6" -> null
+      - region          = "us-east-1" -> null
+      - rule_action     = "allow" -> null
+      - rule_number     = 100 -> null
+      - to_port         = 65535 -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table.private[0] will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:us-east-1:633116844163:route-table/rtb-0f15f06e14e036547" -> null
+      - id               = "rtb-0f15f06e14e036547" -> null
+      - owner_id         = "633116844163" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-0506a5abb8d03fdd3"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "ci-aibol-amantai-2384-rt-private-a"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-rt-private-a"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - vpc_id           = "vpc-096d8ca4c04e25aed" -> null
+    }
+
+  # module.network.aws_route_table.private[1] will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:us-east-1:633116844163:route-table/rtb-0b5c57188b1e4e3ef" -> null
+      - id               = "rtb-0b5c57188b1e4e3ef" -> null
+      - owner_id         = "633116844163" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-0506a5abb8d03fdd3"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "ci-aibol-amantai-2384-rt-private-b"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-rt-private-b"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - vpc_id           = "vpc-096d8ca4c04e25aed" -> null
+    }
+
+  # module.network.aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:633116844163:route-table/rtb-03da1d75d0aa3a7f0" -> null
+      - id               = "rtb-03da1d75d0aa3a7f0" -> null
+      - owner_id         = "633116844163" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-09314d210e802ef9b"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "ci-aibol-amantai-2384-rt-public"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-rt-public"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - vpc_id           = "vpc-096d8ca4c04e25aed" -> null
+    }
+
+  # module.network.aws_route_table_association.this["app-a"] will be destroyed
+  - resource "aws_route_table_association" "this" {
+      - id             = "rtbassoc-00212cb02070e4f8a" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0f15f06e14e036547" -> null
+      - subnet_id      = "subnet-0d01753cec76769d5" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.this["app-b"] will be destroyed
+  - resource "aws_route_table_association" "this" {
+      - id             = "rtbassoc-0ff3302ae1f971db8" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0b5c57188b1e4e3ef" -> null
+      - subnet_id      = "subnet-0d6a0d60c81c16e31" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.this["db-a"] will be destroyed
+  - resource "aws_route_table_association" "this" {
+      - id             = "rtbassoc-01ee7fd905ab6c5c9" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0f15f06e14e036547" -> null
+      - subnet_id      = "subnet-0bf3477049e880198" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.this["db-b"] will be destroyed
+  - resource "aws_route_table_association" "this" {
+      - id             = "rtbassoc-0d1aa8cd6f698b4f2" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0b5c57188b1e4e3ef" -> null
+      - subnet_id      = "subnet-0909b9134a8008d2d" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.this["public-a"] will be destroyed
+  - resource "aws_route_table_association" "this" {
+      - id             = "rtbassoc-0d4a3ea06efb8159e" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-03da1d75d0aa3a7f0" -> null
+      - subnet_id      = "subnet-0788b4b85fd01d329" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.this["public-b"] will be destroyed
+  - resource "aws_route_table_association" "this" {
+      - id             = "rtbassoc-0a525aabb3e691949" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-03da1d75d0aa3a7f0" -> null
+      - subnet_id      = "subnet-0abe264900a728bef" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_security_group.alb will be destroyed
+  - resource "aws_security_group" "alb" {
+      - arn                    = "arn:aws:ec2:us-east-1:633116844163:security-group/sg-0107a6f98d99f3346" -> null
+      - description            = "ALB: HTTP/HTTPS from the internet, forwards to the k3s ingress NodePort" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = []
+              - description      = "Forward requests and health checks (/readyz) to the k3s ingress NodePort"
+              - from_port        = 30080
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0352e55f7b33248f0",
+                ]
+              - self             = false
+              - to_port          = 30080
+            },
+        ] -> null
+      - id                     = "sg-0107a6f98d99f3346" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTP from the internet (redirected to HTTPS by the listener)"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTPS from the internet"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+        ] -> null
+      - name                   = "ci-aibol-amantai-2384-sg-alb" -> null
+      - owner_id               = "633116844163" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "ci-aibol-amantai-2384-sg-alb"
+          - "Tier" = "public"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-alb"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                 = "vpc-096d8ca4c04e25aed" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_security_group.app will be destroyed
+  - resource "aws_security_group" "app" {
+      - arn                    = "arn:aws:ec2:us-east-1:633116844163:security-group/sg-0352e55f7b33248f0" -> null
+      - description            = "k3s server and agents: ingress NodePort from the ALB, cluster traffic between nodes" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTP to OS package mirrors via NAT (packages are GPG-signed)"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTPS to AWS APIs (ECR, SSM, Secrets Manager, CloudWatch) and package repos via NAT"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "Any traffic to other cluster nodes (filtered by their ingress rules)"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = true
+              - to_port          = 0
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "App pods (SNAT to the node IP) connect to PostgreSQL"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-01e746e228fac3b08",
+                ]
+              - self             = false
+              - to_port          = 5432
+            },
+        ] -> null
+      - id                     = "sg-0352e55f7b33248f0" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "Ingress NodePort from the ALB only"
+              - from_port        = 30080
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0107a6f98d99f3346",
+                ]
+              - self             = false
+              - to_port          = 30080
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "flannel VXLAN overlay (pod network) between cluster nodes"
+              - from_port        = 8472
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "udp"
+              - security_groups  = []
+              - self             = true
+              - to_port          = 8472
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "k3s API server from other cluster nodes"
+              - from_port        = 6443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = true
+              - to_port          = 6443
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "kubelet API from other cluster nodes (metrics-server, logs, exec)"
+              - from_port        = 10250
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = true
+              - to_port          = 10250
+            },
+        ] -> null
+      - name                   = "ci-aibol-amantai-2384-sg-app" -> null
+      - owner_id               = "633116844163" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "ci-aibol-amantai-2384-sg-app"
+          - "Tier" = "app"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-app"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+          - "Tier"        = "app"
+        } -> null
+      - vpc_id                 = "vpc-096d8ca4c04e25aed" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_security_group.db will be destroyed
+  - resource "aws_security_group" "db" {
+      - arn                    = "arn:aws:ec2:us-east-1:633116844163:security-group/sg-01e746e228fac3b08" -> null
+      - description            = "PostgreSQL primary and replica: 5432 from the app tier and from each other only" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTP to OS package mirrors via NAT (packages are GPG-signed)"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTPS to S3 (backups), Secrets Manager, SSM, CloudWatch via NAT / S3 endpoint"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "Replica connects to the primary for streaming replication"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = true
+              - to_port          = 5432
+            },
+        ] -> null
+      - id                     = "sg-01e746e228fac3b08" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "PostgreSQL from the app tier (k3s nodes) only"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0352e55f7b33248f0",
+                ]
+              - self             = false
+              - to_port          = 5432
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "Streaming replication between primary and replica"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = true
+              - to_port          = 5432
+            },
+        ] -> null
+      - name                   = "ci-aibol-amantai-2384-sg-db" -> null
+      - owner_id               = "633116844163" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "ci-aibol-amantai-2384-sg-db"
+          - "Tier" = "db"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-db"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+          - "Tier"        = "db"
+        } -> null
+      - vpc_id                 = "vpc-096d8ca4c04e25aed" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_subnet.this["app-a"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:633116844163:subnet/subnet-0d01753cec76769d5" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az6" -> null
+      - cidr_block                                     = "10.204.10.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0d01753cec76769d5" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "633116844163" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "ci-aibol-amantai-2384-app-a"
+          - "Tier" = "app"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-app-a"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+          - "Tier"        = "app"
+        } -> null
+      - vpc_id                                         = "vpc-096d8ca4c04e25aed" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.this["app-b"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:633116844163:subnet/subnet-0d6a0d60c81c16e31" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.204.11.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0d6a0d60c81c16e31" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "633116844163" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "ci-aibol-amantai-2384-app-b"
+          - "Tier" = "app"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-app-b"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+          - "Tier"        = "app"
+        } -> null
+      - vpc_id                                         = "vpc-096d8ca4c04e25aed" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.this["db-a"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:633116844163:subnet/subnet-0bf3477049e880198" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az6" -> null
+      - cidr_block                                     = "10.204.20.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0bf3477049e880198" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "633116844163" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "ci-aibol-amantai-2384-db-a"
+          - "Tier" = "db"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-db-a"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+          - "Tier"        = "db"
+        } -> null
+      - vpc_id                                         = "vpc-096d8ca4c04e25aed" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.this["db-b"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:633116844163:subnet/subnet-0909b9134a8008d2d" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.204.21.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0909b9134a8008d2d" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "633116844163" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "ci-aibol-amantai-2384-db-b"
+          - "Tier" = "db"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-db-b"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+          - "Tier"        = "db"
+        } -> null
+      - vpc_id                                         = "vpc-096d8ca4c04e25aed" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.this["public-a"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:633116844163:subnet/subnet-0788b4b85fd01d329" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az6" -> null
+      - cidr_block                                     = "10.204.0.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0788b4b85fd01d329" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "633116844163" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "ci-aibol-amantai-2384-public-a"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-public-a"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                                         = "vpc-096d8ca4c04e25aed" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.this["public-b"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:633116844163:subnet/subnet-0abe264900a728bef" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.204.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0abe264900a728bef" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "633116844163" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "ci-aibol-amantai-2384-public-b"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-public-b"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                                         = "vpc-096d8ca4c04e25aed" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.network.aws_vpc.this will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:us-east-1:633116844163:vpc/vpc-096d8ca4c04e25aed" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.204.0.0/16" -> null
+      - default_network_acl_id               = "acl-0d7036a0d2d4143d9" -> null
+      - default_route_table_id               = "rtb-0718e276be61954ab" -> null
+      - default_security_group_id            = "sg-0fda57cb49c524a9e" -> null
+      - dhcp_options_id                      = "dopt-0e18d9751d7bbf14b" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-096d8ca4c04e25aed" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-0718e276be61954ab" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "633116844163" -> null
+      - region                               = "us-east-1" -> null
+      - tags                                 = {
+          - "Name" = "ci-aibol-amantai-2384-vpc"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-vpc"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.network.aws_vpc_endpoint.s3 will be destroyed
+  - resource "aws_vpc_endpoint" "s3" {
+      - arn                        = "arn:aws:ec2:us-east-1:633116844163:vpc-endpoint/vpce-0d39730a2fc4a5335" -> null
+      - cidr_blocks                = [
+          - "16.182.0.0/16",
+          - "54.231.0.0/16",
+          - "3.5.0.0/19",
+          - "52.216.0.0/15",
+          - "16.15.156.0/22",
+          - "16.15.96.0/20",
+          - "16.15.160.0/19",
+          - "18.34.0.0/19",
+          - "16.15.64.0/19",
+          - "3.2.103.0/24",
+          - "18.34.232.0/21",
+          - "16.15.192.0/18",
+          - "16.15.112.0/21",
+          - "16.15.120.0/22",
+        ] -> null
+      - dns_entry                  = [] -> null
+      - id                         = "vpce-0d39730a2fc4a5335" -> null
+      - ip_address_type            = "ipv4" -> null
+      - network_interface_ids      = [] -> null
+      - owner_id                   = "633116844163" -> null
+      - policy                     = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "*"
+                      - Effect    = "Allow"
+                      - Principal = "*"
+                      - Resource  = "*"
+                    },
+                ]
+              - Version   = "2008-10-17"
+            }
+        ) -> null
+      - prefix_list_id             = "pl-63a5400a" -> null
+      - private_dns_enabled        = false -> null
+      - region                     = "us-east-1" -> null
+      - requester_managed          = false -> null
+      - route_table_ids            = [
+          - "rtb-0b5c57188b1e4e3ef",
+          - "rtb-0f15f06e14e036547",
+        ] -> null
+      - security_group_ids         = [] -> null
+      - service_name               = "com.amazonaws.us-east-1.s3" -> null
+      - service_region             = "us-east-1" -> null
+      - state                      = "available" -> null
+      - subnet_ids                 = [] -> null
+      - tags                       = {
+          - "Name" = "ci-aibol-amantai-2384-vpce-s3"
+        } -> null
+      - tags_all                   = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-vpce-s3"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - vpc_endpoint_type          = "Gateway" -> null
+      - vpc_id                     = "vpc-096d8ca4c04e25aed" -> null
+        # (2 unchanged attributes hidden)
+
+      - dns_options {
+          - dns_record_ip_type                             = "service-defined" -> null
+          - private_dns_only_for_inbound_resolver_endpoint = false -> null
+          - private_dns_specified_domains                  = [] -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.network.aws_vpc_security_group_egress_rule.alb_to_app will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
+      - arn                          = "arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0f608c7cca5f36c05" -> null
+      - description                  = "Forward requests and health checks (/readyz) to the k3s ingress NodePort" -> null
+      - from_port                    = 30080 -> null
+      - id                           = "sgr-0f608c7cca5f36c05" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0352e55f7b33248f0" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-0107a6f98d99f3346" -> null
+      - security_group_rule_id       = "sgr-0f608c7cca5f36c05" -> null
+      - tags                         = {
+          - "Name" = "ci-aibol-amantai-2384-sg-alb-out-to-app"
+        } -> null
+      - tags_all                     = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-alb-out-to-app"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - to_port                      = 30080 -> null
+    }
+
+  # module.network.aws_vpc_security_group_egress_rule.app_http will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_http" {
+      - arn                    = "arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0d28f8fac005bf2d7" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTP to OS package mirrors via NAT (packages are GPG-signed)" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-0d28f8fac005bf2d7" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-0352e55f7b33248f0" -> null
+      - security_group_rule_id = "sgr-0d28f8fac005bf2d7" -> null
+      - tags                   = {
+          - "Name" = "ci-aibol-amantai-2384-sg-app-out-http"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-app-out-http"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # module.network.aws_vpc_security_group_egress_rule.app_https will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_https" {
+      - arn                    = "arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0467449ea47b5694b" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTPS to AWS APIs (ECR, SSM, Secrets Manager, CloudWatch) and package repos via NAT" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-0467449ea47b5694b" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-0352e55f7b33248f0" -> null
+      - security_group_rule_id = "sgr-0467449ea47b5694b" -> null
+      - tags                   = {
+          - "Name" = "ci-aibol-amantai-2384-sg-app-out-https"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-app-out-https"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # module.network.aws_vpc_security_group_egress_rule.app_to_app will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_to_app" {
+      - arn                          = "arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-00c3c44cc70c3c0c8" -> null
+      - description                  = "Any traffic to other cluster nodes (filtered by their ingress rules)" -> null
+      - id                           = "sgr-00c3c44cc70c3c0c8" -> null
+      - ip_protocol                  = "-1" -> null
+      - referenced_security_group_id = "sg-0352e55f7b33248f0" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-0352e55f7b33248f0" -> null
+      - security_group_rule_id       = "sgr-00c3c44cc70c3c0c8" -> null
+      - tags                         = {
+          - "Name" = "ci-aibol-amantai-2384-sg-app-out-to-app"
+        } -> null
+      - tags_all                     = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-app-out-to-app"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+    }
+
+  # module.network.aws_vpc_security_group_egress_rule.app_to_db will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_to_db" {
+      - arn                          = "arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-02c6ffea7586b79b4" -> null
+      - description                  = "App pods (SNAT to the node IP) connect to PostgreSQL" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-02c6ffea7586b79b4" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-01e746e228fac3b08" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-0352e55f7b33248f0" -> null
+      - security_group_rule_id       = "sgr-02c6ffea7586b79b4" -> null
+      - tags                         = {
+          - "Name" = "ci-aibol-amantai-2384-sg-app-out-to-db"
+        } -> null
+      - tags_all                     = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-app-out-to-db"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+
+  # module.network.aws_vpc_security_group_egress_rule.db_http will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "db_http" {
+      - arn                    = "arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0d7790b9c1e088c5a" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTP to OS package mirrors via NAT (packages are GPG-signed)" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-0d7790b9c1e088c5a" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-01e746e228fac3b08" -> null
+      - security_group_rule_id = "sgr-0d7790b9c1e088c5a" -> null
+      - tags                   = {
+          - "Name" = "ci-aibol-amantai-2384-sg-db-out-http"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-db-out-http"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # module.network.aws_vpc_security_group_egress_rule.db_https will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "db_https" {
+      - arn                    = "arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-03ad947e8a288a7cf" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTPS to S3 (backups), Secrets Manager, SSM, CloudWatch via NAT / S3 endpoint" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-03ad947e8a288a7cf" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-01e746e228fac3b08" -> null
+      - security_group_rule_id = "sgr-03ad947e8a288a7cf" -> null
+      - tags                   = {
+          - "Name" = "ci-aibol-amantai-2384-sg-db-out-https"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-db-out-https"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # module.network.aws_vpc_security_group_egress_rule.db_replication will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "db_replication" {
+      - arn                          = "arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-06f7279f20d300705" -> null
+      - description                  = "Replica connects to the primary for streaming replication" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-06f7279f20d300705" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-01e746e228fac3b08" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-01e746e228fac3b08" -> null
+      - security_group_rule_id       = "sgr-06f7279f20d300705" -> null
+      - tags                         = {
+          - "Name" = "ci-aibol-amantai-2384-sg-db-out-replication"
+        } -> null
+      - tags_all                     = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-db-out-replication"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.alb_http will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+      - arn                    = "arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-07075dfa5c380b486" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTP from the internet (redirected to HTTPS by the listener)" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-07075dfa5c380b486" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-0107a6f98d99f3346" -> null
+      - security_group_rule_id = "sgr-07075dfa5c380b486" -> null
+      - tags                   = {
+          - "Name" = "ci-aibol-amantai-2384-sg-alb-in-http"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-alb-in-http"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.alb_https will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "alb_https" {
+      - arn                    = "arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0dcc1dc350f908f97" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTPS from the internet" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-0dcc1dc350f908f97" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-0107a6f98d99f3346" -> null
+      - security_group_rule_id = "sgr-0dcc1dc350f908f97" -> null
+      - tags                   = {
+          - "Name" = "ci-aibol-amantai-2384-sg-alb-in-https"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-alb-in-https"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.app_flannel will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "app_flannel" {
+      - arn                          = "arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0807ee3a83f7c4fa9" -> null
+      - description                  = "flannel VXLAN overlay (pod network) between cluster nodes" -> null
+      - from_port                    = 8472 -> null
+      - id                           = "sgr-0807ee3a83f7c4fa9" -> null
+      - ip_protocol                  = "udp" -> null
+      - referenced_security_group_id = "sg-0352e55f7b33248f0" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-0352e55f7b33248f0" -> null
+      - security_group_rule_id       = "sgr-0807ee3a83f7c4fa9" -> null
+      - tags                         = {
+          - "Name" = "ci-aibol-amantai-2384-sg-app-in-flannel"
+        } -> null
+      - tags_all                     = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-app-in-flannel"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - to_port                      = 8472 -> null
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.app_from_alb will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
+      - arn                          = "arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0645b8068134e4e2c" -> null
+      - description                  = "Ingress NodePort from the ALB only" -> null
+      - from_port                    = 30080 -> null
+      - id                           = "sgr-0645b8068134e4e2c" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0107a6f98d99f3346" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-0352e55f7b33248f0" -> null
+      - security_group_rule_id       = "sgr-0645b8068134e4e2c" -> null
+      - tags                         = {
+          - "Name" = "ci-aibol-amantai-2384-sg-app-in-from-alb"
+        } -> null
+      - tags_all                     = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-app-in-from-alb"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - to_port                      = 30080 -> null
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.app_k3s_api will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "app_k3s_api" {
+      - arn                          = "arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0499247f4bebfb12a" -> null
+      - description                  = "k3s API server from other cluster nodes" -> null
+      - from_port                    = 6443 -> null
+      - id                           = "sgr-0499247f4bebfb12a" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0352e55f7b33248f0" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-0352e55f7b33248f0" -> null
+      - security_group_rule_id       = "sgr-0499247f4bebfb12a" -> null
+      - tags                         = {
+          - "Name" = "ci-aibol-amantai-2384-sg-app-in-k3s-api"
+        } -> null
+      - tags_all                     = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-app-in-k3s-api"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - to_port                      = 6443 -> null
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.app_kubelet will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "app_kubelet" {
+      - arn                          = "arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-07266a747c44c2735" -> null
+      - description                  = "kubelet API from other cluster nodes (metrics-server, logs, exec)" -> null
+      - from_port                    = 10250 -> null
+      - id                           = "sgr-07266a747c44c2735" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0352e55f7b33248f0" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-0352e55f7b33248f0" -> null
+      - security_group_rule_id       = "sgr-07266a747c44c2735" -> null
+      - tags                         = {
+          - "Name" = "ci-aibol-amantai-2384-sg-app-in-kubelet"
+        } -> null
+      - tags_all                     = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-app-in-kubelet"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - to_port                      = 10250 -> null
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.db_from_app will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
+      - arn                          = "arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-0940c10cb8f3b26eb" -> null
+      - description                  = "PostgreSQL from the app tier (k3s nodes) only" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-0940c10cb8f3b26eb" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0352e55f7b33248f0" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-01e746e228fac3b08" -> null
+      - security_group_rule_id       = "sgr-0940c10cb8f3b26eb" -> null
+      - tags                         = {
+          - "Name" = "ci-aibol-amantai-2384-sg-db-in-from-app"
+        } -> null
+      - tags_all                     = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-db-in-from-app"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.db_replication will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "db_replication" {
+      - arn                          = "arn:aws:ec2:us-east-1:633116844163:security-group-rule/sgr-00b44ab0857499d36" -> null
+      - description                  = "Streaming replication between primary and replica" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-00b44ab0857499d36" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-01e746e228fac3b08" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-01e746e228fac3b08" -> null
+      - security_group_rule_id       = "sgr-00b44ab0857499d36" -> null
+      - tags                         = {
+          - "Name" = "ci-aibol-amantai-2384-sg-db-in-replication"
+        } -> null
+      - tags_all                     = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "ci-aibol-amantai-2384-sg-db-in-replication"
+          - "Project"     = "ci-aibol-amantai-2384"
+          - "Theme"       = "Student Startups"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+
+Plan: 0 to add, 0 to change, 52 to destroy.
+
+Changes to Outputs:
+  - nat_public_ips     = [
+      - "184.198.42.238",
+    ] -> null
+  - security_group_ids = {
+      - alb = "sg-0107a6f98d99f3346"
+      - app = "sg-0352e55f7b33248f0"
+      - db  = "sg-01e746e228fac3b08"
+    } -> null
+  - subnet_plan        = {
+      - ci-aibol-amantai-2384-app-a    = {
+          - az   = "us-east-1a"
+          - cidr = "10.204.10.0/24"
+          - id   = "subnet-0d01753cec76769d5"
+          - tier = "app"
+        }
+      - ci-aibol-amantai-2384-app-b    = {
+          - az   = "us-east-1b"
+          - cidr = "10.204.11.0/24"
+          - id   = "subnet-0d6a0d60c81c16e31"
+          - tier = "app"
+        }
+      - ci-aibol-amantai-2384-db-a     = {
+          - az   = "us-east-1a"
+          - cidr = "10.204.20.0/24"
+          - id   = "subnet-0bf3477049e880198"
+          - tier = "db"
+        }
+      - ci-aibol-amantai-2384-db-b     = {
+          - az   = "us-east-1b"
+          - cidr = "10.204.21.0/24"
+          - id   = "subnet-0909b9134a8008d2d"
+          - tier = "db"
+        }
+      - ci-aibol-amantai-2384-public-a = {
+          - az   = "us-east-1a"
+          - cidr = "10.204.0.0/24"
+          - id   = "subnet-0788b4b85fd01d329"
+          - tier = "public"
+        }
+      - ci-aibol-amantai-2384-public-b = {
+          - az   = "us-east-1b"
+          - cidr = "10.204.1.0/24"
+          - id   = "subnet-0abe264900a728bef"
+          - tier = "public"
+        }
+    } -> null
+  - vpc_cidr           = "10.204.0.0/16" -> null
+  - vpc_id             = "vpc-096d8ca4c04e25aed" -> null
+module.network.aws_network_acl_rule.db_in_pg_deny_all: Destroying... [id=nacl-1622479050]
+module.network.aws_vpc_security_group_ingress_rule.app_k3s_api: Destroying... [id=sgr-0499247f4bebfb12a]
+module.network.aws_network_acl_rule.db_in_ephemeral: Destroying... [id=nacl-2604744697]
+module.network.aws_network_acl_rule.db_in_pg_from_app[1]: Destroying... [id=nacl-2089113165]
+module.network.aws_network_acl_rule.db_out_https: Destroying... [id=nacl-2675385776]
+module.network.aws_vpc_security_group_egress_rule.app_to_app: Destroying... [id=sgr-00c3c44cc70c3c0c8]
+module.network.aws_vpc_security_group_egress_rule.app_to_db: Destroying... [id=sgr-02c6ffea7586b79b4]
+module.network.aws_route_table_association.this["public-a"]: Destroying... [id=rtbassoc-0d4a3ea06efb8159e]
+module.network.aws_vpc_security_group_egress_rule.app_https: Destroying... [id=sgr-0467449ea47b5694b]
+module.network.aws_vpc_endpoint.s3: Destroying... [id=vpce-0d39730a2fc4a5335]
+module.network.aws_network_acl_rule.db_in_pg_from_app[1]: Destruction complete after 1s
+module.network.aws_network_acl_rule.db_in_pg_deny_all: Destruction complete after 1s
+module.network.aws_network_acl_rule.db_out_https: Destruction complete after 1s
+module.network.aws_vpc_security_group_ingress_rule.app_from_alb: Destroying... [id=sgr-0645b8068134e4e2c]
+module.network.aws_network_acl_rule.db_out_replies_vpc: Destroying... [id=nacl-1934408495]
+module.network.aws_network_acl_rule.db_out_pg_to_db[1]: Destroying... [id=nacl-694626432]
+module.network.aws_network_acl_rule.db_in_ephemeral: Destruction complete after 1s
+module.network.aws_network_acl_rule.db_out_http: Destroying... [id=nacl-80898527]
+module.network.aws_vpc_security_group_egress_rule.app_https: Destruction complete after 1s
+module.network.aws_vpc_security_group_egress_rule.db_replication: Destroying... [id=sgr-06f7279f20d300705]
+module.network.aws_vpc_security_group_ingress_rule.app_k3s_api: Destruction complete after 1s
+module.network.aws_network_acl_rule.db_in_pg_from_db[1]: Destroying... [id=nacl-2702413768]
+module.network.aws_vpc_security_group_egress_rule.app_to_db: Destruction complete after 2s
+module.network.aws_vpc_security_group_egress_rule.alb_to_app: Destroying... [id=sgr-0f608c7cca5f36c05]
+module.network.aws_vpc_security_group_egress_rule.app_to_app: Destruction complete after 2s
+module.network.aws_vpc_security_group_egress_rule.app_http: Destroying... [id=sgr-0d28f8fac005bf2d7]
+module.network.aws_network_acl_rule.db_out_replies_vpc: Destruction complete after 1s
+module.network.aws_network_acl_rule.db_in_pg_from_db[0]: Destroying... [id=nacl-985056167]
+module.network.aws_network_acl_rule.db_out_pg_to_db[1]: Destruction complete after 1s
+module.network.aws_vpc_security_group_ingress_rule.db_replication: Destroying... [id=sgr-00b44ab0857499d36]
+module.network.aws_network_acl_rule.db_out_http: Destruction complete after 1s
+module.network.aws_route_table_association.this["public-a"]: Destruction complete after 2s
+module.network.aws_vpc_security_group_egress_rule.db_https: Destroying... [id=sgr-03ad947e8a288a7cf]
+module.network.aws_route_table_association.this["db-b"]: Destroying... [id=rtbassoc-0d1aa8cd6f698b4f2]
+module.network.aws_vpc_security_group_ingress_rule.app_from_alb: Destruction complete after 1s
+module.network.aws_vpc_security_group_ingress_rule.alb_https: Destroying... [id=sgr-0dcc1dc350f908f97]
+module.network.aws_network_acl_rule.db_in_pg_from_db[1]: Destruction complete after 1s
+module.network.aws_vpc_security_group_ingress_rule.app_kubelet: Destroying... [id=sgr-07266a747c44c2735]
+module.network.aws_network_acl_rule.db_in_pg_from_db[0]: Destruction complete after 0s
+module.network.aws_network_acl_rule.db_out_pg_to_db[0]: Destroying... [id=nacl-3907647296]
+module.network.aws_vpc_security_group_egress_rule.db_replication: Destruction complete after 1s
+module.network.aws_route_table_association.this["app-b"]: Destroying... [id=rtbassoc-0ff3302ae1f971db8]
+module.network.aws_vpc_security_group_egress_rule.app_http: Destruction complete after 0s
+module.network.aws_route_table_association.this["db-a"]: Destroying... [id=rtbassoc-01ee7fd905ab6c5c9]
+module.network.aws_vpc_security_group_egress_rule.alb_to_app: Destruction complete after 0s
+module.network.aws_route_table_association.this["public-b"]: Destroying... [id=rtbassoc-0a525aabb3e691949]
+module.network.aws_vpc_security_group_ingress_rule.db_replication: Destruction complete after 0s
+module.network.aws_network_acl_rule.db_in_pg_from_app[0]: Destroying... [id=nacl-3877640738]
+module.network.aws_vpc_security_group_egress_rule.db_https: Destruction complete after 0s
+module.network.aws_vpc_security_group_ingress_rule.alb_http: Destroying... [id=sgr-07075dfa5c380b486]
+module.network.aws_vpc_security_group_ingress_rule.alb_https: Destruction complete after 0s
+module.network.aws_route_table_association.this["app-a"]: Destroying... [id=rtbassoc-00212cb02070e4f8a]
+module.network.aws_network_acl_rule.db_out_pg_to_db[0]: Destruction complete after 0s
+module.network.aws_default_security_group.this: Destroying... [id=sg-0fda57cb49c524a9e]
+module.network.aws_default_security_group.this: Destruction complete after 0s
+module.network.aws_vpc_security_group_ingress_rule.app_flannel: Destroying... [id=sgr-0807ee3a83f7c4fa9]
+module.network.aws_network_acl_rule.db_in_pg_from_app[0]: Destruction complete after 0s
+module.network.aws_vpc_security_group_egress_rule.db_http: Destroying... [id=sgr-0d7790b9c1e088c5a]
+module.network.aws_vpc_security_group_ingress_rule.app_kubelet: Destruction complete after 0s
+module.network.aws_vpc_security_group_ingress_rule.db_from_app: Destroying... [id=sgr-0940c10cb8f3b26eb]
+module.network.aws_vpc_security_group_ingress_rule.alb_http: Destruction complete after 1s
+module.network.aws_network_acl.db: Destroying... [id=acl-0481d574e20042a2d]
+module.network.aws_route_table_association.this["app-b"]: Destruction complete after 1s
+module.network.aws_security_group.alb: Destroying... [id=sg-0107a6f98d99f3346]
+module.network.aws_route_table_association.this["db-a"]: Destruction complete after 1s
+module.network.aws_route_table_association.this["public-b"]: Destruction complete after 1s
+module.network.aws_route_table_association.this["db-b"]: Destruction complete after 1s
+module.network.aws_vpc_security_group_ingress_rule.app_flannel: Destruction complete after 1s
+module.network.aws_vpc_security_group_egress_rule.db_http: Destruction complete after 1s
+module.network.aws_route_table_association.this["app-a"]: Destruction complete after 1s
+module.network.aws_route_table.public: Destroying... [id=rtb-03da1d75d0aa3a7f0]
+module.network.aws_vpc_security_group_ingress_rule.db_from_app: Destruction complete after 1s
+module.network.aws_security_group.db: Destroying... [id=sg-01e746e228fac3b08]
+module.network.aws_security_group.app: Destroying... [id=sg-0352e55f7b33248f0]
+module.network.aws_security_group.alb: Destruction complete after 1s
+module.network.aws_security_group.app: Destruction complete after 1s
+module.network.aws_security_group.db: Destruction complete after 1s
+module.network.aws_route_table.public: Destruction complete after 1s
+module.network.aws_network_acl.db: Destruction complete after 2s
+module.network.aws_vpc_endpoint.s3: Still destroying... [id=vpce-0d39730a2fc4a5335, 00m10s elapsed]
+module.network.aws_vpc_endpoint.s3: Destruction complete after 12s
+module.network.aws_route_table.private[1]: Destroying... [id=rtb-0b5c57188b1e4e3ef]
+module.network.aws_route_table.private[0]: Destroying... [id=rtb-0f15f06e14e036547]
+module.network.aws_route_table.private[0]: Destruction complete after 1s
+module.network.aws_route_table.private[1]: Destruction complete after 2s
+module.network.aws_nat_gateway.this[0]: Destroying... [id=nat-0506a5abb8d03fdd3]
+module.network.aws_nat_gateway.this[0]: Still destroying... [id=nat-0506a5abb8d03fdd3, 00m10s elapsed]
+module.network.aws_nat_gateway.this[0]: Still destroying... [id=nat-0506a5abb8d03fdd3, 00m20s elapsed]
+module.network.aws_nat_gateway.this[0]: Still destroying... [id=nat-0506a5abb8d03fdd3, 00m30s elapsed]
+module.network.aws_nat_gateway.this[0]: Still destroying... [id=nat-0506a5abb8d03fdd3, 00m40s elapsed]
+module.network.aws_nat_gateway.this[0]: Still destroying... [id=nat-0506a5abb8d03fdd3, 00m50s elapsed]
+module.network.aws_nat_gateway.this[0]: Destruction complete after 52s
+module.network.aws_subnet.this["app-b"]: Destroying... [id=subnet-0d6a0d60c81c16e31]
+module.network.aws_subnet.this["db-a"]: Destroying... [id=subnet-0bf3477049e880198]
+module.network.aws_subnet.this["public-a"]: Destroying... [id=subnet-0788b4b85fd01d329]
+module.network.aws_subnet.this["public-b"]: Destroying... [id=subnet-0abe264900a728bef]
+module.network.aws_subnet.this["app-a"]: Destroying... [id=subnet-0d01753cec76769d5]
+module.network.aws_subnet.this["db-b"]: Destroying... [id=subnet-0909b9134a8008d2d]
+module.network.aws_eip.nat[0]: Destroying... [id=eipalloc-04afcb1ce4b844743]
+module.network.aws_eip.nat[0]: Destruction complete after 1s
+module.network.aws_internet_gateway.this: Destroying... [id=igw-09314d210e802ef9b]
+module.network.aws_subnet.this["db-b"]: Destruction complete after 1s
+module.network.aws_subnet.this["app-b"]: Destruction complete after 1s
+module.network.aws_subnet.this["db-a"]: Destruction complete after 1s
+module.network.aws_subnet.this["public-a"]: Destruction complete after 1s
+module.network.aws_subnet.this["app-a"]: Destruction complete after 1s
+module.network.aws_subnet.this["public-b"]: Destruction complete after 2s
+module.network.aws_internet_gateway.this: Destruction complete after 1s
+module.network.aws_vpc.this: Destroying... [id=vpc-096d8ca4c04e25aed]
+module.network.aws_vpc.this: Destruction complete after 1s
+
+Destroy complete! Resources: 52 destroyed.

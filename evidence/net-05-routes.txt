@@ -1,0 +1,61 @@
+[
+    {
+        "Name": "ci-aibol-amantai-2384-rt-public",
+        "Subnets": [
+            "subnet-0abe264900a728bef",
+            "subnet-0788b4b85fd01d329"
+        ],
+        "Routes": [
+            [
+                "10.204.0.0/16",
+                "local"
+            ],
+            [
+                "0.0.0.0/0",
+                "igw-09314d210e802ef9b"
+            ]
+        ]
+    },
+    {
+        "Name": "ci-aibol-amantai-2384-rt-private-b",
+        "Subnets": [
+            "subnet-0909b9134a8008d2d",
+            "subnet-0d6a0d60c81c16e31"
+        ],
+        "Routes": [
+            [
+                "10.204.0.0/16",
+                "local"
+            ],
+            [
+                "0.0.0.0/0",
+                "nat-0506a5abb8d03fdd3"
+            ],
+            [
+                "pl-63a5400a",
+                "vpce-0d39730a2fc4a5335"
+            ]
+        ]
+    },
+    {
+        "Name": "ci-aibol-amantai-2384-rt-private-a",
+        "Subnets": [
+            "subnet-0d01753cec76769d5",
+            "subnet-0bf3477049e880198"
+        ],
+        "Routes": [
+            [
+                "10.204.0.0/16",
+                "local"
+            ],
+            [
+                "0.0.0.0/0",
+                "nat-0506a5abb8d03fdd3"
+            ],
+            [
+                "pl-63a5400a",
+                "vpce-0d39730a2fc4a5335"
+            ]
+        ]
+    }
+]

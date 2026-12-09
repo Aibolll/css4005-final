@@ -1,0 +1,11 @@
+=== restore test ci-aibol-amantai-2384 2026-12-09T16:52:42Z (RTO 30 min) ===
+[1] downloaded campus-20261209T164838Z.dump (5038 B) in 2 s
+NOTICE:  database "campus_restore_test" does not exist, skipping
+[2] restored into fresh database campus_restore_test in 1 s
+[3] items: live=1 restored=1 (live may be higher: rows written after the backup)
+    newest restored row: 1 | Demo startup | 2026-12-09 16:46:33.951
+[4] TOTAL restore time: 3 s = 0 min 3 s (RTO 30 min = 1800 s)
+RESULT: PASS (restore finished within the RTO)
+log saved to /var/log/campus-db/restore-test-20261209T165242Z.log
+
+--- status: Success

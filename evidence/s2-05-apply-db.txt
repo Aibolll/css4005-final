@@ -1,0 +1,16 @@
+module.database.aws_instance.db["primary"]: Creating...
+module.database.aws_instance.db["replica"]: Creating...
+
+Error: creating EC2 Instance: operation error EC2: RunInstances, https response error StatusCode: 400, RequestID: d4aaadfc-1b5a-4941-ad21-87ec8027aae8, api error InvalidParameterCombination: Network interfaces and an instance-level security groups may not be specified on the same request
+
+  with module.database.aws_instance.db["primary"],
+  on modules\database\main.tf line 118, in resource "aws_instance" "db":
+ 118: resource "aws_instance" "db" {
+
+
+Error: creating EC2 Instance: operation error EC2: RunInstances, https response error StatusCode: 400, RequestID: 0f0c308a-461b-452f-b3d2-b7855f3335b0, api error InvalidParameterCombination: Network interfaces and an instance-level security groups may not be specified on the same request
+
+  with module.database.aws_instance.db["replica"],
+  on modules\database\main.tf line 118, in resource "aws_instance" "db":
+ 118: resource "aws_instance" "db" {
+

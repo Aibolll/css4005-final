@@ -1,0 +1,14 @@
+[Unit]
+Description=EBS snapshot of the PostgreSQL data disk + 14-day retention
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+# Non-root: runs as the postgres OS user (peer auth, instance profile for AWS).
+User=postgres
+Group=postgres
+ExecStart=/usr/local/lib/campus-db/ebs-snapshot.sh
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes

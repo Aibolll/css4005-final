@@ -1,0 +1,5 @@
+probe: ip-10-204-10-61.ec2.internal ip=10.204.10.61  2026-12-09T16:46:41Z
+TCP 10.204.20.10:5432 -> CONNECTED after 0s
+TCP 10.204.21.10:5432 -> CONNECTED after 0s
+
+--- status: Success

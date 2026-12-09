@@ -1,0 +1,44 @@
+[
+    {
+        "id": "snap-048e171ef7ca9804d",
+        "tags": [
+            {
+                "Key": "CreatedBy",
+                "Value": "ebs-snapshot.sh"
+            },
+            {
+                "Key": "Name",
+                "Value": "ci-aibol-amantai-2384-pgdata-20261209T164538Z"
+            },
+            {
+                "Key": "RetentionDays",
+                "Value": "14"
+            },
+            {
+                "Key": "Project",
+                "Value": "ci-aibol-amantai-2384"
+            }
+        ]
+    },
+    {
+        "id": "snap-060af74b267fc5064",
+        "tags": [
+            {
+                "Key": "CreatedBy",
+                "Value": "ebs-snapshot.sh"
+            },
+            {
+                "Key": "Project",
+                "Value": "ci-aibol-amantai-2384"
+            },
+            {
+                "Key": "Name",
+                "Value": "ci-aibol-amantai-2384-pgdata-20261209T164840Z"
+            },
+            {
+                "Key": "RetentionDays",
+                "Value": "14"
+            }
+        ]
+    }
+]

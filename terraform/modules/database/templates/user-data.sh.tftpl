@@ -1,0 +1,57 @@
+#!/bin/bash
+# User data of BOTH PostgreSQL nodes (one launch template). Rendered by Terraform.
+#
+# NO SECRETS HERE: only names of secrets, IPs and settings. Passwords are read
+# from Secrets Manager by fetch-secrets.sh with the instance profile
+# (LabInstanceProfile), never passed through user data.
+#
+# The node learns its role (primary / replica) from its own EC2 tag DbRole,
+# read through the instance metadata service (instance_metadata_tags = enabled).
+set -euo pipefail
+exec > >(tee -a /var/log/campus-db-bootstrap.log) 2>&1
+echo "=== user data start $(date -u +%FT%TZ) ==="
+
+install -d -m 0755 /etc/campus-db
+cat > /etc/campus-db/db.env <<'ENVEOF'
+PREFIX=${name_prefix}
+AWS_REGION=${region}
+AWS_DEFAULT_REGION=${region}
+BUCKET=${bucket}
+DB_NAME=${db_name}
+PG_VERSION=${pg_version}
+PRIMARY_IP=${primary_ip}
+REPLICA_IP=${replica_ip}
+APP_CIDRS="${app_cidrs}"
+DB_CIDRS="${db_cidrs}"
+REPLICATION_SLOT=replica_slot
+PASSWORD_MIN_LENGTH=${password_min_length}
+PASSWORD_MIN_SPECIAL=${password_min_special}
+BACKUP_INTERVAL_MIN=${backup_interval_min}
+RETENTION_DAYS=${retention_days}
+RTO_MINUTES=${rto_minutes}
+SECRET_DB_ADMIN=${secret_admin}
+SECRET_DB_APP_RW=${secret_app_rw}
+SECRET_DB_APP_RO=${secret_app_ro}
+SECRET_DB_REPLICATOR=${secret_replicator}
+ENVEOF
+chmod 0644 /etc/campus-db/db.env
+
+# AWS CLI v2 (official installer) to fetch scripts and secrets.
+APT="apt-get -o DPkg::Lock::Timeout=600 -yq"
+export DEBIAN_FRONTEND=noninteractive
+$APT update
+$APT install unzip curl ca-certificates
+curl -fsSL https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip -o /tmp/awscliv2.zip
+unzip -qo /tmp/awscliv2.zip -d /tmp
+/tmp/aws/install --update
+rm -rf /tmp/aws /tmp/awscliv2.zip
+
+# The DB scripts live in git (terraform/modules/database/scripts/) and are
+# uploaded to s3://${bucket}/scripts/db/ by Terraform.
+install -d -m 0755 /usr/local/lib/campus-db
+aws s3 cp "s3://${bucket}/scripts/db/" /usr/local/lib/campus-db/ --recursive --only-show-errors
+chmod 0755 /usr/local/lib/campus-db/*.sh
+chmod 0644 /usr/local/lib/campus-db/*.sql
+
+/usr/local/lib/campus-db/bootstrap-db.sh
+echo "=== user data done $(date -u +%FT%TZ) ==="

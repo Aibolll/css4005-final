@@ -1,0 +1,150 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadDbSecretsOnly",
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": "arn:aws:secretsmanager:us-east-1:ACCOUNT_ID:secret:ci-aibol-amantai-2384/db/*"
+    },
+    {
+      "Sid": "DecryptOnlyThroughSecretsManagerAndS3",
+      "Effect": "Allow",
+      "Action": [
+        "kms:Decrypt",
+        "kms:GenerateDataKey"
+      ],
+      "Resource": "arn:aws:kms:us-east-1:ACCOUNT_ID:key/KMS_KEY_ID",
+      "Condition": {
+        "StringEquals": {
+          "kms:ViaService": [
+            "secretsmanager.us-east-1.amazonaws.com",
+            "s3.us-east-1.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "ReadOwnBootScripts",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::ci-aibol-amantai-2384-files/scripts/db/*"
+    },
+    {
+      "Sid": "WriteAndReadOwnBackupPrefix",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::ci-aibol-amantai-2384-files/backups/*"
+    },
+    {
+      "Sid": "ListOwnBackupPrefix",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::ci-aibol-amantai-2384-files",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": "backups/*"
+        }
+      }
+    },
+    {
+      "Sid": "ShipOwnLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents",
+        "logs:DescribeLogStreams"
+      ],
+      "Resource": "arn:aws:logs:us-east-1:ACCOUNT_ID:log-group:/ci-aibol-amantai-2384/*"
+    },
+    {
+      "Sid": "PublishOwnMetrics",
+      "Effect": "Allow",
+      "Action": "cloudwatch:PutMetricData",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "cloudwatch:namespace": "ci-aibol-amantai-2384"
+        }
+      }
+    },
+    {
+      "Sid": "ListOwnScriptsPrefix",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::ci-aibol-amantai-2384-files",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": "scripts/db/*"
+        }
+      }
+    },
+    {
+      "Sid": "DescribeForSnapshotScript",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeVolumes",
+        "ec2:DescribeSnapshots"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SnapshotOnlyProjectDataVolumes",
+      "Effect": "Allow",
+      "Action": "ec2:CreateSnapshot",
+      "Resource": "arn:aws:ec2:us-east-1:ACCOUNT_ID:volume/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/Project": "ci-aibol-amantai-2384",
+          "aws:ResourceTag/Role": "pgdata"
+        }
+      }
+    },
+    {
+      "Sid": "CreateTaggedSnapshots",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateSnapshot",
+        "ec2:CreateTags"
+      ],
+      "Resource": "arn:aws:ec2:us-east-1::snapshot/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Project": "ci-aibol-amantai-2384"
+        }
+      }
+    },
+    {
+      "Sid": "DeleteOnlyOwnScriptSnapshots",
+      "Effect": "Allow",
+      "Action": "ec2:DeleteSnapshot",
+      "Resource": "arn:aws:ec2:us-east-1::snapshot/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/Project": "ci-aibol-amantai-2384",
+          "aws:ResourceTag/CreatedBy": "ebs-snapshot.sh"
+        }
+      }
+    },
+    {
+      "Sid": "FailoverRetagOwnDbInstances",
+      "Effect": "Allow",
+      "Action": "ec2:CreateTags",
+      "Resource": "arn:aws:ec2:us-east-1:ACCOUNT_ID:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/Project": "ci-aibol-amantai-2384",
+          "aws:ResourceTag/Tier": "db"
+        },
+        "ForAllValues:StringEquals": {
+          "aws:TagKeys": [
+            "DbRole"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+== post-destroy check 2026-12-09T17:04:34Z
+instances (not terminated):
+0
+volumes:
+0
+snapshots (all, any state):
+0
+NAT gateways (not deleted):
+0
+Elastic IPs:
+0
+VPCs with Project tag:
+0
+bucket ci-aibol-amantai-2384-files:
+aws: [ERROR]: An error occurred (404) when calling the HeadBucket operation: Not Found
+load balancers:
+0
+KMS key state (pending deletion is expected):
+PendingDeletion	2026-12-16T22:02:13.043000+05:00
+secrets with prefix:
+0

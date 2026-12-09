@@ -1,0 +1,71 @@
+== versioning
+{
+    "Status": "Enabled"
+}
+== public access block
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+== encryption
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "aws:kms",
+                    "KMSMasterKeyID": "arn:aws:kms:us-east-1:633116844163:key/1908605d-aea1-4743-84d9-87029e72fa3f"
+                },
+                "BucketKeyEnabled": true,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+== ownership
+{
+    "OwnershipControls": {
+        "Rules": [
+            {
+                "ObjectOwnership": "BucketOwnerEnforced"
+            }
+        ]
+    }
+}
+== policy
+{"Version":"2012-10-17","Statement":[{"Sid":"DenyInsecureTransport","Effect":"Deny","Principal":"*","Action":"s3:*","Resource":["arn:aws:s3:::ci-aibol-amantai-2384-files/*","arn:aws:s3:::ci-aibol-amantai-2384-files"],"Condition":{"Bool":{"aws:SecureTransport":"false"}}}]}
+== tags
+{
+    "TagSet": [
+        {
+            "Key": "Project",
+            "Value": "ci-aibol-amantai-2384"
+        },
+        {
+            "Key": "Environment",
+            "Value": "lab"
+        },
+        {
+            "Key": "Theme",
+            "Value": "Student Startups"
+        },
+        {
+            "Key": "ManagedBy",
+            "Value": "terraform"
+        },
+        {
+            "Key": "Name",
+            "Value": "ci-aibol-amantai-2384-files"
+        }
+    ]
+}
+== KMS alias -> key
+1908605d-aea1-4743-84d9-87029e72fa3f	Enabled	CUSTOMER

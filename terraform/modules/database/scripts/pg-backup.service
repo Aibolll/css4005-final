@@ -1,0 +1,14 @@
+[Unit]
+Description=Logical backup of PostgreSQL to S3 (pg_dump)
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+# Non-root: runs as the postgres OS user (peer auth, instance profile for AWS).
+User=postgres
+Group=postgres
+ExecStart=/usr/local/lib/campus-db/pg-backup.sh
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes

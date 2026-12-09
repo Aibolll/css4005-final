@@ -1,0 +1,7 @@
+ on_replica | id |    title     |       created_at        
+------------+----+--------------+-------------------------
+ t          |  1 | Demo startup | 2026-12-09 16:46:33.951
+(1 row)
+
+
+--- status: Success

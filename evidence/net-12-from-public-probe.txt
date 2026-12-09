@@ -1,0 +1,5 @@
+probe: ip-10-204-0-166.ec2.internal ip=10.204.0.166  2026-12-09T16:36:15Z
+TCP 10.204.20.10:5432 -> BLOCKED (no TCP handshake, timeout) after 6s
+TCP 10.204.21.10:5432 -> BLOCKED (no TCP handshake, timeout) after 6s
+
+--- status: Success

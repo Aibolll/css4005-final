@@ -1,0 +1,148 @@
+module.security.random_password.k3s_token: Refreshing state... [id=none]
+module.security.random_password.app_secret_key: Refreshing state... [id=none]
+module.security.random_password.db["app_rw"]: Refreshing state... [id=none]
+module.security.random_password.db["admin"]: Refreshing state... [id=none]
+module.security.random_password.db["replicator"]: Refreshing state... [id=none]
+module.security.random_password.db["app_ro"]: Refreshing state... [id=none]
+module.database.data.aws_ami.ubuntu: Reading...
+module.security.data.aws_partition.current: Reading...
+module.security.data.aws_caller_identity.current: Reading...
+module.storage.data.aws_default_tags.current: Reading...
+module.network.aws_vpc.this: Refreshing state... [id=vpc-0e8b3f4613b1a0dde]
+module.storage.data.aws_region.current: Reading...
+module.database.data.aws_default_tags.current: Reading...
+module.database.data.aws_region.current: Reading...
+module.network.data.aws_region.current: Reading...
+module.security.aws_kms_key.main: Refreshing state... [id=1908605d-aea1-4743-84d9-87029e72fa3f]
+module.security.data.aws_partition.current: Read complete after 0s [id=aws]
+module.database.data.aws_default_tags.current: Read complete after 0s [id=aws]
+module.network.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.storage.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.storage.data.aws_default_tags.current: Read complete after 0s [id=aws]
+module.database.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.storage.terraform_data.bucket: Refreshing state... [id=b6e04a92-be8e-c1a2-63e9-ec20eb7a0e02]
+module.netprobe.data.aws_ami.al2023[0]: Reading...
+module.storage.data.aws_iam_policy_document.files: Reading...
+module.storage.aws_s3_bucket_public_access_block.files: Refreshing state... [id=ci-aibol-amantai-2384-files]
+module.storage.aws_s3_bucket_ownership_controls.files: Refreshing state... [id=ci-aibol-amantai-2384-files]
+module.storage.aws_s3_bucket_versioning.files: Refreshing state... [id=ci-aibol-amantai-2384-files]
+module.storage.data.aws_iam_policy_document.files: Read complete after 0s [id=47852228]
+module.database.aws_s3_object.db_scripts["ebs-snapshot.timer"]: Refreshing state... [id=ci-aibol-amantai-2384-files/scripts/db/ebs-snapshot.timer]
+module.database.aws_s3_object.db_scripts["pg-backup.sh"]: Refreshing state... [id=ci-aibol-amantai-2384-files/scripts/db/pg-backup.sh]
+module.security.data.aws_caller_identity.current: Read complete after 0s [id=633116844163]
+module.database.aws_s3_object.db_scripts["restore-test.sh"]: Refreshing state... [id=ci-aibol-amantai-2384-files/scripts/db/restore-test.sh]
+module.database.aws_s3_object.db_scripts["db-status.sh"]: Refreshing state... [id=ci-aibol-amantai-2384-files/scripts/db/db-status.sh]
+module.database.aws_s3_object.db_scripts["failover.sh"]: Refreshing state... [id=ci-aibol-amantai-2384-files/scripts/db/failover.sh]
+module.database.aws_s3_object.db_scripts["fetch-secrets.sh"]: Refreshing state... [id=ci-aibol-amantai-2384-files/scripts/db/fetch-secrets.sh]
+module.database.aws_s3_object.db_scripts["db-demo.sh"]: Refreshing state... [id=ci-aibol-amantai-2384-files/scripts/db/db-demo.sh]
+module.database.aws_s3_object.db_scripts["pg-backup.timer"]: Refreshing state... [id=ci-aibol-amantai-2384-files/scripts/db/pg-backup.timer]
+module.database.aws_s3_object.db_scripts["bootstrap-db.sh"]: Refreshing state... [id=ci-aibol-amantai-2384-files/scripts/db/bootstrap-db.sh]
+module.database.data.aws_ami.ubuntu: Read complete after 2s [id=ami-0f3cf53976cd62294]
+module.database.aws_s3_object.db_scripts["db-secrets.service"]: Refreshing state... [id=ci-aibol-amantai-2384-files/scripts/db/db-secrets.service]
+module.database.aws_s3_object.db_scripts["roles.sql"]: Refreshing state... [id=ci-aibol-amantai-2384-files/scripts/db/roles.sql]
+module.database.aws_s3_object.db_scripts["ebs-snapshot.service"]: Refreshing state... [id=ci-aibol-amantai-2384-files/scripts/db/ebs-snapshot.service]
+module.database.aws_s3_object.db_scripts["pg-backup.service"]: Refreshing state... [id=ci-aibol-amantai-2384-files/scripts/db/pg-backup.service]
+module.database.aws_s3_object.db_scripts["ebs-snapshot.sh"]: Refreshing state... [id=ci-aibol-amantai-2384-files/scripts/db/ebs-snapshot.sh]
+module.netprobe.data.aws_ami.al2023[0]: Read complete after 2s [id=ami-0f89c34c58de6af79]
+module.storage.aws_s3_bucket_policy.files: Refreshing state... [id=ci-aibol-amantai-2384-files]
+module.security.aws_secretsmanager_secret.app_secret_key: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/app/secret_key-b7HEFG]
+module.security.aws_kms_alias.main: Refreshing state... [id=alias/ci-aibol-amantai-2384]
+module.security.aws_secretsmanager_secret.k3s_token: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/k3s/token-b7HEFG]
+module.security.aws_secretsmanager_secret.db["admin"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/admin-lw0rdQ]
+module.security.aws_secretsmanager_secret.db["replicator"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/replicator-TYhGdz]
+module.security.aws_secretsmanager_secret.db["app_rw"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/app_rw-41N6t2]
+module.security.aws_secretsmanager_secret.db["app_ro"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/app_ro-Z9Kq6E]
+module.storage.aws_s3_bucket_lifecycle_configuration.files: Refreshing state... [id=ci-aibol-amantai-2384-files]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.files: Refreshing state... [id=ci-aibol-amantai-2384-files]
+module.database.aws_ebs_volume.pgdata["replica"]: Refreshing state... [id=vol-0f8b80aaf4866e69b]
+module.database.aws_ebs_volume.pgdata["primary"]: Refreshing state... [id=vol-022ced103df8299eb]
+module.security.aws_secretsmanager_secret_version.app_secret_key: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/app/secret_key-b7HEFG|terraform-cBKhnmCSkKbIygZr0zsLQsxecR]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-004bf0ba64674dd23]
+module.network.aws_security_group.db: Refreshing state... [id=sg-09b1e6fea5ed9d91a]
+module.network.aws_security_group.app: Refreshing state... [id=sg-061197f13b15c68c7]
+module.network.aws_default_security_group.this: Refreshing state... [id=sg-091e2411de6847cf3]
+module.network.aws_security_group.alb: Refreshing state... [id=sg-0ec056a12d7638ac5]
+module.network.aws_subnet.this["app-b"]: Refreshing state... [id=subnet-05e1151b10a4afcb3]
+module.network.aws_subnet.this["public-b"]: Refreshing state... [id=subnet-01a1a5fe693d0329c]
+module.network.aws_subnet.this["db-a"]: Refreshing state... [id=subnet-05116d6e941aa1d6e]
+module.network.aws_subnet.this["db-b"]: Refreshing state... [id=subnet-09a19a8bf4951030e]
+module.network.aws_subnet.this["app-a"]: Refreshing state... [id=subnet-05a598677b2429755]
+module.network.aws_subnet.this["public-a"]: Refreshing state... [id=subnet-0c2621786c543b916]
+module.security.aws_secretsmanager_secret_version.k3s_token: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/k3s/token-b7HEFG|terraform-tNIb7BJdvAWMnjHPnkijmAGscm]
+module.security.aws_secretsmanager_secret_version.db["app_rw"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/app_rw-41N6t2|terraform-JDAIr0OD58FqqADd5LgH08jwqL]
+module.security.aws_secretsmanager_secret_version.db["replicator"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/replicator-TYhGdz|terraform-HbGOfQH1wqALWTr8frRNO0Cfyc]
+module.security.aws_secretsmanager_secret_version.db["app_ro"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/app_ro-Z9Kq6E|terraform-aIM4BnlKA4zHhRu4he4uI37XkS]
+module.security.aws_secretsmanager_secret_version.db["admin"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/admin-lw0rdQ|terraform-6l8hMn5om3Adte6Ub6yDhG1qvo]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-03d85c6845ac4ff01]
+module.network.aws_eip.nat[0]: Refreshing state... [id=eipalloc-026bfa6eb6cbce446]
+module.network.aws_vpc_security_group_egress_rule.db_replication: Refreshing state... [id=sgr-039681b22a054969f]
+module.network.aws_vpc_security_group_egress_rule.db_http: Refreshing state... [id=sgr-041bc2d41100e86ab]
+module.network.aws_vpc_security_group_ingress_rule.db_replication: Refreshing state... [id=sgr-01155cc31da877753]
+module.network.aws_vpc_security_group_egress_rule.db_https: Refreshing state... [id=sgr-0a11fa91ad8da52eb]
+module.netprobe.aws_security_group.probe_public[0]: Refreshing state... [id=sg-0413d2bab4c0a44d1]
+module.network.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-08459c98b9c436922]
+module.network.aws_vpc_security_group_ingress_rule.alb_https: Refreshing state... [id=sgr-03556d72e34467554]
+module.netprobe.aws_vpc_security_group_egress_rule.probe_public_all[0]: Refreshing state... [id=sgr-0de0f4630342b5334]
+module.network.aws_network_acl.db: Refreshing state... [id=acl-0193fda934a1f10be]
+module.database.aws_launch_template.db: Refreshing state... [id=lt-03d3a5ee8798605a9]
+module.network.aws_nat_gateway.this[0]: Refreshing state... [id=nat-0ab01d23843a9f292]
+module.network.aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-0472ff5f555ab4b48]
+module.network.aws_vpc_security_group_ingress_rule.app_flannel: Refreshing state... [id=sgr-0766382b3bb021442]
+module.network.aws_vpc_security_group_egress_rule.app_to_db: Refreshing state... [id=sgr-041a262a1e6b8887f]
+module.network.aws_vpc_security_group_egress_rule.app_http: Refreshing state... [id=sgr-0d549bf724f868aa6]
+module.network.aws_vpc_security_group_egress_rule.app_to_app: Refreshing state... [id=sgr-042ba74d70007883a]
+module.network.aws_vpc_security_group_ingress_rule.app_kubelet: Refreshing state... [id=sgr-098ce5c15dc8634d5]
+module.network.aws_vpc_security_group_ingress_rule.app_k3s_api: Refreshing state... [id=sgr-080dfaf90f19e0777]
+module.network.aws_vpc_security_group_egress_rule.app_https: Refreshing state... [id=sgr-0f2c7df3a9509f419]
+module.network.aws_vpc_security_group_ingress_rule.db_from_app: Refreshing state... [id=sgr-0ffd5389a433a61c1]
+module.network.aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-03fd63aa6be6724c2]
+module.network.aws_route_table.private[1]: Refreshing state... [id=rtb-0260216b6026ab7b2]
+module.network.aws_route_table.private[0]: Refreshing state... [id=rtb-044fcee8b923a7a0c]
+module.network.aws_network_acl_rule.db_in_ephemeral: Refreshing state... [id=nacl-715344722]
+module.network.aws_network_acl_rule.db_in_pg_deny_all: Refreshing state... [id=nacl-3512165473]
+module.network.aws_network_acl_rule.db_out_http: Refreshing state... [id=nacl-3981436644]
+module.network.aws_network_acl_rule.db_out_https: Refreshing state... [id=nacl-1995090571]
+module.network.aws_network_acl_rule.db_out_replies_vpc: Refreshing state... [id=nacl-2597401620]
+module.network.aws_network_acl_rule.db_out_pg_to_db[1]: Refreshing state... [id=nacl-3237652411]
+module.network.aws_network_acl_rule.db_out_pg_to_db[0]: Refreshing state... [id=nacl-24410235]
+module.network.aws_network_acl_rule.db_in_pg_from_app[0]: Refreshing state... [id=nacl-1455582857]
+module.network.aws_network_acl_rule.db_in_pg_from_app[1]: Refreshing state... [id=nacl-3446088422]
+module.network.aws_network_acl_rule.db_in_pg_from_db[0]: Refreshing state... [id=nacl-2337584908]
+module.network.aws_network_acl_rule.db_in_pg_from_db[1]: Refreshing state... [id=nacl-284293987]
+module.database.aws_instance.db["replica"]: Refreshing state... [id=i-010df7ede6325c657]
+module.database.aws_instance.db["primary"]: Refreshing state... [id=i-096cf3dcdf88b84b1]
+module.network.aws_vpc_endpoint.s3: Refreshing state... [id=vpce-0bc2590fd96e919fc]
+module.network.aws_route_table_association.this["public-a"]: Refreshing state... [id=rtbassoc-030a31b9bd485ce3e]
+module.network.aws_route_table_association.this["public-b"]: Refreshing state... [id=rtbassoc-0f4875de90912be92]
+module.network.aws_route_table_association.this["db-a"]: Refreshing state... [id=rtbassoc-0b8946c7f6875eec9]
+module.network.aws_route_table_association.this["db-b"]: Refreshing state... [id=rtbassoc-0fe4201a77118d8f3]
+module.network.aws_route_table_association.this["app-b"]: Refreshing state... [id=rtbassoc-07b7861b871cef62b]
+module.network.aws_route_table_association.this["app-a"]: Refreshing state... [id=rtbassoc-0a1e07deacdc76f9d]
+module.netprobe.aws_instance.probe["public"]: Refreshing state... [id=i-0075d942f5bf3564a]
+module.netprobe.aws_instance.probe["app"]: Refreshing state... [id=i-0af31e4b7e773872d]
+module.database.aws_volume_attachment.pgdata["primary"]: Refreshing state... [id=vai-10187225]
+module.database.aws_volume_attachment.pgdata["replica"]: Refreshing state... [id=vai-666874249]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # module.database.aws_s3_object.db_scripts["bootstrap-db.sh"] will be updated in-place
+  ~ resource "aws_s3_object" "db_scripts" {
+        id                                    = "ci-aibol-amantai-2384-files/scripts/db/bootstrap-db.sh"
+      ~ source_hash                           = "fbf3c8a894dbfd770650d7cadd43627c" -> "f49abce0efa8e48d737bbf52fc942535"
+        tags                                  = {}
+      ~ version_id                            = "null" -> (known after apply)
+        # (29 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"

@@ -1,0 +1,11 @@
+# Every @INTERVAL@ minutes (variant RPO = 15 min); bootstrap-db.sh fills in the value.
+[Unit]
+Description=Run ebs-snapshot every @INTERVAL@ minutes
+
+[Timer]
+OnCalendar=*:0/@INTERVAL@
+Persistent=true
+RandomizedDelaySec=30
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,200 @@
+module.network.data.aws_region.current: Reading...
+module.network.aws_vpc.this: Refreshing state... [id=vpc-096d8ca4c04e25aed]
+module.network.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-09314d210e802ef9b]
+module.network.aws_default_security_group.this: Refreshing state... [id=sg-0fda57cb49c524a9e]
+module.network.aws_security_group.alb: Refreshing state... [id=sg-0107a6f98d99f3346]
+module.network.aws_security_group.db: Refreshing state... [id=sg-01e746e228fac3b08]
+module.network.aws_security_group.app: Refreshing state... [id=sg-0352e55f7b33248f0]
+module.network.aws_subnet.this["db-a"]: Refreshing state... [id=subnet-0bf3477049e880198]
+module.network.aws_subnet.this["public-b"]: Refreshing state... [id=subnet-0abe264900a728bef]
+module.network.aws_subnet.this["db-b"]: Refreshing state... [id=subnet-0909b9134a8008d2d]
+module.network.aws_subnet.this["app-b"]: Refreshing state... [id=subnet-0d6a0d60c81c16e31]
+module.network.aws_subnet.this["app-a"]: Refreshing state... [id=subnet-0d01753cec76769d5]
+module.network.aws_subnet.this["public-a"]: Refreshing state... [id=subnet-0788b4b85fd01d329]
+module.network.aws_vpc_security_group_ingress_rule.db_replication: Refreshing state... [id=sgr-00b44ab0857499d36]
+module.network.aws_vpc_security_group_egress_rule.db_http: Refreshing state... [id=sgr-0d7790b9c1e088c5a]
+module.network.aws_vpc_security_group_egress_rule.db_https: Refreshing state... [id=sgr-03ad947e8a288a7cf]
+module.network.aws_vpc_security_group_egress_rule.db_replication: Refreshing state... [id=sgr-06f7279f20d300705]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-03da1d75d0aa3a7f0]
+module.network.aws_eip.nat[0]: Refreshing state... [id=eipalloc-04afcb1ce4b844743]
+module.network.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-07075dfa5c380b486]
+module.network.aws_vpc_security_group_ingress_rule.alb_https: Refreshing state... [id=sgr-0dcc1dc350f908f97]
+module.network.aws_vpc_security_group_egress_rule.app_to_db: Refreshing state... [id=sgr-02c6ffea7586b79b4]
+module.network.aws_vpc_security_group_egress_rule.app_to_app: Refreshing state... [id=sgr-00c3c44cc70c3c0c8]
+module.network.aws_vpc_security_group_ingress_rule.app_kubelet: Refreshing state... [id=sgr-07266a747c44c2735]
+module.network.aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-0f608c7cca5f36c05]
+module.network.aws_vpc_security_group_egress_rule.app_https: Refreshing state... [id=sgr-0467449ea47b5694b]
+module.network.aws_vpc_security_group_ingress_rule.app_flannel: Refreshing state... [id=sgr-0807ee3a83f7c4fa9]
+module.network.aws_vpc_security_group_egress_rule.app_http: Refreshing state... [id=sgr-0d28f8fac005bf2d7]
+module.network.aws_vpc_security_group_ingress_rule.db_from_app: Refreshing state... [id=sgr-0940c10cb8f3b26eb]
+module.network.aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-0645b8068134e4e2c]
+module.network.aws_vpc_security_group_ingress_rule.app_k3s_api: Refreshing state... [id=sgr-0499247f4bebfb12a]
+module.network.aws_network_acl.db: Refreshing state... [id=acl-0481d574e20042a2d]
+module.network.aws_nat_gateway.this[0]: Refreshing state... [id=nat-0506a5abb8d03fdd3]
+module.network.aws_network_acl_rule.db_in_ephemeral: Refreshing state... [id=nacl-2604744697]
+module.network.aws_network_acl_rule.db_out_http: Refreshing state... [id=nacl-80898527]
+module.network.aws_network_acl_rule.db_in_pg_from_app[0]: Refreshing state... [id=nacl-3877640738]
+module.network.aws_network_acl_rule.db_in_pg_from_db[1]: Refreshing state... [id=nacl-2702413768]
+module.network.aws_network_acl_rule.db_out_replies_vpc: Refreshing state... [id=nacl-1934408495]
+module.network.aws_network_acl_rule.db_in_pg_from_db[0]: Refreshing state... [id=nacl-985056167]
+module.network.aws_network_acl_rule.db_out_https: Refreshing state... [id=nacl-2675385776]
+module.network.aws_network_acl_rule.db_in_pg_deny_all: Refreshing state... [id=nacl-1622479050]
+module.network.aws_network_acl_rule.db_in_pg_from_app[1]: Refreshing state... [id=nacl-2089113165]
+module.network.aws_network_acl_rule.db_out_pg_to_db[1]: Refreshing state... [id=nacl-694626432]
+module.network.aws_network_acl_rule.db_out_pg_to_db[0]: Refreshing state... [id=nacl-3907647296]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.network.aws_route_table.private[0] will be created
+  + resource "aws_route_table" "private" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + nat_gateway_id             = "nat-0506a5abb8d03fdd3"
+                # (12 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Name" = "ci-aibol-amantai-2384-rt-private-a"
+        }
+      + tags_all         = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "ci-aibol-amantai-2384-rt-private-a"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + vpc_id           = "vpc-096d8ca4c04e25aed"
+    }
+
+  # module.network.aws_route_table.private[1] will be created
+  + resource "aws_route_table" "private" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + nat_gateway_id             = "nat-0506a5abb8d03fdd3"
+                # (12 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Name" = "ci-aibol-amantai-2384-rt-private-b"
+        }
+      + tags_all         = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "ci-aibol-amantai-2384-rt-private-b"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + vpc_id           = "vpc-096d8ca4c04e25aed"
+    }
+
+  # module.network.aws_route_table_association.this["app-a"] will be created
+  + resource "aws_route_table_association" "this" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = "subnet-0d01753cec76769d5"
+    }
+
+  # module.network.aws_route_table_association.this["app-b"] will be created
+  + resource "aws_route_table_association" "this" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = "subnet-0d6a0d60c81c16e31"
+    }
+
+  # module.network.aws_route_table_association.this["db-a"] will be created
+  + resource "aws_route_table_association" "this" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = "subnet-0bf3477049e880198"
+    }
+
+  # module.network.aws_route_table_association.this["db-b"] will be created
+  + resource "aws_route_table_association" "this" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = "subnet-0909b9134a8008d2d"
+    }
+
+  # module.network.aws_route_table_association.this["public-a"] will be created
+  + resource "aws_route_table_association" "this" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = "rtb-03da1d75d0aa3a7f0"
+      + subnet_id      = "subnet-0788b4b85fd01d329"
+    }
+
+  # module.network.aws_route_table_association.this["public-b"] will be created
+  + resource "aws_route_table_association" "this" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = "rtb-03da1d75d0aa3a7f0"
+      + subnet_id      = "subnet-0abe264900a728bef"
+    }
+
+  # module.network.aws_vpc_endpoint.s3 will be created
+  + resource "aws_vpc_endpoint" "s3" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = (known after apply)
+      + region                = "us-east-1"
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.us-east-1.s3"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "Name" = "ci-aibol-amantai-2384-vpce-s3"
+        }
+      + tags_all              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "ci-aibol-amantai-2384-vpce-s3"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + vpc_endpoint_type     = "Gateway"
+      + vpc_id                = "vpc-096d8ca4c04e25aed"
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+Plan: 9 to add, 0 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"
