@@ -3,18 +3,25 @@
 > Built from REPORT_TEMPLATE. Every claim links to a file in this repo or to an
 > evidence item in `evidence/` (see EVIDENCE_TODO.md). Sections marked TODO are filled
 > in as each module is finished.
+>
+> **Working status (remove before submission).** Done and evidenced live: steps 1-3 (network, security + storage,
+> database; live session 2026-12-09, then destroyed). Markers `TODO(шаг N)` refer to the remaining build steps:
+> шаг 4 = ECR image + k3s cluster + workload; шаг 5 = ALB/HTTPS, autoscaling, load test; шаг 6 = CI/CD + monitoring;
+> шаг 7 = drills (DB failover, node/zone failure, self-healing); шаг 8 = cost, Well-Architected, final clean
+> apply/destroy timing; шаг 9 = final report polish. `TODO(student)` = only the student can provide it.
+> The section-by-section status table is at the end of this file.
 
 ## 0. Cover
 
 | | |
 |---|---|
 | Student | Aibol Amantai, student ID: S23067378 |
-| Course / stream | CSS4005: TODO (ENG-1 / ENG-2) |
+| Course / stream | CSS4005: TODO(student): ENG-1 or ENG-2 |
 | Track | AWS: AWS Academy Learner Lab |
 | Region / zones | `us-east-1`, zones `us-east-1a`, `us-east-1b` |
-| Repository | TODO: https://github.com/Aibolll/<repo> |
-| Demo video (if torn down) | TODO |
-| Submission date | TODO |
+| Repository | https://github.com/Aibolll/css4005-final (TODO(student): make sure it is public before submission) |
+| Demo video (if torn down) | TODO(шаг 9) |
+| Submission date | TODO(student) |
 
 ## 1. Variant applied
 
@@ -22,30 +29,49 @@ All values live in one file: [`terraform/terraform.tfvars`](terraform/terraform.
 
 | Field | My value | Where it is applied (file / screenshot) |
 |---|---|---|
-| theme | Student startups (items = startups) | `app_name`, `item_type` in tfvars → `APP_NAME` ConfigMap (TODO k8s step) |
+| theme | Student startups (items = startups) | `app_name`, `item_type` in tfvars → `APP_NAME` ConfigMap: TODO(шаг 4) |
 | resource_prefix | `ci-aibol-amantai-2384` | `Name` of every resource (`${var.name_prefix}-…`), `Project` tag via provider `default_tags` ([providers.tf](terraform/providers.tf)); evidence net-03…net-08 |
 | vpc_cidr | `10.204.0.0/16` | [modules/network/main.tf](terraform/modules/network/main.tf), 6 × /24 subnets (§3) |
-| traffic_pattern | steady | TODO: ASG target tracking with a modest target, load test |
+| traffic_pattern | steady | TODO(шаг 5): ASG target tracking with a modest target, load test |
 | rpo | 15 min | streaming replica + `pg-backup.timer` and `ebs-snapshot.timer` every 15 min (`backup_interval_minutes = var.rpo_minutes`, [main.tf](terraform/main.tf)); [ADR-003](docs/adr/0003-backups-rpo-15-min.md) |
-| rto | 30 min | [restore-test.sh](terraform/modules/database/scripts/restore-test.sh) PASS/FAIL against 30 min; [failover.sh](terraform/modules/database/scripts/failover.sh) timing; TODO: measured values |
-| monthly_budget_usd | 15 | [COST_LOG.md](COST_LOG.md); lab spend counter (Budgets unavailable) TODO |
+| rto | 30 min | [restore-test.sh](terraform/modules/database/scripts/restore-test.sh) PASS/FAIL against 30 min; [failover.sh](terraform/modules/database/scripts/failover.sh) timing. Measured: restore **3 s** (near-empty DB, see §7) in [db-08-restore-test.txt](evidence/db-08-restore-test.txt); failover TODO(шаг 7) |
+| monthly_budget_usd | 15 | [COST_LOG.md](COST_LOG.md): ~$0.12 spent after 3 sessions (own estimate); lab spend counter screenshot TODO(student): add to `evidence/`; budget alert attempt TODO(шаг 8) |
 | db_engine | postgresql | PostgreSQL 17 on EC2: primary 10.204.20.10 (1a) + replica 10.204.21.10 (1b) ([database/main.tf](terraform/modules/database/main.tf)) |
 | clickhouse_required | no | not deployed (`clickhouse_required = false`) |
-| cluster | k3s-on-autoscaled-vms | TODO: k3s server + agent ASG (min 2, max 4) |
-| hpa_cpu_target | 50 | TODO: HPA manifest |
-| password_min_length | 13 | DB: `credcheck.password_min_length = 13` ([bootstrap-db.sh](terraform/modules/database/scripts/bootstrap-db.sh)); app: `PASSWORD_MIN_LENGTH` default 13 ([security.py](app/security.py)); CI: [test_password_policy.py](tests/test_password_policy.py) |
+| cluster | k3s-on-autoscaled-vms | TODO(шаг 4): k3s server + agent ASG (min 2, max 4) |
+| hpa_cpu_target | 50 | TODO(шаг 4): HPA manifest |
+| password_min_length | 13 | DB: `credcheck.password_min_length = 13` ([bootstrap-db.sh](terraform/modules/database/scripts/bootstrap-db.sh)); app: `PASSWORD_MIN_LENGTH` default 13 ([security.py](app/security.py)); CI: [test_password_policy.py](tests/test_password_policy.py). Live DB evidence: [db-05-demo.txt](evidence/db-05-demo.txt) |
 | password_require_symbol | no | DB: `credcheck.password_min_special = 0`; app: `PASSWORD_REQUIRE_SYMBOL=false`; CI test; generated passwords have no symbols |
-| alert_cpu_pct | 70 | TODO: CloudWatch alarm |
-| alert_5xx_per_min | 10 | TODO: CloudWatch alarm |
-| backup_retention_days | 14 | S3 lifecycle: `backups/` expire after 14 d, noncurrent versions after 14 d ([storage/main.tf](terraform/modules/storage/main.tf)); `ebs-snapshot.sh` deletes snapshots older than 14 d ([ebs-snapshot.sh](terraform/modules/database/scripts/ebs-snapshot.sh)) |
+| alert_cpu_pct | 70 | TODO(шаг 6): CloudWatch alarm |
+| alert_5xx_per_min | 10 | TODO(шаг 6): CloudWatch alarm |
+| backup_retention_days | 14 | S3 lifecycle: `backups/` expire after 14 d, noncurrent versions after 14 d ([storage/main.tf](terraform/modules/storage/main.tf)); `ebs-snapshot.sh` deletes snapshots older than 14 d ([ebs-snapshot.sh](terraform/modules/database/scripts/ebs-snapshot.sh)). Evidence: lifecycle [st-02-lifecycle.json](evidence/st-02-lifecycle.json), snapshot tag `RetentionDays=14` [db-07-snapshots.json](evidence/db-07-snapshots.json) |
 
 ## 2. Architecture
 
 ### 2.1 Diagram
-![Architecture](docs/architecture.png)
+![Architecture](docs/architecture.drawio.png)
+
+Source: [docs/architecture.drawio](docs/architecture.drawio). The diagram was drawn as the target design before the
+build. TODO(шаг 9):
+- fix the overlapping labels and add the `us-east-1b` zone label;
+- replace the "WAL / dumps" arrow with "pg_dump every 15 min": there is **no** WAL archiving, see ADR-003;
+- re-check it against the final k3s/ALB/monitoring build.
 
 ### 2.2 Shared responsibility
-TODO
+| Layer | AWS (provider) | Us (this design) |
+|---|---|---|
+| Physical, hypervisor, AZ power/network | yes | no |
+| EC2, EBS, S3, KMS, Secrets Manager services themselves | yes | no |
+| VPC design, subnets, routes, SGs, NACL | gives the tools | **us**: §3 |
+| Guest OS (Ubuntu) patching, hardening | no | **us**: unattended-upgrades, IMDSv2, no SSH (§4) |
+| **Database** (install, config, replication, backups, failover, upgrades, monitoring) | nothing: we chose not to use RDS | **us**: all of §7. With RDS, AWS would do backups, patching and failover |
+| Encryption at rest / in transit configuration | KMS hardware, TLS endpoints | **us**: CMK, SSE-KMS, `sslmode=require`, TLS-only bucket policy |
+| Identity | IAM service; in the lab, `LabRole` is fixed by the lab owner | **us**: least-privilege design ([docs/iam/](docs/iam/README.md)), not enforceable in the lab |
+| Kubernetes control plane and nodes (k3s on EC2) | nothing (not EKS) | **us**: TODO(шаг 4) |
+| Application code, secrets handling, data | no | **us** |
+
+Self-hosting PostgreSQL moves the whole DB row from AWS to us. That is why §7 needs our own backup scripts,
+a restore test and a failover drill.
 
 ### 2.3 Architecture Decision Records (≥ 4)
 
@@ -55,8 +81,8 @@ TODO
 | ADR-002 | PostgreSQL 17 on Ubuntu 24.04, async streaming replication, credcheck, manual failover | [docs/adr/0002-postgresql-async-replication.md](docs/adr/0002-postgresql-async-replication.md) |
 | ADR-003 | Backups for RPO 15 min: replica + pg_dump to S3 + script EBS snapshots (DLM is hourly and needs a role) | [docs/adr/0003-backups-rpo-15-min.md](docs/adr/0003-backups-rpo-15-min.md) |
 | ADR-004 | Learner Lab: the S3 bucket is created by a script (`terraform_data`) because an SCP denies `s3:GetBucketObjectLockConfiguration`; all bucket settings stay Terraform resources | [docs/adr/0004-lab-s3-bucket-workaround.md](docs/adr/0004-lab-s3-bucket-workaround.md) |
-| ADR-005 | TODO: k3s on an ASG, ingress path ALB → Traefik NodePort | |
-| ADR-006 | TODO: TLS with a self-signed certificate imported to ACM | |
+| ADR-005 | TODO(шаг 4): k3s on an ASG, ingress path ALB → Traefik NodePort | |
+| ADR-006 | TODO(шаг 5): TLS with a self-signed certificate imported to ACM | |
 
 ## 3. Networking
 
@@ -77,7 +103,16 @@ NAT, routes, S3 endpoint), `security_groups.tf`, `nacl.tf`.
 | ci-aibol-amantai-2384-db-b | db (replica) | us-east-1b | 10.204.21.0/24 | rt-private-b → NAT (public-a) |
 
 `map_public_ip_on_launch = false` on every subnet. Private route tables also carry the S3
-gateway endpoint route (S3 traffic bypasses the NAT). Evidence: net-04, net-05, net-09.
+gateway endpoint route (S3 traffic bypasses the NAT).
+
+Evidence (session 1, 2026-12-09):
+- [net-03-vpc.txt](evidence/net-03-vpc.txt): the VPC and its CIDR;
+- [net-04-subnets.txt](evidence/net-04-subnets.txt): 6 subnets, AZ, CIDR, `MapPublicIpOnLaunch = False`;
+- [net-05-routes.txt](evidence/net-05-routes.txt): routes to IGW / NAT plus the S3 endpoint (`vpce-…`) routes;
+- [net-10-nat.txt](evidence/net-10-nat.txt): one NAT in public-a;
+- [net-02-outputs.txt](evidence/net-02-outputs.txt): Terraform subnet plan output.
+
+TODO(student): VPC Resource map screenshot `net-09-resource-map.png`.
 
 ### Security groups (chained by reference)
 
@@ -100,7 +135,9 @@ gateway endpoint route (S3 traffic bypasses the NAT). Evidence: net-04, net-05, 
 | sg-db | out | 0.0.0.0/0 | 443, 80/tcp | S3 backups, Secrets Manager, SSM, packages |
 
 The VPC default SG is managed by Terraform with **no rules** (`aws_default_security_group`).
-Evidence: net-06, net-07.
+Evidence:
+- [net-06-sg-rules.txt](evidence/net-06-sg-rules.txt): all rules, sources are SG references;
+- [net-07-no-public-inbound.txt](evidence/net-07-no-public-inbound.txt): the only `0.0.0.0/0` inbound rules are sg-alb 80/443.
 
 ### Second layer: NACL on the db subnets
 
@@ -120,12 +157,20 @@ independent of the SGs, so a mistake in sg-db is still blocked at the subnet bor
 | 130 | out | allow | tcp 80 | 0.0.0.0/0 | package mirrors |
 | * | out | deny | all | 0.0.0.0/0 | default |
 
-Evidence: net-08.
+Evidence: [net-08-nacl.txt](evidence/net-08-nacl.txt).
 
-### DB unreachable test
-TODO (after the database step): no public IP on DB nodes (net-11), Reachability Analyzer
-IGW → DB:5432 and ALB → DB:5432 both *not reachable* (net-12, net-13), app node → DB:5432
-succeeds (net-14).
+### DB unreachable test (done, session 3, 2026-12-09)
+We used two temporary `t3.micro` probe instances (module [netprobe](terraform/modules/netprobe/main.tf), enabled only
+with `-var enable_network_probes=true`, destroyed with the rest) instead of Reachability Analyzer ($0.10 per analysis).
+
+| From | To | Result | Evidence |
+|---|---|---|---|
+| Internet (student laptop) | NAT EIP :5432 and 10.204.20.10:5432 | `TcpTestSucceeded = False`; the DB nodes have **no public IP** | [net-11-db-no-public-ip.txt](evidence/net-11-db-no-public-ip.txt) |
+| public tier (probe in public-a, own SG) | 10.204.20.10 / 10.204.21.10 :5432 | **BLOCKED** (no TCP handshake, 6 s timeout) | [net-12-from-public-probe.txt](evidence/net-12-from-public-probe.txt) |
+| app tier (probe in app-a with sg-app) | 10.204.20.10 / 10.204.21.10 :5432 | **CONNECTED** (the allowed path) | [net-13-from-app-probe.txt](evidence/net-13-from-app-probe.txt) |
+
+So the only path to 5432 is from sg-app. The public probe is stopped by sg-db (source is not sg-app) and, as a
+second layer, by NACL rule 190 (public subnet CIDR is not in rules 100/101/110/111).
 
 ## 4. Compute, Linux and the Kubernetes cluster
 
@@ -146,13 +191,35 @@ succeeds (net-14).
 - **Survives lab stop/start**: `postgresql@17-main`, `db-secrets.service` and both timers are `enabled`.
   The data disk is in `/etc/fstab` by UUID (`nofail`). Private IPs are fixed (.10), and nothing depends on a
   public IP.
-- TODO evidence: `systemctl status`, `ss -tulpn` (db-status.sh).
+- Evidence: [db-03-status-primary.txt](evidence/db-03-status-primary.txt) and
+  [db-04-status-replica.txt](evidence/db-04-status-replica.txt), output of
+  [db-status.sh](terraform/modules/database/scripts/db-status.sh):
+  - `systemctl status postgresql@17-main` active;
+  - the timers;
+  - `ss -tulpn`: PostgreSQL on `127.0.0.1` and the private IP only;
+  - secret files `-r-------- postgres`.
+- **Finding (open)**: the same `ss -tulpn` output shows **port 22 listening** (`ssh.socket`, enabled by default in
+  Ubuntu 24.04). It is not reachable: no SG or NACL rule allows 22, and there is no key pair. Still, an unused
+  listener should be off. TODO(шаг 4): `systemctl disable --now ssh.socket ssh.service` in bootstrap, then re-capture.
+- TODO(student): evidence that `unattended-upgrades` is active (today the claim above is based on the code only).
 
 ### Kubernetes cluster
-TODO
+TODO(шаг 4):
+- build (k3s server + agent ASG) and nodes per zone (`kubectl get nodes -L topology.kubernetes.io/zone`);
+- Deployment (replicas, requests/limits, probes, non-root) and zone spreading;
+- Service + Ingress, ConfigMap, and the Secret created from Secrets Manager at deploy time;
+- HPA 50 % and rollout history.
+
+Node/zone failure drill: TODO(шаг 7).
 
 ## 5. Load balancing and auto scaling
-TODO
+TODO(шаг 5):
+- ALB listeners with health check `/readyz`;
+- pod and node scaling policies for `steady`;
+- load test with graphs;
+- HTTPS with a self-signed certificate in ACM.
+
+Self-healing demo: TODO(шаг 7).
 
 ## 6. Storage
 
@@ -180,8 +247,27 @@ Code: [`terraform/modules/storage/main.tf`](terraform/modules/storage/main.tf).
 > S3 bucket checks, because there is no `aws_s3_bucket` resource (§10). In a real account: `aws_s3_bucket` +
 > `force_destroy`. Decision record: [ADR-004](docs/adr/0004-lab-s3-bucket-workaround.md).
 
-TODO: lifecycle JSON from `aws s3api get-bucket-lifecycle-configuration`, a presigned URL that works and
-then expires (the app change for presigned downloads comes later), DB data disk + snapshots (step 3).
+Evidence (session 3, read back from the AWS API after apply):
+- [st-01-bucket-settings.txt](evidence/st-01-bucket-settings.txt): versioning `Enabled`, all 4 Block Public Access
+  flags `true`, SSE `aws:kms` with our key + `BucketKeyEnabled`, `BucketOwnerEnforced`, the `DenyInsecureTransport`
+  policy and the `Project` tag;
+- [st-02-lifecycle.json](evidence/st-02-lifecycle.json): the 3 lifecycle rules (`expire-noncurrent-versions`,
+  `attachments-to-standard-ia`, `backups-retention`).
+
+Not yet:
+- TODO(student): console screenshot, anonymous-access and plain-HTTP denial tests (`st-03`…`st-06` in EVIDENCE_TODO).
+- TODO(шаг 4): presigned URL working and then expiring. The app still streams downloads through itself; the
+  presigned-URL change comes with the k3s deploy.
+
+### DB data disk and snapshots
+- Separate 10 GB gp3 data volume per DB node, `Encrypted = True` (CMK), next to a separate 10 GB root volume:
+  [db-02-volumes.txt](evidence/db-02-volumes.txt); mounted at `/var/lib/postgresql` (`lsblk`/`df` in
+  [db-03-status-primary.txt](evidence/db-03-status-primary.txt)).
+- Snapshot every 15 min by a systemd timer. Run log: [db-06-backup-snapshot-run.txt](evidence/db-06-backup-snapshot-run.txt).
+  Snapshots with tags `Project`, `CreatedBy=ebs-snapshot.sh`, `RetentionDays=14`:
+  [db-07-snapshots.json](evidence/db-07-snapshots.json). The 14-day deletion is done by the script; it was not
+  observed live (a lab session lasts hours, not 14 days).
+- TODO(student): add the EC2 → Snapshots console screenshot taken on 2026-12-09 as `evidence/db-10-snapshots-console.png`.
 
 ## 7. Self-hosted database
 
@@ -199,31 +285,56 @@ Code: [`terraform/modules/database/`](terraform/modules/database/). Decisions: [
 | Replication | asynchronous streaming, physical slot `replica_slot` (`max_slot_wal_keep_size = 2GB`), TLS (`sslmode=require`), user `replicator` |
 | Network | SG: 5432 only from sg-app and sg-db; NACL; `pg_hba.conf`: `hostssl` for app_rw/app_ro only from the app subnets, replication only from the db subnets, everything else `reject` |
 
-TODO evidence: `pg_stat_replication` on the primary, `pg_stat_wal_receiver` + lag on the replica (db-status.sh).
+Evidence (session 3, 2026-12-09):
+- primary: `pg_stat_replication`: `replica | 10.204.21.10 | streaming | async`, write/replay lag about 1-4 ms,
+  slot `replica_slot` active ([db-03-status-primary.txt](evidence/db-03-status-primary.txt));
+- replica: `in_recovery = t`, `pg_stat_wal_receiver` status `streaming` from 10.204.20.10
+  ([db-04-status-replica.txt](evidence/db-04-status-replica.txt));
+- a row inserted on the primary by db-demo.sh is readable on the replica
+  ([db-09-replication-proof.txt](evidence/db-09-replication-proof.txt)).
+
+These lags were measured on an idle database, so they say nothing about lag under load. Replication-lag
+monitoring: TODO(шаг 6).
+
+Bootstrap did not work the first time. Fixes found live:
+- `createcluster.conf` was overwritten, so `conf.d` was missing;
+- credcheck's history table was exposed in the app DB;
+- the launch-template SG conflicted with the fixed private IP.
+
+All three were fixed in the scripts and Terraform (see the commit `Steps 1-3`); the run logs are `evidence/s2-*.txt`.
 
 ### Roles ([roles.sql](terraform/modules/database/scripts/roles.sql))
 | Role | Rights | Denied action shown ([db-demo.sh](terraform/modules/database/scripts/db-demo.sh)) |
 |---|---|---|
 | `admin` | owns database `campus`, schema `public` and table `items`; not used by the app | (owner) |
-| `app_rw` | `SELECT, INSERT, UPDATE, DELETE` on tables, `USAGE` on sequences; **no DDL**; connection limit 50 | `CREATE TABLE hack` → *permission denied for schema public*; `DROP TABLE items` → *must be owner of table items* |
-| `app_ro` | `SELECT` only; `default_transaction_read_only = on`; connection limit 10 | `INSERT` → *cannot execute INSERT in a read-only transaction*; in a `READ WRITE` transaction → *permission denied for table items* |
+| `app_rw` | `SELECT, INSERT, UPDATE, DELETE` on `items`, `USAGE, SELECT` on `items_id_seq` (+ default privileges for future admin tables); **no DDL**; connection limit 50 | `CREATE TABLE hack` → *permission denied for schema public*; `DROP TABLE items` → *must be owner of table items* |
+| `app_ro` | `SELECT` on `items` only (+ default privileges); `default_transaction_read_only = on`; connection limit 10 | `INSERT` → *cannot execute INSERT in a read-only transaction*; in a `READ WRITE` transaction → *permission denied for table items* |
 | `replicator` | `REPLICATION` only | n/a |
 
 The template app runs `create_all()` at startup and would need `CREATE` on the schema. Here `admin` creates the
 `items` table at bootstrap, and `create_all()` skips existing tables. So `app_rw` is DML-only, stricter than the
 template's example script.
 
+Evidence: [db-05-demo.txt](evidence/db-05-demo.txt): the allowed actions succeed, and every denied action above
+fails with exactly the quoted error.
+
 ### Password policy (min 13, symbol not required)
 - **DB**: the `credcheck` extension (`shared_preload_libraries`). Settings: `password_min_length = 13`,
   `password_min_special = 0`, upper/lower/digit ≥ 1, `encrypted_password_allowed = off`. The built-in
-  `passwordcheck` cannot be used: its minimum length is hard-coded to 8.
+  `passwordcheck` cannot be used: its minimum length is hard-coded to 8. The extension objects (including the
+  password-history table) live in the maintenance DB `postgres`, not in `campus`, so app roles cannot read them.
 - **App**: `/api/admin/check-password` uses `PASSWORD_MIN_LENGTH=13` and `PASSWORD_REQUIRE_SYMBOL=false`
   ([security.py](app/security.py)). A symbol is reported but not required.
 - **CI**: the step *Password policy* runs [test_password_policy.py](tests/test_password_policy.py). It reads the
   variant from `terraform.tfvars`, checks the app defaults and the boundary cases (12 chars rejected, 13 accepted,
   no symbol accepted), and checks that the Terraform generator settings always produce compliant passwords.
-- TODO evidence: db-demo.sh output: `Short1Abc` (9), `Abcdefghij12` (12) and `studentstartups2384` rejected;
-  `StudentStartups2384` accepted.
+- Evidence: [db-05-demo.txt](evidence/db-05-demo.txt):
+  - `credcheck.password_min_length = 13`, `password_min_special = 0`;
+  - 9 characters → *password length should match … (13)*; 12 characters → same error;
+  - no upper-case letter → *does not contain … password_min_upper*;
+  - 19 characters with upper/lower/digit and **no symbol** → `CREATE ROLE` succeeds.
+- App endpoint evidence on the live cluster: TODO(шаг 4) (`db-13-check-password-api.txt`). CI step screenshot:
+  TODO(student).
 
 ### Backups and RPO 15 min
 | Layer | Schedule | Where | Retention |
@@ -232,13 +343,24 @@ template's example script.
 | `pg_dump -Fc` ([pg-backup.sh](terraform/modules/database/scripts/pg-backup.sh)) | systemd timer `*:0/15` | `s3://ci-aibol-amantai-2384-files/backups/campus/` (SSE-KMS, via S3 endpoint) | S3 lifecycle 14 d |
 | EBS snapshot of the data disk ([ebs-snapshot.sh](terraform/modules/database/scripts/ebs-snapshot.sh)) | systemd timer `*:0/15`, `CHECKPOINT` first | EBS snapshots tagged `Project`, `CreatedBy` | script deletes snapshots > 14 d |
 
-Both timers run only on the current primary (`pg_is_in_recovery()`). DLM is not used: its minimum is 1 hour and
+Both timers run only on the current primary (`pg_is_in_recovery()`). Evidence:
+- [db-06-backup-snapshot-run.txt](evidence/db-06-backup-snapshot-run.txt): `systemctl list-timers` with the next
+  run 15 min later, `pg-backup: OK s3://…/campus-20261209T164838Z.dump`, `ebs-snapshot: created snap-…`;
+- the timers had already fired by themselves at 16:45 UTC, right after bootstrap (two dumps in S3 by then). DLM is not used: its minimum is 1 hour and
 it needs an IAM role, which the lab forbids. Worst-case data loss: ≤ 15 min (both nodes lost). On failover:
 replication lag.
 
 ### Restore test ([restore-test.sh](terraform/modules/database/scripts/restore-test.sh))
 Newest dump from S3 → fresh database `campus_restore_test` → row count and newest row compared with the live DB
-→ total time against RTO 30 min → PASS/FAIL. Log in `/var/log/campus-db/`. TODO: measured time.
+→ total time against RTO 30 min → PASS/FAIL. Log in `/var/log/campus-db/`.
+
+**Measured (2026-12-09)**: download 2 s + restore 1 s = **3 s total**, RTO 1800 s → **PASS**. Data check: 1 row
+in both, newest restored row = `Demo startup` ([db-08-restore-test.txt](evidence/db-08-restore-test.txt)).
+
+**Caveat**: the database held one row (5 KB dump), so 3 s says the procedure works, not how long a real
+restore takes. Restore time grows with data size. A meaningful number needs a seeded DB, TODO(шаг 7): load
+e.g. 100k rows, re-run. Also, this test restores the *logical* dump. Restoring the EBS snapshot (new volume →
+attach → start PostgreSQL) was not timed.
 
 ### Failover drill ([failover.sh](terraform/modules/database/scripts/failover.sh))
 1. Stop the primary instance (`aws ec2 stop-instances`), note t0.
@@ -246,7 +368,8 @@ Newest dump from S3 → fresh database `campus_restore_test` → row count and n
    replay lag (data loss), runs `pg_promote()` and times it, and re-tags the node `DbRole=primary`.
 3. Point the app's `DB_HOST` to 10.204.21.10 (ConfigMap + rollout, k8s step) and note t1 when `/readyz` = 200.
 4. RTO = t1 − t0 (target < 30 min); RPO = replay lag (seconds).
-TODO: measured values. After the drill, the old primary is rebuilt as a replica (lab: destroy/apply;
+TODO(шаг 7): measured values. The drill was deliberately postponed to the session with the k3s cluster, so
+that step 3 measures real app downtime. After the drill, the old primary is rebuilt as a replica (lab: destroy/apply;
 production: `pg_rewind`).
 
 ### Self-hosted vs managed (RDS)
@@ -295,11 +418,19 @@ CMK `alias/ci-aibol-amantai-2384`:
 
 The variant policy is min length **13** with **no symbol required**. The generated passwords are 24 characters with
 no symbols, and a validation enforces `db_password_length >= password_min_length`.
-Instances read secrets at boot with the instance profile and write them to `*_FILE` paths with mode `0400`
-(steps 3-4).
+Instances read secrets at boot with the instance profile and write them to `*_FILE` paths with mode `0400`.
+On DB nodes this is verified in [db-03-status-primary.txt](evidence/db-03-status-primary.txt) (`-r-------- postgres`
+for admin, app_ro, app_rw, replicator). k3s nodes and pods: TODO(шаг 4).
+TODO(student): `sec-01`…`sec-05` (secrets list, KMS rotation, outputs, LabRole screenshot) were not captured in
+session 3; see EVIDENCE_TODO.
 
 ### Where secrets are NOT
-- Not in git: `terraform.tfvars` has no secrets, and gitleaks runs in CI (TODO).
+- Not in git: `terraform.tfvars` has no secrets. Before each commit, the staged diff was checked by a pattern scan
+  (AWS key IDs, session tokens, private keys, `password = "…"`, state/plan files). This is a local `grep`, **not**
+  gitleaks; gitleaks in CI is TODO(шаг 6).
+- Not in the evidence files: the user data in the committed plans (`H4sI…`, gzip+base64) was decoded and contains
+  only secret **names**. The `24-char` strings in `db-04` are WAL file names. AWS account ID and ARNs do appear in
+  the logs: an account ID is not a secret.
 - Not in Terraform outputs: only names and ARNs are output, never `random_password.*.result`.
 - Not in user data: boot scripts receive only the secret **name**.
 - **Terraform state does contain them.** State is local, `.gitignore`d, and stays on the student's laptop.
@@ -317,34 +448,121 @@ Automatic rotation needs a Lambda with its own IAM role, which the lab cannot cr
 4. Once all pods are on the new user, disable the old login. TODO: perform it once (stretch).
 
 ## 9. Containers and CI/CD
-TODO
+Current CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) = the template's lint + tests, plus a separate step
+**Password policy (variant ci-aibol-amantai-2384 - min 13, symbol not required)**.
+
+A real "failed run that a check blocked": the first push of steps 1-3 failed on `ruff check` (bandit rules
+S603/S607, `subprocess.run(["aws", …])` in [lab_bucket.py](terraform/modules/storage/scripts/lab_bucket.py)):
+https://github.com/Aibolll/css4005-final/actions/runs/48358026359. It was fixed by a per-line `# noqa` with a
+written justification (argv list, no shell, fixed subcommands, values only from our Terraform config). The rules
+stay enabled for the rest of the code. TODO(student): screenshots `ci-01` (red) and `ci-02` (green).
+
+TODO(шаг 4/6): image, ECR with immutable tags and scan, the full pipeline (gitleaks → Trivy → IaC scan → push with
+SHA tag → deploy → rollback), and how CI authenticates (lab credentials as GitHub secrets).
 
 ## 10. Security checks: findings table
-TODO
+Partial: steps 1-3 only. Rows marked TODO get filled when the tool runs in CI.
+
+| Check | Tool | Finding | Severity | Status (fixed / accepted + why) |
+|---|---|---|---|---|
+| Secret scan | gitleaks | not run yet; a local pattern scan of the staged diff found nothing | n/a | TODO(шаг 6) |
+| Image scan | Trivy / ECR | no image built yet | n/a | TODO(шаг 4/6) |
+| IaC scan | Trivy config / tfsec / Checkov | not run yet. **Known gap**: with no `aws_s3_bucket` resource (ADR-004), the S3 bucket checks do not evaluate the bucket; the settings are proven by the API evidence instead (§6) | n/a | TODO(шаг 6) |
+| Code lint (security rules) | ruff (bandit S6xx) | S603/S607: subprocess call in `lab_bucket.py` | low | **accepted** with a per-line `noqa` + reason; CI run 48358026359 |
+| Password policy | DB + app + CI test | DB rejects 9 and 12 characters and no upper-case; accepts 19 characters without a symbol ([db-05-demo.txt](evidence/db-05-demo.txt)); CI test step | n/a | **pass** (app endpoint live check TODO(шаг 4)) |
+| Network review | manual | DB 5432 reachable only from sg-app (net-11/12/13); only 0/0 inbound = ALB 80/443 (net-07) | n/a | **pass** |
+| Network review | manual | `ssh.socket` listens on :22 on DB nodes (db-03); not reachable (no SG/NACL rule, no key) | low | **open**: disable in bootstrap, TODO(шаг 4) |
+| Storage review | manual | versioning, SSE-KMS, BPA ×4, ACLs off, TLS-only, lifecycle: all present (st-01/02) | n/a | **pass** |
+| IAM review | manual | all instances use the broad `LabRole` | medium | **accepted**: lab limitation; least-privilege JSON in [docs/iam/](docs/iam/README.md) |
+| TLS | manual | DB replication `sslmode=require`, app → DB `hostssl` only; ALB HTTPS not built yet | n/a | partial; ALB TODO(шаг 5) |
 
 ## 11. Infrastructure as Code
-Modules: `network`, `security`, `storage` (done); `database`, `compute`, `monitoring` (skeletons).
+Modules: `network`, `security`, `storage`, `database`, `netprobe` (done, applied live); `compute`, `monitoring`
+(skeletons, TODO(шаг 4-6)).
 State: local backend, `terraform.tfstate` is .gitignored (it contains generated passwords) and stays on the
 student's laptop. Learner Lab wipes resources when the lab is reset, so an S3 backend would be lost together
-with them. TODO: fmt/validate in CI.
+with them. `terraform fmt`/`validate` were run locally before every apply; in CI: TODO(шаг 6).
+Provider: `hashicorp/aws ~> 6.0` (6.75.0 locked in `.terraform.lock.hcl`). **Other provider versions were not tested**
+as a fix for the S3 SCP problem (ADR-004 explains why we did not pursue it).
 
 Timings so far: network module, 52 resources. `destroy` took **91 s** (evidence/net-99-destroy.txt). The first network `apply` was
 interrupted while it waited for the NAT Gateway. The orphaned NAT was brought back under Terraform with
 `terraform import`, and the apply then finished in 18 s. A clean, uninterrupted full-platform
-apply will be timed at the end (TODO).
+apply will be timed at the end, TODO(шаг 8).
+
+Session 3 (2026-12-09): the full steps 1-3 stack is 104 resources, **destroy 103 s**
+([s2-10-destroy.txt](evidence/s2-10-destroy.txt)), with an empty-account check afterwards
+([s2-11-post-destroy-check.txt](evidence/s2-11-post-destroy-check.txt)). The apply is **not** a clean timing. It ran
+in several parts (21:06-21:42) because live bugs were fixed in between (S3 SCP, EC2 SG parameter, bootstrap
+scripts): see `evidence/s2-00`…`s2-09`. This is honest evidence of iterative fixing, not of reproducibility.
 
 ## 12. Monitoring and logging
-TODO
+TODO(шаг 6):
+- dashboards for LB, app RED, nodes/pods/HPA and DB;
+- ≥ 4 alarms (CPU > 70 %, 5xx > 10/min, unhealthy targets, replication lag), one shown firing and resolving;
+- centralized logs and the saved query by `request_id`.
 
 ## 13. High availability, Well-Architected and cost
-TODO. Running cost log: [COST_LOG.md](COST_LOG.md).
+- Zone-failure drill: TODO(шаг 7).
+- Well-Architected paragraphs, one per pillar: TODO(шаг 8), once the platform is complete.
+- Cost:
+  - our own running log, [COST_LOG.md](COST_LOG.md): ~$0.12 after 3 sessions, plus at worst $0.23 per KMS key
+    pending deletion;
+  - Pricing Calculator 24/7 estimate: TODO(шаг 8);
+  - budget alert / lab counter screenshot: TODO(student).
+- Teardown proof so far:
+  - session 1: [net-99-teardown-check.txt](evidence/net-99-teardown-check.txt);
+  - session 3: [s2-11-post-destroy-check.txt](evidence/s2-11-post-destroy-check.txt): 0 instances, volumes,
+    snapshots, NAT, EIP, VPC, LB, secrets; bucket 404; KMS key `PendingDeletion`.
 
 ## 14. Reflection
-TODO
+*To be written by the student in their own words. Questions to answer (delete this line and the questions):*
+
+- **The hardest problem and how you solved it.** Candidates from steps 1-3:
+  - the orphaned NAT after an interrupted apply (`terraform import`);
+  - the Learner Lab SCP that broke `aws_s3_bucket` (ADR-004);
+  - bootstrap bugs found only on real VMs (`conf.d`, credcheck table permissions, launch template + fixed IP).
+
+  Which one taught you the most, and why?
+- **What would you do differently / next?** E.g.:
+  - test boot scripts on a single throwaway VM before the full stack;
+  - a seeded DB for a meaningful restore time;
+  - disable `ssh.socket` from the start.
+- **How did you use the AI assistant?** What did you ask it to do, and what did you check yourself? Where was it
+  wrong or did it need correcting (e.g. bootstrap bugs it wrote and then fixed live)? How did you verify the code
+  you can defend orally?
 
 ### Sources and tools
 - k3s networking requirements (inbound ports): https://docs.k3s.io/installation/requirements#networking
 - AWS VPC docs: NACL rules and ephemeral ports; traffic that NACLs and SGs do not filter (Amazon DNS, IMDS, Time Sync).
 - AWS docs: Secrets Manager `recovery_window_in_days`, S3 lifecycle minimums (STANDARD_IA ≥ 30 days), `kms:ViaService`.
+- AWS docs: troubleshooting S3 403 errors (explicit deny in an SCP): https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html
+- KodeKloud forum: Terraform `aws_s3_bucket` read blocked by a lab SCP (similar case, `GetAccelerateConfiguration`):
+  https://kodekloud.com/community/t/terraform-error-accessdenied-scp-on-s3-getaccelerateconfiguration-in-lab/492667
+- credcheck extension: https://github.com/HexaCluster/credcheck; PostgreSQL apt repository (PGDG): https://wiki.postgresql.org/wiki/Apt
 - AI assistant: Claude Code (Anthropic) was used to draft the Terraform modules, the ADR and this report skeleton.
   The student reviewed every file and can explain it.
+
+---
+
+## Report status (working table, remove before submission)
+
+| Section | Status | Missing |
+|---|---|---|
+| 0 Cover | partial | stream, public-repo check, submission date, demo video |
+| 1 Variant | partial | cluster, HPA, traffic, alarms (steps 4-6); lab counter screenshot |
+| 2.1 Diagram | partial | fix labels, drop "WAL", match the final build |
+| 2.2 Shared responsibility | done (design) | k3s row details after step 4 |
+| 2.3 ADRs | done for 1-4 | ADR-005 (k3s/ingress), ADR-006 (TLS) |
+| 3 Networking | **done** | VPC Resource map screenshot |
+| 4 Compute / k8s | DB nodes done | ssh.socket fix, unattended-upgrades proof, the whole cluster part (step 4), drills (step 7) |
+| 5 LB / autoscaling | not started | all (step 5) |
+| 6 Storage | mostly done | presigned URL (step 4), st-03…06 tests, console screenshots |
+| 7 Database | mostly done | failover drill (step 7), seeded restore timing, app endpoint check, replication lag monitoring |
+| 8 Identity / secrets | partial | sec-01…05 evidence, k3s secret files, gitleaks |
+| 9 CI/CD | started | full pipeline (step 6), CI screenshots |
+| 10 Findings | partial | gitleaks, Trivy image, IaC scan results |
+| 11 IaC | partial | fmt/validate in CI, clean apply timing |
+| 12 Monitoring | not started | all (step 6) |
+| 13 HA / WA / cost | partial | drills, WA paragraphs, calculator estimate |
+| 14 Reflection | questions only | written by the student |

@@ -58,13 +58,13 @@
 
 ### Тест «БД недоступна» (делаем после шага database, когда есть инстансы)
 
-- [ ] `net-11-db-no-public-ip.txt`: у DB-инстансов нет публичного IP:
+- [x] (2026-12-09) `net-11-db-no-public-ip.txt`: у DB-инстансов нет публичного IP (+ проверка с ноутбука: NAT EIP:5432 и 10.204.20.10:5432 → False):
   ```
   aws ec2 describe-instances --filters Name=tag:Project,Values=ci-aibol-amantai-2384 Name=tag:Tier,Values=db --query "Reservations[].Instances[].{Name:Tags[?Key=='Name']|[0].Value,Private:PrivateIpAddress,Public:PublicIpAddress}" --output table
   ```
-- [ ] `net-12-reachability-internet.png`: VPC Reachability Analyzer: source = IGW, destination = ENI БД, порт 5432 → **Not reachable** (~$0.10 за анализ)
-- [ ] `net-13-reachability-public.png`: Reachability Analyzer: source = ENI ALB (публичный tier), destination = ENI БД, порт 5432 → **Not reachable**
-- [ ] `net-14-db-from-app.txt`: для контраста с k3s-ноды через SSM: `nc -vz -w 3 <db-private-ip> 5432` → succeeded
+- [x] **заменено** на `net-12-from-public-probe.txt` (t3.micro в public-a → 10.204.20.10/21.10:5432 = BLOCKED, timeout). Reachability Analyzer не запускали (экономия $0.10/анализ); по желанию: `net-12-reachability-internet.png`: VPC Reachability Analyzer: source = IGW, destination = ENI БД, порт 5432 → **Not reachable** (~$0.10 за анализ)
+- [ ] (необязательно, если хватит probe-теста) `net-13-reachability-public.png`: Reachability Analyzer: source = ENI ALB (публичный tier), destination = ENI БД, порт 5432 → **Not reachable**
+- [x] **снято как** `net-13-from-app-probe.txt` (t3.micro в app-a с sg-app → CONNECTED на оба IP). Исходный план: `net-14-db-from-app.txt`: для контраста с k3s-ноды через SSM: `nc -vz -w 3 <db-private-ip> 5432` → succeeded
 
 ## R8 / §8 Identity и секреты (модуль security)
 
@@ -89,12 +89,12 @@
   git grep -nE "resource \"aws_iam_(role|user|policy|instance_profile)" -- terraform/   # пустой вывод = OK
   ```
 - [ ] `sec-05-labrole.png`: **скриншот** IAM → Roles → LabRole (показать, что роль общая и широкая = gap; рядом `docs/iam/*.json`)
-- [ ] (шаг database/k3s) `sec-06-file-perms.txt`: через SSM на ноде `ls -l /run/secrets/` → `-r-------- ... app`
+- [~] DB-ноды: права `-r-------- postgres` видны в `db-03-status-primary.txt` (раздел «secret files»). Осталось для k3s (шаг 4): `sec-06-file-perms.txt`: через SSM на ноде `ls -l /run/secrets/` → `-r-------- ... app`
 - [ ] (шаг CI) gitleaks на всей истории: зелёный прогон
 
 ## R6 / §6 Storage (модуль storage)
 
-- [ ] `st-01-bucket-settings.txt`:
+- [x] (2026-12-09) `st-01-bucket-settings.txt`:
   ```
   aws s3api get-bucket-versioning --bucket ci-aibol-amantai-2384-files
   aws s3api get-public-access-block --bucket ci-aibol-amantai-2384-files
@@ -102,7 +102,7 @@
   aws s3api get-bucket-ownership-controls --bucket ci-aibol-amantai-2384-files
   aws s3api get-bucket-policy --bucket ci-aibol-amantai-2384-files --query Policy --output text
   ```
-- [ ] `st-02-lifecycle.json`: lifecycle JSON для отчёта:
+- [x] (2026-12-09) `st-02-lifecycle.json`: lifecycle JSON для отчёта:
   ```
   aws s3api get-bucket-lifecycle-configuration --bucket ci-aibol-amantai-2384-files > ..\evidence\st-02-lifecycle.json
   ```
@@ -163,6 +163,24 @@ Bootstrap занимает ~5–8 минут после `apply`. Прогрес�
 - [x] (2026-12-09, без Reachability Analyzer: `net-11` ноутбук, `net-12` probe-public = BLOCKED, `net-13` probe-app = CONNECTED) `db-11-db-unreachable`: Reachability Analyzer IGW → ENI БД:5432 = not reachable (см. net-12/13)
 - [ ] `db-12-password-ci.png`: скриншот шага CI «Password policy (variant … min 13, symbol not required)» зелёный
 - [ ] После последней сессии: `bash scripts/cleanup-db-snapshots.sh --delete` (снапшоты не удаляются через `terraform destroy`)
+
+## Пробелы шагов 1–3 (снять в следующую живую сессию, вместе с шагом 4)
+
+Это то, на что REPORT.md сейчас ссылается как TODO. Ничего из этого ещё не снято:
+
+- [ ] **Сохранить в `evidence/` скриншоты, сделанные 2026-12-09** (студент уже снял их, файлов в репо пока нет):
+  `db-10-snapshots-console.png` (EC2 → Snapshots) и `cost-01-lab-counter-2026-12-09.png` (счётчик расходов лабы)
+- [ ] `net-09-resource-map.png`: скриншот VPC Resource map (не снят ни в сессии 1, ни в сессии 3)
+- [ ] `sec-01-secrets-list.txt`, `sec-02-kms.txt`, `sec-03-outputs-no-secrets.txt` (команды выше в разделе R8). Не сняты в сессии 3
+- [ ] `sec-04-no-iam-resources.txt`: можно снять **без облака**: `git grep -nE "resource \"aws_iam_" -- terraform/`
+- [ ] `sec-05-labrole.png`: скриншот IAM → Roles → LabRole
+- [ ] `st-03-public-denied.txt`, `st-04-http-denied.txt`, `st-05-versions.txt`, `st-06-bucket.png`: не сняты
+- [ ] `db-11-unattended-upgrades.txt`: на DB-ноде `systemctl status unattended-upgrades --no-pager; cat /etc/apt/apt.conf.d/20auto-upgrades` (в отчёте сейчас утверждение только по коду)
+- [ ] `db-12-ssh-socket.txt`: **находка**: `ss -tulpn` в `db-03` показывает, что на DB-нодах слушает порт 22 (`ssh.socket` Ubuntu 24.04). SG и NACL его не пропускают, но лучше отключить в bootstrap (`systemctl disable --now ssh.socket ssh.service`) и переснять `ss -tulpn`
+- [ ] `ci-01-failed-ruff.png`: скриншот красного прогона CI, который остановил ruff (S603/S607 в `lab_bucket.py`): https://github.com/Aibolll/css4005-final/actions/runs/48358026359
+- [ ] `ci-02-green.png`: скриншот зелёного прогона после фикса (коммит `f2e6e5f` и позже)
+- [ ] `db-13-check-password-api.txt` (шаг 4): `curl -sk -X POST https://<alb>/api/admin/check-password -H "content-type: application/json" -d '{"password":"Short1Abc"}'` → `ok: false`; с `StudentStartups2384` → `ok: true`
+- [ ] Чистый замер `terraform apply` всей платформы (в сессии 3 apply шёл частями из-за исправлений, поэтому честного времени нет)
 
 ## Следующие модули (будут дополнены)
 
