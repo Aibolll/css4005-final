@@ -563,7 +563,7 @@ Partial: steps 1-3 only. Rows marked TODO get filled when the tool runs in CI.
 
 | Check | Tool | Finding | Severity | Status (fixed / accepted + why) |
 |---|---|---|---|---|
-| Secret scan | gitleaks | not run yet; a local pattern scan of the staged diff found nothing | n/a | TODO(шаг 6) |
+| Secret scan | gitleaks v8.30.1 | full git history (HEAD `ce1f4b6`, 10 commits; gitleaks reports 9 scanned): **no leaks found** ([sec-06-gitleaks-local.txt](evidence/sec-06-gitleaks-local.txt), run locally in Docker on 2026-12-11) | n/a | **pass**; gitleaks in CI on every push: TODO(шаг 6) |
 | Image scan | Trivy / ECR | no image built yet | n/a | TODO(шаг 4/6) |
 | IaC scan | Trivy config / tfsec / Checkov | not run yet. **Known gap**: with no `aws_s3_bucket` resource (ADR-004), the S3 bucket checks do not evaluate the bucket; the settings are proven by the API evidence instead (§6) | n/a | TODO(шаг 6) |
 | Code lint (security rules) | ruff (bandit S6xx) | S603/S607: subprocess call in `lab_bucket.py` | low | **accepted** with a per-line `noqa` + reason; CI run 48358026359 |

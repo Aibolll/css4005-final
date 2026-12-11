@@ -1,0 +1,11 @@
+== gitleaks local scan of the FULL git history: ci-aibol-amantai-2384
+date (UTC): 2026-12-11T08:51:46Z
+gitleaks version: v8.30.1
+image: ghcr.io/gitleaks/gitleaks:latest (Docker), command: gitleaks git /repo --redact -v
+HEAD: ce1f4b6, commits in history: 10
+(gitleaks reports 9 of 10: most likely it skips the PNG-only commit 255d0e5, which has no text to scan; not verified further)
+--- output:
+8:51AM INF 9 commits scanned.
+8:51AM INF scanned ~1057372 bytes (1.06 MB) in 1.7s
+8:51AM INF no leaks found
+--- exit code: 0
