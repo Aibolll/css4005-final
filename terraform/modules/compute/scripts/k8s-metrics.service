@@ -1,0 +1,9 @@
+[Unit]
+Description=campus: publish k8s metrics to CloudWatch + clean up terminated agent nodes
+After=k3s.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/campus-k3s/k8s-metrics.sh
+TimeoutStartSec=50

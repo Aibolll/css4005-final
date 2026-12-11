@@ -98,3 +98,13 @@ output "alb_url" {
   description = "Public URL of the app (self-signed certificate: curl -k / browser warning)."
   value       = "https://${module.compute.alb_dns_name}"
 }
+
+output "dashboard_url" {
+  description = "CloudWatch dashboard."
+  value       = module.monitoring.dashboard_url
+}
+
+output "alarm_names" {
+  description = "All CloudWatch alarm names."
+  value       = module.monitoring.alarm_names
+}

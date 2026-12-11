@@ -133,9 +133,25 @@ check "lab_instance_limit" {
   }
 }
 
-# Step 7 (skeleton): dashboards, alarms, log groups, SNS.
+# Step 6: SNS + alarms (CPU, 5xx, unhealthy targets, p95, replication lag, disk,
+# pods), one dashboard, log groups for fluent-bit + saved queries, optional budget.
 module "monitoring" {
   source = "./modules/monitoring"
 
-  name_prefix = local.name_prefix
+  name_prefix        = local.name_prefix
+  alert_cpu_pct      = var.alert_cpu_pct
+  alert_5xx_per_min  = var.alert_5xx_per_min
+  hpa_cpu_target     = var.hpa_cpu_target
+  node_cpu_target    = module.compute.node_cpu_target
+  monthly_budget_usd = var.monthly_budget_usd
+  log_retention_days = var.backup_retention_days
+
+  alb_arn_suffix          = module.compute.alb_arn_suffix
+  target_group_arn_suffix = module.compute.target_group_arn_suffix
+  agent_asg_name          = module.compute.agent_asg_name
+  k3s_server_id           = module.compute.k3s_server_id
+  db_instance_ids         = module.database.instance_ids
+
+  alert_email   = var.alert_email
+  enable_budget = var.enable_budget
 }

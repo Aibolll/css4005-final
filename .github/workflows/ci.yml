@@ -1,17 +1,58 @@
-# Starting point only: lint + tests. Extending it (build, security scans,
-# push to a registry, deploy, rollback) is part of your project.
+# CI/CD for ci-aibol-amantai-2384 (ADR-007).
+#
+#   test ─┐
+#   terraform (fmt/validate) ─┤
+#   gitleaks ─┤                ├─> build ─> Trivy image ─> push to ECR (tag = git SHA) ─> deploy ─> smoke ─> (rollback)
+#   iac-scan (Trivy config, Checkov, kubeconform) ─┘
+#
+# Gates: any HIGH/CRITICAL from Trivy (config + image) fails the run; accepted
+# findings are listed with reasons in .trivyignore. gitleaks fails on any leak.
+#
+# Deploy (Learner Lab): no OIDC (needs IAM). The student's temporary lab
+# credentials are GitHub secrets AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY /
+# AWS_SESSION_TOKEN; they expire with the lab session, so push + deploy run only
+# when the repository variable DEPLOY_ENABLED is "true" (set it while the
+# platform is up, unset it after `terraform destroy`). The k8s API is not public:
+# deploy.sh runs on the k3s server through SSM Run Command.
 name: ci
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "deploy = build/scan/push/deploy this commit (or image_tag); rollback = kubectl rollout undo"
+        type: choice
+        options: [deploy, rollback]
+        default: deploy
+      image_tag:
+        description: "deploy an EXISTING tag instead of this commit (e.g. 'doesnotexist' for the auto-rollback demo)"
+        type: string
+        default: ""
+      revision:
+        description: "rollback: target revision from `rollout history` (empty = previous)"
+        type: string
+        default: ""
+      rollout_timeout:
+        description: "deploy: rollout status timeout"
+        type: string
+        default: "300s"
 
 permissions:
   contents: read
 
+env:
+  PREFIX: ci-aibol-amantai-2384
+  AWS_REGION: us-east-1
+  TRIVY_IMAGE: aquasec/trivy:0.77.0
+  GITLEAKS_VERSION: 8.30.1
+
 jobs:
+  # 1. lint + unit tests (incl. the variant password policy test)
   test:
+    if: github.event_name != 'workflow_dispatch' || inputs.action == 'deploy'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,8 +62,181 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-dev.txt
       - run: pip install -r requirements-dev.txt
-      - run: ruff check . && ruff format --check .
+      - name: Lint (ruff, incl. bandit S rules)
+        run: ruff check . && ruff format --check .
       - name: Unit tests
         run: pytest -q --ignore=tests/test_password_policy.py
       - name: Password policy (variant ci-aibol-amantai-2384 - min 13, symbol not required)
         run: pytest -v tests/test_password_policy.py
+
+  # 2. Terraform fmt + validate (no backend, no credentials, no plan)
+  terraform:
+    if: github.event_name != 'workflow_dispatch' || inputs.action == 'deploy'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.17.3"
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate -no-color
+
+  # 3. secret scan over the FULL history
+  gitleaks:
+    if: github.event_name != 'workflow_dispatch' || inputs.action == 'deploy'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks (whole git history, fail on any leak)
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz gitleaks
+          ./gitleaks version
+          ./gitleaks git . --redact --verbose --exit-code 1
+
+  # 4. IaC + manifest scan
+  iac-scan:
+    if: github.event_name != 'workflow_dispatch' || inputs.action == 'deploy'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trivy config (Terraform, k8s, Dockerfile) - gate HIGH,CRITICAL
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src "$TRIVY_IMAGE" config . \
+            --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore
+      - name: Checkov (report only, results in the job summary)
+        run: |
+          pip install --quiet checkov
+          checkov -d terraform -d k8s --compact --quiet --soft-fail -o cli | tee checkov.txt
+          { echo '### Checkov (soft-fail, see REPORT §10)'; echo '```'; tail -n 60 checkov.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: kubeconform (rendered manifests against the k8s schemas)
+        run: |
+          bash scripts/render-k8s.sh "$RUNNER_TEMP/k8s"
+          docker run --rm -v "$RUNNER_TEMP/k8s:/k8s" ghcr.io/yannh/kubeconform:v0.6.7 \
+            -strict -summary -ignore-missing-schemas /k8s
+
+  # 5. build -> Trivy image gate -> push (SHA tag) to ECR
+  build:
+    needs: [test, terraform, gitleaks, iac-scan]
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: tag
+        env:
+          INPUT_TAG: ${{ inputs.image_tag }}
+        run: |
+          tag=${INPUT_TAG:-$GITHUB_SHA}
+          # the tag ends up in a shell command on the server: allow only image-tag characters
+          [[ "$tag" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$ ]] || { echo "invalid image tag"; exit 2; }
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: Build image
+        run: docker build --build-arg GIT_SHA="$GITHUB_SHA" -t "campus-app:$GITHUB_SHA" .
+      - name: Trivy image - gate HIGH,CRITICAL (fixable)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:/src" -w /src "$TRIVY_IMAGE" \
+            image "campus-app:$GITHUB_SHA" --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --ignorefile .trivyignore
+      - name: AWS credentials (lab, temporary)
+        if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true' && !inputs.image_tag
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Push to ECR (immutable tag = git SHA)
+        if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true' && !inputs.image_tag
+        run: |
+          set -euo pipefail
+          account=$(aws sts get-caller-identity --query Account --output text)
+          registry="$account.dkr.ecr.$AWS_REGION.amazonaws.com"
+          repo="$PREFIX-app"
+          if aws ecr describe-images --repository-name "$repo" --image-ids imageTag="$GITHUB_SHA" >/dev/null 2>&1; then
+            echo "tag $GITHUB_SHA already in ECR (immutable): not pushing again"; exit 0
+          fi
+          aws ecr get-login-password | docker login --username AWS --password-stdin "$registry"
+          docker tag "campus-app:$GITHUB_SHA" "$registry/$repo:$GITHUB_SHA"
+          docker push "$registry/$repo:$GITHUB_SHA"
+          aws ecr wait image-scan-complete --repository-name "$repo" --image-id imageTag="$GITHUB_SHA" || true
+          { echo "### ECR scan on push ($GITHUB_SHA)"; echo '```'
+            aws ecr describe-image-scan-findings --repository-name "$repo" --image-id imageTag="$GITHUB_SHA" \
+              --query 'imageScanFindings.findingSeverityCounts' --output json || echo "scan result not available"
+            echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  # 6. deploy through SSM -> rollout status -> smoke test via the ALB -> rollback on failure
+  deploy:
+    needs: [build]
+    if: >-
+      github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true' &&
+      (github.event_name == 'push' || inputs.action == 'deploy')
+    runs-on: ubuntu-latest
+    environment: lab
+    concurrency:
+      group: deploy-lab
+      cancel-in-progress: false
+    env:
+      TAG: ${{ needs.build.outputs.tag }}
+      ROLLOUT_TIMEOUT: ${{ inputs.rollout_timeout || '300s' }}
+    # TAG is validated in the build job; ROLLOUT_TIMEOUT is checked below.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Upload manifests + node scripts of this commit to S3
+        run: |
+          aws s3 sync k8s/ "s3://$PREFIX-files/deploy/k8s/" --delete --exclude '*' --include '*.yaml' --only-show-errors
+          aws s3 sync terraform/modules/compute/scripts/ "s3://$PREFIX-files/scripts/k3s/" --only-show-errors
+      - name: Deploy on the k3s server (SSM Run Command; deploy.sh rolls back by itself if the rollout fails)
+        run: |
+          [[ "$ROLLOUT_TIMEOUT" =~ ^[0-9]{1,4}[sm]$ ]] || { echo "rollout_timeout must look like 90s or 5m"; exit 2; }
+          lib=/usr/local/lib/campus-k3s
+          bash scripts/ci/ssm-run.sh "aws s3 cp s3://$PREFIX-files/scripts/k3s/ $lib/ --recursive --exclude '*' --include '*.sh' --only-show-errors && chmod 0755 $lib/*.sh && ROLLOUT_TIMEOUT=$ROLLOUT_TIMEOUT $lib/deploy.sh $TAG $TAG" 900
+      - name: Smoke test through the ALB (HTTPS, /readyz + /info shows the new git SHA)
+        id: smoke
+        run: |
+          alb=$(aws elbv2 describe-load-balancers --names "$PREFIX-alb" --query 'LoadBalancers[0].DNSName' --output text)
+          echo "ALB: https://$alb"
+          for i in $(seq 1 18); do
+            sha=$(curl -sk --max-time 5 "https://$alb/info" | jq -r .git_sha 2>/dev/null || true)
+            code=$(curl -sk -o /dev/null -w '%{http_code}' --max-time 5 "https://$alb/readyz" || true)
+            echo "try $i: /readyz=$code git_sha=$sha"
+            [[ "$code" == 200 && "$sha" == "$TAG" ]] && { echo "smoke OK"; exit 0; }
+            sleep 10
+          done
+          echo "smoke test FAILED"; exit 1
+      - name: Rollback after a failed smoke test
+        if: failure() && steps.smoke.outcome == 'failure'
+        run: bash scripts/ci/ssm-run.sh "/usr/local/lib/campus-k3s/rollback.sh" 600
+
+  # Manual rollback (Actions -> ci -> Run workflow -> action = rollback)
+  rollback:
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'rollback' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: lab
+    concurrency:
+      group: deploy-lab
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: kubectl rollout undo (through SSM)
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          [[ -z "$REVISION" || "$REVISION" =~ ^[0-9]+$ ]] || { echo "revision must be a number"; exit 2; }
+          bash scripts/ci/ssm-run.sh "/usr/local/lib/campus-k3s/rollback.sh $REVISION" 600

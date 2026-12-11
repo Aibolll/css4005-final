@@ -1,0 +1,11 @@
+# Log shipping lives in its own namespace: fluent-bit must read the node's
+# /var/log (hostPath), which the "restricted" policy of namespace campus forbids.
+# Only this namespace is "privileged"; nothing else runs here.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: logging
+  labels:
+    app.kubernetes.io/part-of: ${PREFIX}
+    pod-security.kubernetes.io/enforce: privileged
+    pod-security.kubernetes.io/warn: baseline

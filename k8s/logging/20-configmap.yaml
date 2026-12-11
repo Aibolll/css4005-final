@@ -1,0 +1,77 @@
+# Two streams -> two log groups (created by Terraform, 14-day retention, KMS):
+#   app.*     campus-app containers  -> /${PREFIX}/app
+#   cluster.* every other container  -> /${PREFIX}/cluster (Traefik access logs, CoreDNS, ...)
+# Merge_Log turns the app's JSON line into fields (request_id, status, path,
+# duration_ms) for Logs Insights. AWS credentials: the node's instance profile
+# via IMDSv2 (hop limit 2); no keys anywhere.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fluent-bit-config
+  namespace: logging
+data:
+  fluent-bit.conf: |
+    [SERVICE]
+        Flush             5
+        Log_Level         info
+        HTTP_Server       On
+        HTTP_Listen       0.0.0.0
+        HTTP_Port         2020
+        Health_Check      On
+
+    [INPUT]
+        Name              tail
+        Tag               app.*
+        Path              /var/log/containers/*_campus_*.log
+        multiline.parser  cri
+        DB                /var/fluent-bit/state/app.db
+        Mem_Buf_Limit     5MB
+        Skip_Long_Lines   On
+        Refresh_Interval  10
+
+    [INPUT]
+        Name              tail
+        Tag               cluster.*
+        Path              /var/log/containers/*.log
+        Exclude_Path      /var/log/containers/*_campus_*.log
+        multiline.parser  cri
+        DB                /var/fluent-bit/state/cluster.db
+        Mem_Buf_Limit     5MB
+        Skip_Long_Lines   On
+        Refresh_Interval  10
+
+    [FILTER]
+        Name              kubernetes
+        Match             app.*
+        Kube_Tag_Prefix   app.var.log.containers.
+        Merge_Log         On
+        Keep_Log          Off
+        Labels            Off
+        Annotations       Off
+
+    [FILTER]
+        Name              kubernetes
+        Match             cluster.*
+        Kube_Tag_Prefix   cluster.var.log.containers.
+        Merge_Log         On
+        Keep_Log          Off
+        Labels            Off
+        Annotations       Off
+
+    [OUTPUT]
+        Name                cloudwatch_logs
+        Match               app.*
+        region              ${AWS_REGION}
+        log_group_name      /${PREFIX}/app
+        log_stream_prefix   app-
+        log_stream_template $kubernetes['pod_name']
+        auto_create_group   Off
+
+    [OUTPUT]
+        Name                cloudwatch_logs
+        Match               cluster.*
+        region              ${AWS_REGION}
+        log_group_name      /${PREFIX}/cluster
+        log_stream_prefix   cluster-
+        log_stream_template $kubernetes['namespace_name'].$kubernetes['pod_name']
+        auto_create_group   Off

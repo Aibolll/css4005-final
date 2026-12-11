@@ -32,3 +32,8 @@ output "target_group_arn_suffix" {
   description = "For CloudWatch target metrics (dimension TargetGroup)."
   value       = aws_lb_target_group.app.arn_suffix
 }
+
+output "node_cpu_target" {
+  description = "ASG target-tracking CPU % (for the dashboard)."
+  value       = var.node_cpu_target
+}

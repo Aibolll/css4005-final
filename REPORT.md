@@ -83,6 +83,8 @@ a restore test and a failover drill.
 | ADR-004 | Learner Lab: the S3 bucket is created by a script (`terraform_data`) because an SCP denies `s3:GetBucketObjectLockConfiguration`; all bucket settings stay Terraform resources | [docs/adr/0004-lab-s3-bucket-workaround.md](docs/adr/0004-lab-s3-bucket-workaround.md) |
 | ADR-005 | k3s: one server (fixed IP, tainted) + agent ASG min 2/max 4; ingress ALB → Traefik NodePort; deploy via SSM with automatic rollback | [docs/adr/0005-k3s-on-asg.md](docs/adr/0005-k3s-on-asg.md) |
 | ADR-006 | HTTPS: self-signed certificate (Terraform `tls`) imported into ACM, TLS 1.2/1.3 policy, 80 → 443 redirect | [docs/adr/0006-self-signed-tls-acm.md](docs/adr/0006-self-signed-tls-acm.md) |
+| ADR-007 | CI/CD: gates (gitleaks, Trivy HIGH+CRITICAL with `.trivyignore`, IaC), push with lab credentials as GitHub secrets behind `DEPLOY_ENABLED`, deploy via SSM Run Command, smoke test + rollback | [docs/adr/0007-cicd-lab-credentials-ssm-deploy.md](docs/adr/0007-cicd-lab-credentials-ssm-deploy.md) |
+| ADR-008 | Observability: CloudWatch alarms/dashboard, custom metrics from systemd timers, fluent-bit → CloudWatch Logs, optional $15 budget | [docs/adr/0008-observability-cloudwatch-fluent-bit.md](docs/adr/0008-observability-cloudwatch-fluent-bit.md) |
 
 ## 3. Networking
 
@@ -555,8 +557,41 @@ stay enabled for the rest of the code. Screenshots:
 - [ci-01b-failed-run-summary.png](evidence/ci-01b-failed-run-summary.png): run #2, Failure;
 - [ci-02-green.png](evidence/ci-02-green.png): runs #3 and #4 green after the fix.
 
-TODO(шаг 4/6): image, ECR with immutable tags and scan, the full pipeline (gitleaks → Trivy → IaC scan → push with
-SHA tag → deploy → rollback), and how CI authenticates (lab credentials as GitHub secrets).
+### Full pipeline (code written in step 6; deploy part NOT yet run live)
+Workflow: [.github/workflows/ci.yml](.github/workflows/ci.yml). Decision and trade-offs:
+[ADR-007](docs/adr/0007-cicd-lab-credentials-ssm-deploy.md).
+
+| Stage | Job | Gate |
+|---|---|---|
+| lint + test | `test` | ruff (incl. bandit `S`), pytest, separate variant password-policy test |
+| IaC syntax | `terraform` | `fmt -check -recursive`, `init -backend=false`, `validate` (no credentials, no plan) |
+| secrets | `gitleaks` | gitleaks v8.30.1 over the **full history**, fail on any leak |
+| IaC security | `iac-scan` | **Trivy config HIGH+CRITICAL → fail** (accepted IDs only via [.trivyignore](.trivyignore)); Checkov report-only; kubeconform `-strict` on rendered manifests |
+| build | `build` | `docker build` with `GIT_SHA` label/env |
+| image security | `build` | **Trivy image HIGH+CRITICAL (fixable) → fail** |
+| push | `build` | ECR, **tag = full git SHA** (immutable repo, existing tag skipped), ECR scan-on-push result in the job summary. Only `main` + `DEPLOY_ENABLED=true` |
+| deploy | `deploy` | upload `k8s/` + node scripts to S3 → **SSM Run Command** `deploy.sh <sha>` on the k3s server → `kubectl rollout status`; failed rollout → automatic `rollout undo` |
+| smoke | `deploy` | through the ALB: `/readyz` = 200 and `/info.git_sha` = new SHA; failure → `rollback.sh` via SSM, run red |
+| rollback | `rollback` | `workflow_dispatch` `action=rollback [revision]` |
+
+**How CI authenticates in the lab:** no OIDC (needs IAM). The student stores the temporary lab credentials as
+GitHub secrets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN` at the start of each session
+and sets the repository variable `DEPLOY_ENABLED=true`; after `terraform destroy` the variable is cleared, and
+the credentials expire with the session. Without the variable, all gates still run on every push and PR, and
+push/deploy are skipped. Least-privilege deploy policy for a real account: TODO(шаг 9) in `docs/iam/`.
+
+Verified without the cloud (2026-12-11):
+- actionlint (incl. shellcheck) on the workflow: clean;
+- the local Trivy config/image gates exit 0 ([sec-07](evidence/sec-07-trivy-config-local.txt),
+  [sec-08](evidence/sec-08-trivy-image-local.txt));
+- gitleaks: no leaks ([sec-06](evidence/sec-06-gitleaks-local.txt));
+- kubeconform: 13 resources valid.
+
+TODO(шаг 6, live):
+- green run with push + deploy, SHA tag in ECR;
+- a run that a gate blocked;
+- a bad-tag deploy with automatic rollback;
+- a manual rollback run.
 
 ## 10. Security checks: findings table
 Partial: steps 1-3 only. Rows marked TODO get filled when the tool runs in CI.
@@ -573,19 +608,20 @@ cannot be fixed by us, and blocking on it would block every deploy; it is report
 | IaC: KSV-0109 (HIGH) | Trivy config | `k8s/10-configmap.yaml`: "ConfigMap stores secrets" on keys `PASSWORD_MIN_LENGTH` / `PASSWORD_REQUIRE_SYMBOL` | n/a (false positive) | **accepted** (`.trivyignore`): policy values 13 / false, not secrets; real secrets are a Secret from Secrets Manager; the app reads exactly these env names |
 | IaC: AWS-0053 (HIGH) | Trivy config | `terraform/modules/compute/alb.tf`: "Load balancer is exposed publicly" | low | **accepted** (`.trivyignore`), design: the ALB is the only public entry (assignment: LB on 80/443); :80 → 301, the ALB reaches nodes only on NodePort 30080 |
 | IaC: AWS-0131 (HIGH) | Trivy config | `terraform/modules/database/main.tf`: "Root block device is not encrypted" | n/a (false positive) | **accepted** (`.trivyignore`): the root disk comes from the launch template with `encrypted = true` + our KMS key; Trivy does not follow the template; live proof `evidence/db-02-volumes.txt`; not duplicated on the instance because that can force replacement of a running DB node |
-| IaC scan | Trivy 0.77.0 config (local, 2026-12-11) / Checkov | Terraform + k8s + Dockerfile: 0 CRITICAL, 3 HIGH (the three rows above), all accepted; with `.trivyignore` the gate exits 0 ([sec-07-trivy-config-local.txt](evidence/sec-07-trivy-config-local.txt)). **Known gap**: with no `aws_s3_bucket` resource (ADR-004), the S3 bucket checks do not evaluate the bucket; the settings are proven by the API evidence instead (§6) | n/a | **pass**; Checkov (report only) + CI run: TODO(шаг 6) |
+| IaC scan | Trivy 0.77.0 config (local, 2026-12-11) / Checkov | Terraform + k8s + Dockerfile (incl. step 6 monitoring + `k8s/logging`): 0 CRITICAL, 3 HIGH (the three rows above), all accepted; with `.trivyignore` the gate exits 0 ([sec-07-trivy-config-local.txt](evidence/sec-07-trivy-config-local.txt)). **Known gap**: with no `aws_s3_bucket` resource (ADR-004), the S3 bucket checks do not evaluate the bucket; the settings are proven by the API evidence instead (§6) | n/a | **pass**; Checkov (report only) + CI run: TODO(шаг 6) |
+| IaC: fluent-bit DaemonSet (below gate) | Trivy config | `k8s/logging/30-daemonset.yaml`: KSV-0012 / KSV-0023 / KSV-0125 (MEDIUM: runs as root, hostPath, registry not in Trivy's trusted list), KSV-0020 / 0021 / 0105 (LOW: uid/gid) | medium | **accepted** (below the HIGH gate, not in `.trivyignore`): reading root-owned container logs on the node needs root + hostPath `/var/log` (read-only); no capabilities, no privilege escalation, read-only image FS, own `privileged` namespace; image from the official fluent-bit registry, pinned tag |
 | Code lint (security rules) | ruff (bandit S6xx) | S603/S607: subprocess call in `lab_bucket.py` | low | **accepted** with a per-line `noqa` + reason; CI run 48358026359 |
 | Password policy | DB + app + CI test | DB rejects 9 and 12 characters and no upper-case; accepts 19 characters without a symbol ([db-05-demo.txt](evidence/db-05-demo.txt)); CI test step | n/a | **pass** (app endpoint live check TODO(шаг 4)) |
 | Network review | manual | DB 5432 reachable only from sg-app (net-11/12/13); only 0/0 inbound = ALB 80/443 (net-07) | n/a | **pass** |
-| Network review | manual | `ssh.socket` listens on :22 on DB nodes (db-03); not reachable (no SG/NACL rule, no key) | low | **open**: disable in bootstrap, TODO(шаг 4) |
+| Network review | manual | `ssh.socket` listens on :22 on DB nodes (db-03); not reachable (no SG/NACL rule, no key) | low | **fixed in code** (step 4: `disable --now` + `mask` in the DB and k3s bootstrap); live re-check TODO (db-12) |
 | Storage review | manual | versioning, SSE-KMS, BPA ×4, ACLs off, TLS-only, lifecycle: all present (st-01/02) | n/a | **pass** |
 | IAM review | manual | all instances use the broad `LabRole` | medium | **accepted**: lab limitation; least-privilege JSON in [docs/iam/](docs/iam/README.md) |
 | TLS | manual | DB replication `sslmode=require`, app → DB `hostssl` + `sslmode=require`; ALB: TLS 1.2/1.3 policy, 80 → 301, **self-signed** certificate (not trusted by browsers) | low | **accepted**: no domain in the lab (ADR-006); live check TODO(шаг 5) |
 | LB logging | manual / scanners | ALB access logs off (log delivery needs an SSE-S3 bucket; ours is SSE-KMS) | low | **accepted**: app + Traefik logs go to CloudWatch (step 6) |
 
 ## 11. Infrastructure as Code
-Modules: `network`, `security`, `storage`, `database`, `netprobe` (done, applied live); `compute`, `monitoring`
-(skeletons, TODO(шаг 4-6)).
+Modules: `network`, `security`, `storage`, `database`, `netprobe` (done, applied live); `compute` (ECR, k3s,
+ALB) and `monitoring` (code done in steps 4-6, `terraform validate` OK, not yet applied).
 State: local backend, `terraform.tfstate` is .gitignored (it contains generated passwords) and stays on the
 student's laptop. Learner Lab wipes resources when the lab is reset, so an S3 backend would be lost together
 with them. `terraform fmt`/`validate` were run locally before every apply; in CI: TODO(шаг 6).
@@ -604,10 +640,55 @@ in several parts (21:06-21:42) because live bugs were fixed in between (S3 SCP, 
 scripts): see `evidence/s2-00`…`s2-09`. This is honest evidence of iterative fixing, not of reproducibility.
 
 ## 12. Monitoring and logging
-TODO(шаг 6):
-- dashboards for LB, app RED, nodes/pods/HPA and DB;
-- ≥ 4 alarms (CPU > 70 %, 5xx > 10/min, unhealthy targets, replication lag), one shown firing and resolving;
-- centralized logs and the saved query by `request_id`.
+Code written in step 6, **not yet run live**: [terraform/modules/monitoring/](terraform/modules/monitoring/),
+[k8s/logging/](k8s/logging/), [k8s-metrics.sh](terraform/modules/compute/scripts/k8s-metrics.sh),
+[db-metrics.sh](terraform/modules/database/scripts/db-metrics.sh). Decision:
+[ADR-008](docs/adr/0008-observability-cloudwatch-fluent-bit.md).
+
+**Dashboard** `ci-aibol-amantai-2384` (one page):
+
+| Row | Widgets |
+|---|---|
+| 1. LB / app RED | Rate (requests/min), Errors (app 5xx, ALB 5xx, 4xx + alarm line), Duration (p50/p95/p99) |
+| 2. Nodes | ALB healthy/unhealthy targets, node CPU (agents avg, server) with alarm 70 % and ASG target 60 %, ASG in-service/desired + k3s nodes Ready |
+| 3. Pods / HPA | app pods ready, HPA current/desired, restarts; HPA CPU % vs target 50 % |
+| 4. DB | replication lag + replicas streaming, data disk used %, DB node CPU |
+| 5. Alarms | status of every alarm |
+
+**Alarms** (all → SNS topic `ci-aibol-amantai-2384-alarms`, KMS-encrypted; e-mail subscription optional via
+`TF_VAR_alert_email`):
+
+| # | Alarm | Condition | Variant |
+|---|---|---|---|
+| 1 | `cpu-high-{k3s-agents,k3s-server,db-primary,db-replica}` | CPU > **70 %**, 2 × 5 min | alert_cpu_pct |
+| 2 | `5xx-per-minute` | app 5xx + ALB 5xx > **10** in 1 min | alert_5xx_per_min |
+| 3 | `unhealthy-targets` | UnHealthyHostCount > 0 for 2 min | |
+| 4 | `p95-latency` | p95 TargetResponseTime > 1 s for 3 min | |
+| 5 | `db-replication-lag` | lag > 60 s for 3 min, or **no data** (replica down) | RPO 15 min |
+| 6 | `db-disk-{primary,replica}` | data disk > 80 % | |
+| 7 | `app-pods-ready-low` | ready pods < 2 for 3 min, or no data | HPA min 2 |
+
+**Logs:**
+- fluent-bit DaemonSet (namespace `logging`, the only `privileged` one) ships every container log to:
+  - `/ci-aibol-amantai-2384/app` for campus-app;
+  - `/ci-aibol-amantai-2384/cluster` for Traefik access logs, CoreDNS and the rest.
+- Retention 14 days, KMS-encrypted.
+- The app's JSON line per request (`request_id`, `method`, `path`, `status`, `duration_ms`) becomes fields.
+- Saved Logs Insights queries:
+  - `follow-one-request-id`: the request id comes from the `x-request-id` response header;
+  - `app-5xx-and-errors`;
+  - `app-latency-by-path`.
+- Known gap: PostgreSQL logs stay in journald on the DB VMs.
+
+**Budget:** `aws_budgets_budget` $15 (80 % actual, 100 % forecast), behind `enable_budget` because the lab may
+deny it. TODO(шаг 6, live): try once; if denied, document it here and in §13.
+
+TODO(шаг 6, live):
+- dashboard screenshot with traffic;
+- alarm list;
+- one alarm firing and resolving: 5xx or unhealthy targets, by scaling the app to 0 for 3 min;
+- the request_id query result;
+- log groups with streams per pod.
 
 ## 13. High availability, Well-Architected and cost
 - Zone-failure drill: TODO(шаг 7).
@@ -660,16 +741,16 @@ TODO(шаг 6):
 | 1 Variant | partial | cluster, HPA, traffic, alarms (steps 4-6); lab counter screenshot |
 | 2.1 Diagram | partial | fix labels, drop "WAL", match the final build |
 | 2.2 Shared responsibility | done (design) | k3s row details after step 4 |
-| 2.3 ADRs | done for 1-4 | ADR-005 (k3s/ingress), ADR-006 (TLS) |
+| 2.3 ADRs | 8 written | ADR-005…008 decisions need live confirmation |
 | 3 Networking | **done** | none |
 | 4 Compute / k8s | DB nodes done; cluster code done | live cluster evidence (step 4), ssh.socket re-check, unattended-upgrades proof, drills (step 7) |
 | 5 LB / autoscaling | code done | live: target health, HTTPS check, load test graphs (step 5), self-healing (step 7) |
 | 6 Storage | mostly done | presigned URL (step 4), st-03…05 tests |
 | 7 Database | mostly done | failover drill (step 7), seeded restore timing, app endpoint check, replication lag monitoring |
 | 8 Identity / secrets | partial | KMS rotation, outputs check, LabRole screenshot, k3s secret files, gitleaks |
-| 9 CI/CD | started | full pipeline (step 6) |
-| 10 Findings | partial | gitleaks, Trivy image, IaC scan results |
+| 9 CI/CD | code done | live: green deploy run, blocked run, auto-rollback, manual rollback |
+| 10 Findings | mostly done (local scans) | CI-run links, Checkov summary, ECR scan result |
 | 11 IaC | partial | fmt/validate in CI, clean apply timing |
-| 12 Monitoring | not started | all (step 6) |
+| 12 Monitoring | code done | live: dashboard, alarm fire/resolve, request_id query, budget attempt |
 | 13 HA / WA / cost | partial | drills, WA paragraphs, calculator estimate |
 | 14 Reflection | questions only | written by the student |

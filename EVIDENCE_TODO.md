@@ -219,9 +219,38 @@ Bootstrap занимает ~5–8 минут после `apply`. Прогрес�
   - [ ] `load-04-nodes.txt` + `load-04-asg-activity.png`: новый агент от target tracking (если CPU > 60 %)
   - [ ] `load-05-dashboard.png`: CloudWatch dashboard за время теста (requests, p95, 5xx, CPU, pods)
 
+## Шаг 6: CI/CD (код готов, деплой вживую не проверялся)
+
+Перед сессией: GitHub → Settings → Secrets and variables → Actions:
+- secrets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN` (свежие из AWS Details);
+- variable `DEPLOY_ENABLED=true`.
+
+После destroy: `DEPLOY_ENABLED` удалить. **Скриншот настроек без значений** (видны только имена).
+- [ ] `ci-03-secrets-names.png`: страница Actions secrets/variables (только имена)
+- [ ] `ci-04-green-pipeline.png`: граф run'а: test, terraform, gitleaks, iac-scan → build → deploy, все зелёные
+- [ ] `ci-05-trivy-gitleaks-logs.png`: логи шагов Trivy config / Trivy image (exit 0) и gitleaks (`no leaks found`)
+- [ ] `ci-06-ecr-sha-tag.png`: ECR → `ci-aibol-amantai-2384-app` → Images: tag = полный git SHA, Scan status
+- [ ] `ci-07-deploy-log.txt`: лог шага Deploy (SSM output: `rollout status … successfully rolled out`) + шаг Smoke (`smoke OK`)
+- [ ] `ci-08-blocked-run.png`: run, остановленный гейтом. Например, временная ветка/PR с HIGH-находкой (контейнер с `privileged: true` в k8s/) → `iac-scan` красный, build/deploy skipped. **Ветку потом удалить, в main не мерджить**
+- [ ] `ci-09-auto-rollback.png` + `.txt`: Run workflow → action=deploy, image_tag=`doesnotexist`, rollout_timeout=`90s` → ImagePullBackOff → `ROLLOUT FAILED -> automatic rollback`, run красный, `/info` показывает старый SHA
+- [ ] `ci-10-manual-rollback.png`: Run workflow → action=rollback → `rollout history` до/после
+- [ ] `ci-11-ssm-history.png`: Systems Manager → Run Command → Command history (команды CI)
+
+## Шаг 6: мониторинг (код готов, вживую не проверялся)
+
+- [ ] `mon-01-dashboard.png`: CloudWatch → Dashboards → `ci-aibol-amantai-2384`, время = нагрузочный тест (все 5 рядов)
+- [ ] `mon-02-alarms.txt`: `aws cloudwatch describe-alarms --alarm-name-prefix ci-aibol-amantai-2384 --query "MetricAlarms[].[AlarmName,StateValue,Threshold]" --output table`
+- [ ] `mon-03-alarm-fire-resolve.png` + клип: на сервере `kubectl -n campus delete hpa campus-app && kubectl -n campus scale deploy/campus-app --replicas=0` (HPA иначе сразу вернёт 2 пода), ждать ~3 мин → `unhealthy-targets` и `app-pods-ready-low` = ALARM → `/usr/local/lib/campus-k3s/deploy.sh <sha>` восстанавливает Deployment и HPA → OK. Скриншот истории alarm'а: ALARM → OK
+- [ ] `mon-04-5xx-alarm.png` (по желанию): при 0 подах ALB отдаёт 503, `for i in $(seq 1 200); do curl -sk -o /dev/null https://<alb>/; done` → `5xx-per-minute` ALARM
+- [ ] `mon-05-sns-email.png`: письмо ALARM/OK (если задан `TF_VAR_alert_email` и подписка подтверждена)
+- [ ] `mon-06-log-groups.png`: CloudWatch → Log groups `/ci-aibol-amantai-2384/app` и `/cluster`: retention 14 days, KMS, streams по подам
+- [ ] `mon-07-request-id-query.png`: `curl -sik https://<alb>/api/items | grep -i x-request-id` → Logs Insights → Saved queries → `follow-one-request-id` с этим id → строка запроса (pod, status, duration_ms)
+- [ ] `mon-08-custom-metrics.txt`: `aws cloudwatch list-metrics --namespace CampusPlatform --query "Metrics[].MetricName" | sort -u` + на сервере `journalctl -u k8s-metrics -n 5`
+- [ ] `mon-09-fluent-bit.txt`: `kubectl -n logging get ds,pods -o wide` (по поду на каждой ноде, Running)
+- [ ] `cost-02-budget.txt`: `TF_VAR_alert_email=... terraform apply -var enable_budget=true` → либо бюджет создан (скриншот Budgets), либо AccessDenied → сохранить текст ошибки, отметить в REPORT §12/§13
+
 ## Следующие модули (будут дополнены)
 
 - [ ] R8: только файлы на нодах (см. выше)
-- [ ] R4/R5 k3s + ALB
-- [ ] R9/R10 CI/CD
-- [ ] R12 monitoring, drills, cost
+- [ ] Шаг 7: drills (failover БД, restore, отказ зоны/ноды, self-healing), RTO-замеры
+- [ ] Шаг 8: cost, Well-Architected, чистый apply с таймингом

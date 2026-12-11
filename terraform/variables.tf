@@ -246,3 +246,15 @@ variable "db_data_volume_size_gb" {
     error_message = "Learner Lab: EBS volumes must be <= 100 GB."
   }
 }
+
+variable "alert_email" {
+  description = "Optional e-mail for alarm/budget notifications. Personal data: export TF_VAR_alert_email, never put it in tfvars."
+  type        = string
+  default     = ""
+}
+
+variable "enable_budget" {
+  description = "Try the $15 AWS Budgets alert (may be denied in the Learner Lab)."
+  type        = bool
+  default     = false
+}
