@@ -112,7 +112,7 @@ Evidence (session 1, 2026-12-09):
 - [net-10-nat.txt](evidence/net-10-nat.txt): one NAT in public-a;
 - [net-02-outputs.txt](evidence/net-02-outputs.txt): Terraform subnet plan output.
 
-TODO(student): VPC Resource map screenshot `net-09-resource-map.png`.
+- [net-09-resource-map.png](evidence/net-09-resource-map.png): console VPC Resource map: 6 subnets in 2 AZs, 4 route tables, IGW, NAT, S3 endpoint.
 
 ### Security groups (chained by reference)
 
@@ -137,7 +137,9 @@ TODO(student): VPC Resource map screenshot `net-09-resource-map.png`.
 The VPC default SG is managed by Terraform with **no rules** (`aws_default_security_group`).
 Evidence:
 - [net-06-sg-rules.txt](evidence/net-06-sg-rules.txt): all rules, sources are SG references;
-- [net-07-no-public-inbound.txt](evidence/net-07-no-public-inbound.txt): the only `0.0.0.0/0` inbound rules are sg-alb 80/443.
+- [net-07-no-public-inbound.txt](evidence/net-07-no-public-inbound.txt): the only `0.0.0.0/0` inbound rules are sg-alb 80/443;
+- [net-06b-sg-list-console.png](evidence/net-06b-sg-list-console.png): console list of the project SGs;
+- [net-06c-sg-db-inbound.png](evidence/net-06c-sg-db-inbound.png): sg-db inbound = exactly 2 rules, 5432 from sg-app and from sg-db (SG references, no CIDR).
 
 ### Second layer: NACL on the db subnets
 
@@ -191,6 +193,8 @@ second layer, by NACL rule 190 (public subnet CIDR is not in rules 100/101/110/1
 - **Survives lab stop/start**: `postgresql@17-main`, `db-secrets.service` and both timers are `enabled`.
   The data disk is in `/etc/fstab` by UUID (`nofail`). Private IPs are fixed (.10), and nothing depends on a
   public IP.
+- Console: [db-01-instances-console.png](evidence/db-01-instances-console.png): DB nodes t3.small in us-east-1a / 1b with
+  no public IP (the t3.micro with a public IP is the temporary `probe-public`).
 - Evidence: [db-03-status-primary.txt](evidence/db-03-status-primary.txt) and
   [db-04-status-replica.txt](evidence/db-04-status-replica.txt), output of
   [db-status.sh](terraform/modules/database/scripts/db-status.sh):
@@ -255,19 +259,26 @@ Evidence (session 3, read back from the AWS API after apply):
   `attachments-to-standard-ia`, `backups-retention`).
 
 Not yet:
-- TODO(student): console screenshot, anonymous-access and plain-HTTP denial tests (`st-03`…`st-06` in EVIDENCE_TODO).
+- Console screenshots:
+  - [st-06-bucket.png](evidence/st-06-bucket.png): bucket objects (`backups/`, `scripts/`);
+  - [st-07-permissions-console.png](evidence/st-07-permissions-console.png): Block all public access On + TLS-only policy;
+  - [st-08-properties-console.png](evidence/st-08-properties-console.png): versioning Enabled, tags;
+  - [st-09-lifecycle-console.png](evidence/st-09-lifecycle-console.png): 3 lifecycle rules Enabled.
+- TODO(student): anonymous-access and plain-HTTP denial tests and the object-versions listing (`st-03`…`st-05`).
 - TODO(шаг 4): presigned URL working and then expiring. The app still streams downloads through itself; the
   presigned-URL change comes with the k3s deploy.
 
 ### DB data disk and snapshots
 - Separate 10 GB gp3 data volume per DB node, `Encrypted = True` (CMK), next to a separate 10 GB root volume:
-  [db-02-volumes.txt](evidence/db-02-volumes.txt); mounted at `/var/lib/postgresql` (`lsblk`/`df` in
+  [db-02-volumes.txt](evidence/db-02-volumes.txt), console [db-02b-volumes-console.png](evidence/db-02b-volumes-console.png); mounted at `/var/lib/postgresql` (`lsblk`/`df` in
   [db-03-status-primary.txt](evidence/db-03-status-primary.txt)).
 - Snapshot every 15 min by a systemd timer. Run log: [db-06-backup-snapshot-run.txt](evidence/db-06-backup-snapshot-run.txt).
   Snapshots with tags `Project`, `CreatedBy=ebs-snapshot.sh`, `RetentionDays=14`:
   [db-07-snapshots.json](evidence/db-07-snapshots.json). The 14-day deletion is done by the script; it was not
   observed live (a lab session lasts hours, not 14 days).
-- TODO(student): add the EC2 → Snapshots console screenshot taken on 2026-12-09 as `evidence/db-10-snapshots-console.png`.
+- Console: [db-10-snapshots-console.png](evidence/db-10-snapshots-console.png): 2 snapshots (21:45, 21:48), Completed,
+  Encrypted with the `ci-aibol-amantai-2384` key (a third was created later, see `db-07`);
+  [db-11-s3-backups.png](evidence/db-11-s3-backups.png): the two pg_dump files in `backups/campus/`.
 
 ## 7. Self-hosted database
 
@@ -421,8 +432,10 @@ no symbols, and a validation enforces `db_password_length >= password_min_length
 Instances read secrets at boot with the instance profile and write them to `*_FILE` paths with mode `0400`.
 On DB nodes this is verified in [db-03-status-primary.txt](evidence/db-03-status-primary.txt) (`-r-------- postgres`
 for admin, app_ro, app_rw, replicator). k3s nodes and pods: TODO(шаг 4).
-TODO(student): `sec-01`…`sec-05` (secrets list, KMS rotation, outputs, LabRole screenshot) were not captured in
-session 3; see EVIDENCE_TODO.
+Console: [sec-01-secrets-list.png](evidence/sec-01-secrets-list.png): the 6 secrets (names and descriptions only, no
+values); [sec-02-kms.png](evidence/sec-02-kms.png): the customer-managed key `ci-aibol-amantai-2384`, Enabled. The KMS
+screenshot does not show the rotation setting. TODO(student): key rotation status, `terraform output` check and
+LabRole screenshot (`sec-02b`, `sec-03`, `sec-05`).
 
 ### Where secrets are NOT
 - Not in git: `terraform.tfvars` has no secrets. Before each commit, the staged diff was checked by a pattern scan
@@ -455,7 +468,10 @@ A real "failed run that a check blocked": the first push of steps 1-3 failed on 
 S603/S607, `subprocess.run(["aws", …])` in [lab_bucket.py](terraform/modules/storage/scripts/lab_bucket.py)):
 https://github.com/Aibolll/css4005-final/actions/runs/48358026359. It was fixed by a per-line `# noqa` with a
 written justification (argv list, no shell, fixed subcommands, values only from our Terraform config). The rules
-stay enabled for the rest of the code. TODO(student): screenshots `ci-01` (red) and `ci-02` (green).
+stay enabled for the rest of the code. Screenshots:
+- [ci-01-failed-ruff.png](evidence/ci-01-failed-ruff.png): the failing ruff step; the later steps were skipped;
+- [ci-01b-failed-run-summary.png](evidence/ci-01b-failed-run-summary.png): run #2, Failure;
+- [ci-02-green.png](evidence/ci-02-green.png): runs #3 and #4 green after the fix.
 
 TODO(шаг 4/6): image, ECR with immutable tags and scan, the full pipeline (gitleaks → Trivy → IaC scan → push with
 SHA tag → deploy → rollback), and how CI authenticates (lab credentials as GitHub secrets).
@@ -554,13 +570,13 @@ TODO(шаг 6):
 | 2.1 Diagram | partial | fix labels, drop "WAL", match the final build |
 | 2.2 Shared responsibility | done (design) | k3s row details after step 4 |
 | 2.3 ADRs | done for 1-4 | ADR-005 (k3s/ingress), ADR-006 (TLS) |
-| 3 Networking | **done** | VPC Resource map screenshot |
+| 3 Networking | **done** | none |
 | 4 Compute / k8s | DB nodes done | ssh.socket fix, unattended-upgrades proof, the whole cluster part (step 4), drills (step 7) |
 | 5 LB / autoscaling | not started | all (step 5) |
-| 6 Storage | mostly done | presigned URL (step 4), st-03…06 tests, console screenshots |
+| 6 Storage | mostly done | presigned URL (step 4), st-03…05 tests |
 | 7 Database | mostly done | failover drill (step 7), seeded restore timing, app endpoint check, replication lag monitoring |
-| 8 Identity / secrets | partial | sec-01…05 evidence, k3s secret files, gitleaks |
-| 9 CI/CD | started | full pipeline (step 6), CI screenshots |
+| 8 Identity / secrets | partial | KMS rotation, outputs check, LabRole screenshot, k3s secret files, gitleaks |
+| 9 CI/CD | started | full pipeline (step 6) |
 | 10 Findings | partial | gitleaks, Trivy image, IaC scan results |
 | 11 IaC | partial | fmt/validate in CI, clean apply timing |
 | 12 Monitoring | not started | all (step 6) |
