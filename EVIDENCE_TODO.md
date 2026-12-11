@@ -52,7 +52,7 @@
   ```
   aws ec2 describe-network-acls --filters Name=tag:Name,Values=ci-aibol-amantai-2384-nacl-db --output json
   ```
-- [ ] **(в следующую сессию, вместе с шагом database)** `net-09-resource-map.png`: **скриншот** VPC → Your VPCs → `ci-aibol-amantai-2384-vpc` → вкладка «Resource map» (видны подсети, route tables, IGW, NAT)
+- [x] (2026-12-09) `net-09-resource-map.png`: **скриншот** VPC → Your VPCs → `ci-aibol-amantai-2384-vpc` → вкладка «Resource map» (видны подсети, route tables, IGW, NAT)
 - [x] `net-10-nat.txt`: снято через CLI (один NAT в `public-a`). Скриншот `net-10-nat.png` по желанию, в следующую сессию
 - [x] `net-99-destroy.txt` + `net-99-teardown-check.txt`: destroy 52/52 за 91 с, проверка, что в AWS ничего не осталось
 
@@ -70,11 +70,11 @@
 
 Снимать после `terraform apply`, в ту же сессию, что и шаг database:
 
-- [ ] `sec-01-secrets-list.txt`: 6 секретов с префиксом, зашифрованы нашим KMS (ЗНАЧЕНИЯ НЕ ПОКАЗЫВАЕМ):
+- [x] (как `sec-01-secrets-list.png`) `sec-01-secrets-list.txt`: 6 секретов с префиксом, зашифрованы нашим KMS (ЗНАЧЕНИЯ НЕ ПОКАЗЫВАЕМ):
   ```
   aws secretsmanager list-secrets --filters Key=name,Values=ci-aibol-amantai-2384/ --query "SecretList[].{Name:Name,Kms:KmsKeyId,Rotation:RotationEnabled}" --output table
   ```
-- [ ] `sec-02-kms.txt`: ключ, алиас, ротация включена:
+- [~] (как `sec-02-kms.png`, без ротации) `sec-02-kms.txt`: ключ, алиас, ротация включена:
   ```
   aws kms describe-key --key-id alias/ci-aibol-amantai-2384 --query "KeyMetadata.{Id:KeyId,State:KeyState,Manager:KeyManager}" --output table
   aws kms get-key-rotation-status --key-id alias/ci-aibol-amantai-2384
@@ -116,7 +116,7 @@
   aws s3 ls s3://ci-aibol-amantai-2384-files --endpoint-url http://s3.us-east-1.amazonaws.com   # ожидаем AccessDenied
   ```
 - [ ] `st-05-versions.txt`: загрузить t.txt два раза → `aws s3api list-object-versions --bucket ci-aibol-amantai-2384-files --prefix items/t.txt` (видны 2 версии)
-- [ ] `st-06-bucket.png`: **скриншот** S3 → бакет → вкладки Properties (Versioning, Encryption) и Permissions (Block public access)
+- [x] `st-06-bucket.png` (+ `st-07`…`st-09`): **скриншот** S3 → бакет → вкладки Properties (Versioning, Encryption) и Permissions (Block public access)
 - [ ] (после изменения приложения) `st-07-presigned.txt`: presigned URL работает (200), после истечения срока → 403 `Request has expired`
 
 ## R7 / §7 Self-hosted database (модуль database)
@@ -168,17 +168,21 @@ Bootstrap занимает ~5–8 минут после `apply`. Прогрес�
 
 Это то, на что REPORT.md сейчас ссылается как TODO. Ничего из этого ещё не снято:
 
-- [ ] **Сохранить в `evidence/` скриншоты, сделанные 2026-12-09** (студент уже снял их, файлов в репо пока нет):
-  `db-10-snapshots-console.png` (EC2 → Snapshots) и `cost-01-lab-counter-2026-12-09.png` (счётчик расходов лабы)
-- [ ] `net-09-resource-map.png`: скриншот VPC Resource map (не снят ни в сессии 1, ни в сессии 3)
-- [ ] `sec-01-secrets-list.txt`, `sec-02-kms.txt`, `sec-03-outputs-no-secrets.txt` (команды выше в разделе R8). Не сняты в сессии 3
+- [x] Скриншоты 2026-12-09 закоммичены (`255d0e5`): `net-06b-sg-list-console.png`, `net-06c-sg-db-inbound.png`,
+  `net-09-resource-map.png`, `db-01-instances-console.png`, `db-02b-volumes-console.png`, `db-10-snapshots-console.png`,
+  `db-11-s3-backups.png`, `sec-01-secrets-list.png`, `sec-02-kms.png`, `st-06-bucket.png`, `st-07-permissions-console.png`,
+  `st-08-properties-console.png`, `st-09-lifecycle-console.png`, `ci-01-failed-ruff.png`, `ci-01b-failed-run-summary.png`,
+  `ci-02-green.png`
+- [ ] **`cost-01-lab-counter-2026-12-09.png`: скриншота счётчика расходов лабы среди файлов нет.** Если он есть, положи в `evidence/`;
+  если нет, сними счётчик в начале следующей сессии
+- [ ] `sec-02b-kms-rotation.txt`: на `sec-02-kms.png` не видно ротации. В сессии: `aws kms get-key-rotation-status --key-id alias/ci-aibol-amantai-2384`
+- [ ] `sec-03-outputs-no-secrets.txt` (команда выше в разделе R8)
 - [ ] `sec-04-no-iam-resources.txt`: можно снять **без облака**: `git grep -nE "resource \"aws_iam_" -- terraform/`
 - [ ] `sec-05-labrole.png`: скриншот IAM → Roles → LabRole
-- [ ] `st-03-public-denied.txt`, `st-04-http-denied.txt`, `st-05-versions.txt`, `st-06-bucket.png`: не сняты
-- [ ] `db-11-unattended-upgrades.txt`: на DB-ноде `systemctl status unattended-upgrades --no-pager; cat /etc/apt/apt.conf.d/20auto-upgrades` (в отчёте сейчас утверждение только по коду)
+- [ ] `st-03-public-denied.txt`, `st-04-http-denied.txt`, `st-05-versions.txt`: не сняты (`st-06`…`st-09` скриншоты есть)
+- [ ] `db-14-unattended-upgrades.txt` (номер db-11 занят скриншотом бэкапов): на DB-ноде `systemctl status unattended-upgrades --no-pager; cat /etc/apt/apt.conf.d/20auto-upgrades` (в отчёте сейчас утверждение только по коду)
 - [ ] `db-12-ssh-socket.txt`: **находка**: `ss -tulpn` в `db-03` показывает, что на DB-нодах слушает порт 22 (`ssh.socket` Ubuntu 24.04). SG и NACL его не пропускают, но лучше отключить в bootstrap (`systemctl disable --now ssh.socket ssh.service`) и переснять `ss -tulpn`
-- [ ] `ci-01-failed-ruff.png`: скриншот красного прогона CI, который остановил ruff (S603/S607 в `lab_bucket.py`): https://github.com/Aibolll/css4005-final/actions/runs/48358026359
-- [ ] `ci-02-green.png`: скриншот зелёного прогона после фикса (коммит `f2e6e5f` и позже)
+- [x] `ci-01-failed-ruff.png`, `ci-01b-failed-run-summary.png`, `ci-02-green.png`
 - [ ] `db-13-check-password-api.txt` (шаг 4): `curl -sk -X POST https://<alb>/api/admin/check-password -H "content-type: application/json" -d '{"password":"Short1Abc"}'` → `ok: false`; с `StudentStartups2384` → `ok: true`
 - [ ] Чистый замер `terraform apply` всей платформы (в сессии 3 apply шёл частями из-за исправлений, поэтому честного времени нет)
 
