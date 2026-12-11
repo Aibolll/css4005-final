@@ -69,6 +69,9 @@ module "database" {
   rto_minutes             = var.rto_minutes
   backup_retention_days   = var.backup_retention_days
   data_volume_size_gb     = var.db_data_volume_size_gb
+
+  # Boot only after NAT + private routes exist (apt, AWS CLI at first boot).
+  egress_ready = module.network.egress_ready
 }
 
 # Evidence only: temporary probes for "DB unreachable from the internet and the
@@ -86,11 +89,48 @@ module "netprobe" {
   instance_profile_name = module.security.instance_profile_name
 }
 
-# Step 4-5 (skeleton): ECR, k3s server + agent ASG, ALB + HTTPS.
+# Step 4: ECR + k3s server and agent ASG (min 2 / max 4, both zones).
+# Step 5 adds the ALB + HTTPS to the same module.
 module "compute" {
   source = "./modules/compute"
 
-  name_prefix = local.name_prefix
+  name_prefix           = local.name_prefix
+  vpc_id                = module.network.vpc_id
+  vpc_cidr              = var.vpc_cidr
+  app_subnet_ids        = module.network.app_subnet_ids
+  app_subnet_cidrs      = module.network.app_subnet_cidrs
+  public_subnet_ids     = module.network.public_subnet_ids
+  app_security_group_id = module.network.app_security_group_id
+  alb_security_group_id = module.network.alb_security_group_id
+  instance_profile_name = module.security.instance_profile_name
+  kms_key_arn           = module.security.kms_key_arn
+  bucket_name           = module.storage.bucket_name
+  secret_names          = module.security.secret_names
+  manifests_dir         = "${path.module}/../k8s"
+  egress_ready          = module.network.egress_ready
+
+  instance_type      = var.k3s_instance_type
+  agent_min_size     = var.k3s_agent_min_size
+  agent_desired_size = var.k3s_agent_desired_size
+  agent_max_size     = var.k3s_agent_max_size
+  ingress_node_port  = var.ingress_node_port
+
+  db_host                 = module.database.primary_ip
+  db_name                 = module.database.db_name
+  app_name                = var.app_name
+  app_owner               = var.app_owner
+  hpa_cpu_target          = var.hpa_cpu_target
+  password_min_length     = var.password_min_length
+  password_require_symbol = var.password_require_symbol
+}
+
+# Learner Lab hard limit: max 9 running EC2 instances (20+ deletes the account).
+# k3s server 1 + agents (ASG max) + DB 2 + optional probes 2.
+check "lab_instance_limit" {
+  assert {
+    condition     = 1 + var.k3s_agent_max_size + 2 + (var.enable_network_probes ? 2 : 0) <= 9
+    error_message = "Learner Lab: more than 9 instances possible. Lower k3s_agent_max_size or disable the probes."
+  }
 }
 
 # Step 7 (skeleton): dashboards, alarms, log groups, SNS.

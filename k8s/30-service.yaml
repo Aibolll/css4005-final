@@ -1,0 +1,16 @@
+# Stable in-cluster address of the app pods (only ready pods are endpoints).
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-app
+  namespace: campus
+  labels:
+    app: campus-app
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-app
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

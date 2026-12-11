@@ -37,11 +37,31 @@ ENVEOF
 chmod 0644 /etc/campus-db/db.env
 
 # AWS CLI v2 (official installer) to fetch scripts and secrets.
+# retry <tries> <sleep-seconds> <command...>: the NAT path or a mirror may need
+# a moment after boot; fail with a clear message instead of a half-built node.
+retry() {
+  local tries=$1 pause=$2 i
+  shift 2
+  for i in $(seq 1 "$tries"); do
+    "$@" && return 0
+    echo "retry $i/$tries failed: $*"
+    sleep "$pause"
+  done
+  return 1
+}
+die() { echo "FATAL: $*" >&2; exit 1; }
+
+# Internet egress (private subnet -> NAT) must work before anything is installed.
+# any HTTP answer (even 403) proves egress; only a network error fails
+retry 30 10 curl -sS -o /dev/null --max-time 5 https://awscli.amazonaws.com/ ||
+  die "no internet egress after 5 min: check the NAT gateway and the private route 0.0.0.0/0 -> NAT"
+
 APT="apt-get -o DPkg::Lock::Timeout=600 -yq"
 export DEBIAN_FRONTEND=noninteractive
-$APT update
-$APT install unzip curl ca-certificates
-curl -fsSL https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip -o /tmp/awscliv2.zip
+retry 5 15 $APT update || die "apt-get update failed"
+retry 5 15 $APT install unzip curl ca-certificates || die "apt-get install failed"
+retry 5 10 curl -fsSL --max-time 120 https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip -o /tmp/awscliv2.zip ||
+  die "AWS CLI download failed"
 unzip -qo /tmp/awscliv2.zip -d /tmp
 /tmp/aws/install --update
 rm -rf /tmp/aws /tmp/awscliv2.zip
@@ -49,7 +69,8 @@ rm -rf /tmp/aws /tmp/awscliv2.zip
 # The DB scripts live in git (terraform/modules/database/scripts/) and are
 # uploaded to s3://${bucket}/scripts/db/ by Terraform.
 install -d -m 0755 /usr/local/lib/campus-db
-aws s3 cp "s3://${bucket}/scripts/db/" /usr/local/lib/campus-db/ --recursive --only-show-errors
+retry 5 10 aws s3 cp "s3://${bucket}/scripts/db/" /usr/local/lib/campus-db/ --recursive --only-show-errors ||
+  die "cannot download s3://${bucket}/scripts/db/ (S3 endpoint route or LabInstanceProfile?)"
 chmod 0755 /usr/local/lib/campus-db/*.sh
 chmod 0644 /usr/local/lib/campus-db/*.sql
 

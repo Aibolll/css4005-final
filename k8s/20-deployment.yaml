@@ -1,0 +1,120 @@
+# The app: >= 2 replicas spread over both zones, non-root, read-only root FS,
+# probes, requests/limits. Secrets are mounted as files from the Secret that
+# deploy.sh creates from Secrets Manager at deploy time.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-app
+  namespace: campus
+  labels:
+    app: campus-app
+spec:
+  replicas: 2 # HPA (50-hpa.yaml) takes over between 2 and 6
+  revisionHistoryLimit: 10 # rollback targets for `kubectl rollout undo`
+  selector:
+    matchLabels:
+      app: campus-app
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1 # one extra pod during an update
+      maxUnavailable: 0 # never below the desired count: zero-downtime update
+  template:
+    metadata:
+      labels:
+        app: campus-app
+      annotations:
+        # changes when a secret changes -> rolling restart picks up new credentials
+        campus.io/secret-version: "${SECRET_VERSION}"
+    spec:
+      automountServiceAccountToken: false # the app never talks to the k8s API
+      imagePullSecrets:
+        - name: ecr-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001 # user "app" from the Dockerfile
+        runAsGroup: 10001
+        fsGroup: 10001 # lets the app read the 0440 secret files
+        seccompProfile:
+          type: RuntimeDefault
+      # No toleration for CriticalAddonsOnly: app pods never run on the k3s server.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone # us-east-1a / us-east-1b (node label)
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: campus-app
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: campus-app
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: app
+          image: "${IMAGE}"
+          imagePullPolicy: IfNotPresent # tags are immutable (git SHA)
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: campus-app-config
+          env:
+            - name: SECRET_KEY_FILE
+              value: /run/secrets/campus/secret_key
+            - name: DB_PASSWORD_FILE
+              value: /run/secrets/campus/db_password
+          resources:
+            requests:
+              cpu: 100m # HPA percentage is relative to this request
+              memory: 160Mi
+            limits:
+              cpu: 500m
+              memory: 384Mi
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe: # process alive? (no dependencies: a DB outage must not restart pods)
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          readinessProbe: # DB + bucket reachable? if not, the pod gets no traffic
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: secrets
+              mountPath: /run/secrets/campus
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+            - name: data
+              mountPath: /app/data
+      volumes:
+        - name: secrets
+          secret:
+            secretName: campus-app-secrets
+            defaultMode: 0440
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
+        - name: data
+          emptyDir:
+            sizeLimit: 64Mi

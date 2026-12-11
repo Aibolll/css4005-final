@@ -36,6 +36,7 @@ class Settings:
     log_format: str
     password_min_length: int
     password_require_symbol: bool
+    presign_expires_seconds: int = 300
 
     @property
     def db_engine(self) -> str:
@@ -88,4 +89,15 @@ def load_settings() -> Settings:
         log_format=(env("LOG_FORMAT", "json") or "json").lower(),
         password_min_length=int(env("PASSWORD_MIN_LENGTH", "13") or 13),
         password_require_symbol=(env("PASSWORD_REQUIRE_SYMBOL", "false") or "false").lower() in ("1", "true", "yes"),
+        presign_expires_seconds=_presign_seconds(env("PRESIGN_EXPIRES_SECONDS", "300")),
     )
+
+
+def _presign_seconds(value: str | None) -> int:
+    try:
+        seconds = int(value or 300)
+    except ValueError as exc:
+        raise ConfigError("PRESIGN_EXPIRES_SECONDS must be an integer") from exc
+    if not 1 <= seconds <= 3600:
+        raise ConfigError("PRESIGN_EXPIRES_SECONDS must be between 1 and 3600 (short-lived links)")
+    return seconds

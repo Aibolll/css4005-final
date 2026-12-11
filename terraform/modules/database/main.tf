@@ -144,7 +144,7 @@ resource "aws_instance" "db" {
   }
 
   # The boot script downloads the scripts from S3, so they must be there first.
-  depends_on = [aws_s3_object.db_scripts]
+  depends_on = [terraform_data.network_egress, aws_s3_object.db_scripts]
 }
 
 # --- Separate data disk per node -------------------------------------------------
@@ -175,4 +175,11 @@ resource "aws_volume_attachment" "pgdata" {
 
   # On destroy, stop the instance first so the filesystem is unmounted cleanly.
   stop_instance_before_detaching = true
+}
+
+# Explicit ordering: a node in a private subnet downloads apt packages, the AWS
+# CLI and installers at first boot through the NAT. Referencing only subnet_id
+# would let Terraform start it before the NAT/route exist (boot would fail).
+resource "terraform_data" "network_egress" {
+  input = var.egress_ready
 }

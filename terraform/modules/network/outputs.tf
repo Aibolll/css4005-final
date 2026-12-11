@@ -70,3 +70,14 @@ output "db_subnet_cidrs" {
   description = "DB subnet CIDRs ordered by AZ."
   value       = [for l in local.az_letters : aws_subnet.this["db-${l}"].cidr_block]
 }
+
+output "egress_ready" {
+  description = "Marker that is known only after the NAT gateway, the private route tables (0.0.0.0/0 -> NAT), their subnet associations and the S3 endpoint exist. Instances in private subnets depend on it, so they never boot without internet egress (apt, AWS CLI, k3s installer)."
+  value       = join(",", concat(aws_nat_gateway.this[*].id, aws_route_table.private[*].id))
+  depends_on = [
+    aws_nat_gateway.this,
+    aws_route_table.private,
+    aws_route_table_association.this,
+    aws_vpc_endpoint.s3,
+  ]
+}

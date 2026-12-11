@@ -1,0 +1,10 @@
+# Namespace of the app. Pod Security Admission "restricted": the API server
+# rejects any pod that runs as root, escalates privileges or keeps capabilities.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: campus
+  labels:
+    app.kubernetes.io/part-of: ${PREFIX}
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted

@@ -186,6 +186,24 @@ Bootstrap занимает ~5–8 минут после `apply`. Прогрес�
 - [ ] `db-13-check-password-api.txt` (шаг 4): `curl -sk -X POST https://<alb>/api/admin/check-password -H "content-type: application/json" -d '{"password":"Short1Abc"}'` → `ok: false`; с `StudentStartups2384` → `ok: true`
 - [ ] Чистый замер `terraform apply` всей платформы (в сессии 3 apply шёл частями из-за исправлений, поэтому честного времени нет)
 
+## Шаг 4: ECR + k3s + приложение (код готов, вживую не проверялся)
+
+Все kubectl-команды выполняются на k3s-сервере через SSM: `aws ssm start-session --target $(terraform output -raw k3s_server_id)`,
+затем `sudo -i`.
+- [ ] `k8s-01-bootstrap.txt`: `tail -n 30 /var/log/campus-k3s-bootstrap.log` на сервере и на одном агенте (`bootstrap finished`)
+- [ ] `k8s-02-nodes.txt`: `kubectl get nodes -o wide -L topology.kubernetes.io/zone`: 1 server + 2 agents, зоны 1a/1b, у сервера taint
+  (`kubectl describe node <server> | grep Taints`)
+- [ ] `k8s-03-system-pods.txt`: `kubectl get pods -A -o wide`: **ничего в Pending**, coredns/traefik/metrics-server Running
+- [ ] `k8s-04-ecr.png` + `k8s-04-ecr-scan.txt`: репозиторий IMMUTABLE, scan on push: `aws ecr describe-image-scan-findings --repository-name ci-aibol-amantai-2384-app --image-id imageTag=<sha>`
+- [ ] `k8s-05-deploy.txt`: вывод `deploy.sh <sha>` (rollout status OK)
+- [ ] `k8s-06-workload.txt`: `kubectl -n campus get deploy,rs,pods,svc,ingress,hpa,pdb -o wide`: поды на агентах в **разных зонах**
+- [ ] `k8s-07-pod-security.txt`: `kubectl -n campus get pod <pod> -o jsonpath='{.spec.securityContext}{.spec.containers[0].securityContext}'` + `kubectl -n campus exec <pod> -- id` (uid=10001)
+- [ ] `k8s-08-secret.txt`: `kubectl -n campus get secret campus-app-secrets -o jsonpath='{.data}' | jq 'keys'` (только ключи, **без значений**), `kubectl -n campus exec <pod> -- ls -l /run/secrets/campus`
+- [ ] `k8s-09-rollout-history.txt`: два деплоя (2 SHA) → `kubectl -n campus rollout history deploy/campus-app`, затем `rollback.sh` → снова history
+- [ ] `k8s-10-bad-deploy-autorollback.txt`: деплой несуществующего тега (`deploy.sh doesnotexist`) → ImagePullBackOff → `ROLLOUT FAILED -> automatic rollback`, старые поды продолжают работать. Поставь `ROLLOUT_TIMEOUT=90s`, чтобы не ждать 5 минут
+- [ ] `k8s-11-presigned.txt`: `curl -sk https://<alb>/api/items/<id>/attachment/url` → `curl -s -o /dev/null -w "%{http_code}" "<url>"` = 200; через 5+ минут тот же URL = 403 (`Request has expired`)
+- [ ] `db-12-ssh-socket.txt`: `ss -tlnp | grep ':22' || echo "no ssh listener"` на DB-ноде и k3s-ноде (после фикса в bootstrap)
+
 ## Следующие модули (будут дополнены)
 
 - [ ] R8: только файлы на нодах (см. выше)

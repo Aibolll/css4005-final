@@ -78,3 +78,18 @@ output "probe_instance_ids" {
   description = "Temporary network probes (only with enable_network_probes = true)."
   value       = module.netprobe.instance_ids
 }
+
+output "ecr_repository_url" {
+  description = "ECR repository for the app image (tag = git SHA)."
+  value       = module.compute.ecr_repository_url
+}
+
+output "k3s_server_id" {
+  description = "k3s server instance (SSM target: deploy.sh, rollback.sh, kubectl)."
+  value       = module.compute.k3s_server_id
+}
+
+output "k3s_agent_asg_name" {
+  description = "Auto Scaling Group of the k3s agents."
+  value       = module.compute.agent_asg_name
+}

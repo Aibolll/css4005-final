@@ -8,11 +8,17 @@ RUN /venv/bin/pip install --no-cache-dir -r requirements.txt
 
 # --- runtime stage: only the venv + the app, running as non-root ---
 FROM python:3.12-slim
+# Build metadata only (shown by /info). NO secrets are ever passed as build args:
+# SECRET_KEY and DB_PASSWORD come from a Kubernetes Secret at run time (*_FILE).
+ARG GIT_SHA=dev
+LABEL org.opencontainers.image.source="https://github.com/Aibolll/css4005-final" \
+      org.opencontainers.image.revision="${GIT_SHA}"
 # pick up Debian security fixes newer than the base image (keeps Trivy green)
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 ENV PATH="/venv/bin:$PATH" \
     PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    GIT_SHA=${GIT_SHA}
 RUN useradd --create-home --uid 10001 app
 WORKDIR /app
 COPY --from=build /venv /venv

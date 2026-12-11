@@ -111,3 +111,8 @@ variable "host_number" {
   type        = number
   default     = 10
 }
+
+variable "egress_ready" {
+  description = "module.network.egress_ready: nodes are created only after NAT + private routes exist."
+  type        = string
+}

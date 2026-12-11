@@ -1,0 +1,25 @@
+# Non-secret settings. Values come from Terraform (via /etc/campus-k3s/k3s.env on
+# the server) and are filled in by deploy.sh with envsubst. ${DB_PASSWORD} is NOT
+# substituted here: the app replaces it with the content of DB_PASSWORD_FILE.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: campus-app-config
+  namespace: campus
+  labels:
+    app: campus-app
+data:
+  APP_NAME: "${APP_NAME}"
+  APP_OWNER: "${APP_OWNER}"
+  APP_VERSION: "${GIT_SHA}"
+  GIT_SHA: "${GIT_SHA}"
+  DB_URL: "postgresql+psycopg://app_rw:${DB_PASSWORD}@${DB_HOST}:5432/${DB_NAME}?sslmode=require"
+  STORAGE_BACKEND: "s3"
+  BUCKET: "${BUCKET}"
+  AWS_REGION: "${AWS_REGION}"
+  AWS_DEFAULT_REGION: "${AWS_REGION}"
+  PRESIGN_EXPIRES_SECONDS: "${PRESIGN_EXPIRES_SECONDS}"
+  PASSWORD_MIN_LENGTH: "${PASSWORD_MIN_LENGTH}"
+  PASSWORD_REQUIRE_SYMBOL: "${PASSWORD_REQUIRE_SYMBOL}"
+  LOG_FORMAT: "json"
+  LOG_LEVEL: "INFO"

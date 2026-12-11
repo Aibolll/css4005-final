@@ -11,7 +11,9 @@
 #   4. secrets from Secrets Manager -> files 0400 (fetch-secrets.sh, also at every boot)
 #   5. primary: create the cluster, apply roles.sql (roles, DB, table, grants, slot)
 #      replica: pg_basebackup from the primary, then stream (standby.signal)
-#   6. systemd timers: pg_dump to S3 + EBS snapshot every BACKUP_INTERVAL_MIN
+#   6. systemd timers: pg_dump to S3 + EBS snapshot every BACKUP_INTERVAL_MIN,
+#      db-metrics (replication lag, disk) to CloudWatch every minute
+#   7. disable + mask ssh.socket / ssh.service (SSM only)
 set -euo pipefail
 set -a
 # shellcheck source=/dev/null
@@ -22,6 +24,17 @@ LIB=/usr/local/lib/campus-db
 APT="apt-get -o DPkg::Lock::Timeout=600 -yq"
 export DEBIAN_FRONTEND=noninteractive
 log() { echo "[bootstrap $(date -u +%T)] $*"; }
+die() { log "FATAL: $*"; exit 1; }
+retry() {
+  local tries=$1 pause=$2 i
+  shift 2
+  for i in $(seq 1 "$tries"); do
+    "$@" && return 0
+    log "retry $i/$tries failed: $*"
+    sleep "$pause"
+  done
+  return 1
+}
 
 imds() {
   local token
@@ -39,14 +52,14 @@ DATA_DIR=/var/lib/postgresql/$PG_VERSION/main
 PG_UNIT="postgresql@${PG_VERSION}-main"
 
 # --- 1. PGDG repository + postgresql-common (creates the postgres OS user) -----
-$APT install ca-certificates curl gnupg jq ssl-cert
+retry 5 15 $APT install ca-certificates curl gnupg jq ssl-cert || die "apt-get install failed"
 install -d /usr/share/postgresql-common/pgdg
-curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+retry 5 10 curl -fsSL --max-time 60 https://www.postgresql.org/media/keys/ACCC4CF8.asc -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc || die "PGDG key download failed"
 . /etc/os-release
 echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt ${VERSION_CODENAME}-pgdg main" \
   > /etc/apt/sources.list.d/pgdg.list
-$APT update
-$APT install postgresql-common
+retry 5 15 $APT update || die "apt-get update failed"
+retry 5 15 $APT install postgresql-common || die "apt-get install failed"
 # We create the cluster ourselves, on the data disk, with our settings.
 # Change ONLY this line: the rest of the Debian defaults (conf.d, include_dir,
 # data_directory) must stay, or pg_createcluster creates no conf.d.
@@ -86,9 +99,9 @@ chmod 0750 /var/lib/postgresql
 log "data volume $VOL_ID mounted at /var/lib/postgresql"
 
 # --- 3. PostgreSQL server + credcheck (password policy extension) ---------------
-if ! $APT install "postgresql-${PG_VERSION}" "postgresql-${PG_VERSION}-credcheck"; then
+if ! retry 3 15 $APT install "postgresql-${PG_VERSION}" "postgresql-${PG_VERSION}-credcheck"; then
   log "credcheck package not available: building it from source (PGXS)"
-  $APT install "postgresql-${PG_VERSION}" "postgresql-server-dev-${PG_VERSION}" build-essential git
+  retry 5 15 $APT install "postgresql-${PG_VERSION}" "postgresql-server-dev-${PG_VERSION}" build-essential git || die "apt-get install (credcheck build deps) failed"
   rm -rf /tmp/credcheck
   git clone --depth 1 https://github.com/HexaCluster/credcheck.git /tmp/credcheck
   make -C /tmp/credcheck USE_PGXS=1
@@ -202,13 +215,19 @@ EOF
 fi
 
 # --- 6. Backups: systemd timers (run on both nodes; the scripts act only on the primary) ---
-for unit in pg-backup.service pg-backup.timer ebs-snapshot.service ebs-snapshot.timer; do
+for unit in pg-backup.service pg-backup.timer ebs-snapshot.service ebs-snapshot.timer db-metrics.service db-metrics.timer; do
   install -m 0644 "$LIB/$unit" "/etc/systemd/system/$unit"
 done
 sed -i "s|@INTERVAL@|${BACKUP_INTERVAL_MIN}|g" /etc/systemd/system/pg-backup.timer /etc/systemd/system/ebs-snapshot.timer
 systemctl daemon-reload
 systemctl enable db-secrets.service
-systemctl enable --now pg-backup.timer ebs-snapshot.timer
+systemctl enable --now pg-backup.timer ebs-snapshot.timer db-metrics.timer
+
+# --- 7. Hardening: no SSH listener at all (access is SSM Session Manager only) ---
+# Ubuntu 24.04 enables ssh.socket (socket activation on :22) by default. No SG/NACL
+# rule allows 22 and there is no key pair, but an unused listener should be off.
+systemctl disable --now ssh.socket ssh.service 2>/dev/null || true
+systemctl mask ssh.socket ssh.service
 
 install -d -m 0750 /var/log/campus-db
 log "bootstrap finished: role=$DB_ROLE"

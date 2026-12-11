@@ -9,7 +9,7 @@ import uuid
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Query, Request, UploadFile
-from fastapi.responses import HTMLResponse, JSONResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, CollectorRegistry, Counter, Gauge, Histogram, generate_latest
 from pydantic import BaseModel, Field
 from sqlalchemy import select
@@ -19,7 +19,7 @@ from .config import ConfigError, Settings, load_settings
 from .db import Database, Item
 from .logs import setup_logging
 from .security import check_password
-from .storage import make_storage
+from .storage import make_storage, safe_filename
 
 log = logging.getLogger("campus")
 HOSTNAME = socket.gethostname()
@@ -200,15 +200,34 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.state.analytics.record("attach", item.id)
             return to_out(item)
 
-    @app.get("/api/items/{item_id}/attachment")
-    def download(item_id: int):
+    def attachment_link(item_id: int) -> tuple[Item, str | None]:
         with db.session() as s:
             item = get_or_404(s, item_id)
             if not item.attachment_key:
                 raise HTTPException(404, "no attachment")
-            data = storage.get(item.attachment_key)
-            headers = {"content-disposition": f'attachment; filename="{item.attachment_name}"'}
-            return Response(data, media_type=item.attachment_type or "application/octet-stream", headers=headers)
+            s.expunge(item)
+        url = storage.presign(
+            item.attachment_key, item.attachment_name, item.attachment_type, settings.presign_expires_seconds
+        )
+        return item, url
+
+    @app.get("/api/items/{item_id}/attachment")
+    def download(item_id: int):
+        """S3: 307 redirect to a short-lived presigned URL. Local storage: stream the file."""
+        item, url = attachment_link(item_id)
+        if url:
+            return RedirectResponse(url, status_code=307, headers={"cache-control": "no-store"})
+        data = storage.get(item.attachment_key)
+        headers = {"content-disposition": f'attachment; filename="{safe_filename(item.attachment_name)}"'}
+        return Response(data, media_type=item.attachment_type or "application/octet-stream", headers=headers)
+
+    @app.get("/api/items/{item_id}/attachment/url")
+    def download_url(item_id: int):
+        """The link itself (for API clients and the expiry demo)."""
+        _, url = attachment_link(item_id)
+        if url:
+            return {"url": url, "expires_in": settings.presign_expires_seconds}
+        return {"url": f"/api/items/{item_id}/attachment", "expires_in": None}
 
     @app.post("/api/admin/check-password")
     def password_policy(body: PasswordIn):

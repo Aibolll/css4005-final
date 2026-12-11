@@ -1,0 +1,74 @@
+#!/bin/bash
+# User data of every k3s node (role = ${role}). Rendered by Terraform.
+#
+# NO SECRETS HERE: only secret NAMES and settings. The join token is read from
+# Secrets Manager by bootstrap-k3s.sh with the instance profile and written to a
+# 0400 file; it never passes through user data, Terraform outputs or git.
+set -euo pipefail
+exec > >(tee -a /var/log/campus-k3s-bootstrap.log) 2>&1
+echo "=== user data start $(date -u +%FT%TZ) role=${role} ==="
+
+install -d -m 0755 /etc/campus-k3s
+cat > /etc/campus-k3s/k3s.env <<'ENVEOF'
+ROLE=${role}
+PREFIX=${name_prefix}
+AWS_REGION=${region}
+AWS_DEFAULT_REGION=${region}
+BUCKET=${bucket}
+VPC_CIDR=${vpc_cidr}
+SERVER_IP=${server_ip}
+K3S_CHANNEL=${k3s_channel}
+NODE_PORT=${node_port}
+ECR_REPO_URL=${ecr_repo_url}
+NAMESPACE=campus
+SECRET_K3S_TOKEN=${secret_k3s_token}
+SECRET_APP_KEY=${secret_app_key}
+SECRET_DB_APP_RW=${secret_db_app_rw}
+DB_HOST=${db_host}
+DB_NAME=${db_name}
+APP_NAME=${jsonencode(app_name)}
+APP_OWNER=${jsonencode(app_owner)}
+HPA_CPU_TARGET=${hpa_cpu_target}
+PASSWORD_MIN_LENGTH=${password_min_length}
+PASSWORD_REQUIRE_SYMBOL=${password_require_sym}
+PRESIGN_EXPIRES_SECONDS=${presign_seconds}
+ENVEOF
+chmod 0644 /etc/campus-k3s/k3s.env
+
+# retry <tries> <sleep-seconds> <command...>: the NAT path or a mirror may need
+# a moment after boot; fail with a clear message instead of a half-built node.
+retry() {
+  local tries=$1 pause=$2 i
+  shift 2
+  for i in $(seq 1 "$tries"); do
+    "$@" && return 0
+    echo "retry $i/$tries failed: $*"
+    sleep "$pause"
+  done
+  return 1
+}
+die() { echo "FATAL: $*" >&2; exit 1; }
+
+# Internet egress (private subnet -> NAT) must work before anything is installed.
+# any HTTP answer (even 403) proves egress; only a network error fails
+retry 30 10 curl -sS -o /dev/null --max-time 5 https://awscli.amazonaws.com/ ||
+  die "no internet egress after 5 min: check the NAT gateway and the private route 0.0.0.0/0 -> NAT"
+
+APT="apt-get -o DPkg::Lock::Timeout=600 -yq"
+export DEBIAN_FRONTEND=noninteractive
+retry 5 15 $APT update || die "apt-get update failed"
+retry 5 15 $APT install unzip curl ca-certificates jq gettext-base || die "apt-get install failed"
+retry 5 10 curl -fsSL --max-time 120 https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip -o /tmp/awscliv2.zip ||
+  die "AWS CLI download failed"
+unzip -qo /tmp/awscliv2.zip -d /tmp
+/tmp/aws/install --update
+rm -rf /tmp/aws /tmp/awscliv2.zip
+
+# Node scripts live in git (terraform/modules/compute/scripts/), uploaded by Terraform.
+install -d -m 0755 /usr/local/lib/campus-k3s
+retry 5 10 aws s3 cp "s3://${bucket}/scripts/k3s/" /usr/local/lib/campus-k3s/ --recursive --only-show-errors ||
+  die "cannot download s3://${bucket}/scripts/k3s/ (S3 endpoint route or LabInstanceProfile?)"
+chmod 0755 /usr/local/lib/campus-k3s/*.sh
+
+/usr/local/lib/campus-k3s/bootstrap-k3s.sh
+echo "=== user data done $(date -u +%FT%TZ) ==="

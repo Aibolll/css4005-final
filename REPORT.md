@@ -81,7 +81,7 @@ a restore test and a failover drill.
 | ADR-002 | PostgreSQL 17 on Ubuntu 24.04, async streaming replication, credcheck, manual failover | [docs/adr/0002-postgresql-async-replication.md](docs/adr/0002-postgresql-async-replication.md) |
 | ADR-003 | Backups for RPO 15 min: replica + pg_dump to S3 + script EBS snapshots (DLM is hourly and needs a role) | [docs/adr/0003-backups-rpo-15-min.md](docs/adr/0003-backups-rpo-15-min.md) |
 | ADR-004 | Learner Lab: the S3 bucket is created by a script (`terraform_data`) because an SCP denies `s3:GetBucketObjectLockConfiguration`; all bucket settings stay Terraform resources | [docs/adr/0004-lab-s3-bucket-workaround.md](docs/adr/0004-lab-s3-bucket-workaround.md) |
-| ADR-005 | TODO(шаг 4): k3s on an ASG, ingress path ALB → Traefik NodePort | |
+| ADR-005 | k3s: one server (fixed IP, tainted) + agent ASG min 2/max 4; ingress ALB → Traefik NodePort; deploy via SSM with automatic rollback | [docs/adr/0005-k3s-on-asg.md](docs/adr/0005-k3s-on-asg.md) |
 | ADR-006 | TODO(шаг 5): TLS with a self-signed certificate imported to ACM | |
 
 ## 3. Networking
@@ -207,12 +207,64 @@ second layer, by NACL rule 190 (public subnet CIDR is not in rules 100/101/110/1
   listener should be off. TODO(шаг 4): `systemctl disable --now ssh.socket ssh.service` in bootstrap, then re-capture.
 - TODO(student): evidence that `unattended-upgrades` is active (today the claim above is based on the code only).
 
-### Kubernetes cluster
-TODO(шаг 4):
-- build (k3s server + agent ASG) and nodes per zone (`kubectl get nodes -L topology.kubernetes.io/zone`);
-- Deployment (replicas, requests/limits, probes, non-root) and zone spreading;
-- Service + Ingress, ConfigMap, and the Secret created from Secrets Manager at deploy time;
-- HPA 50 % and rollout history.
+### Kubernetes cluster (code written in step 4, NOT yet run live)
+Code: [`terraform/modules/compute/`](terraform/modules/compute/) (`k3s.tf`, `ecr.tf`, `scripts.tf`,
+[`templates/k3s-node.sh.tftpl`](terraform/modules/compute/templates/k3s-node.sh.tftpl),
+[`scripts/`](terraform/modules/compute/scripts/)), manifests in [`k8s/`](k8s/). Decision: [ADR-005](docs/adr/0005-k3s-on-asg.md).
+
+**Build:**
+- k3s **server**: `aws_instance`, t3.small, app-a, fixed IP 10.204.10.10, taint `CriticalAddonsOnly=true:NoSchedule`.
+- **Agents**: launch template + ASG `min 2 / desired 2 / max 4` over app-a and app-b. Instance cap checked by a
+  Terraform `check` block: 1 + 4 + 2 DB (+2 probes) ≤ 9.
+- Each node:
+  - reads the join token from Secrets Manager into a 0400 file; user data holds only the secret *name*;
+  - labels itself `topology.kubernetes.io/zone=<AZ>`;
+  - disables and masks `ssh.socket`;
+  - uses IMDSv2 with hop limit 2;
+  - has an encrypted root disk.
+- Agents install exactly the server's k3s version, which the server publishes to S3.
+- Nodes are created only after NAT + private routes exist (`module.network.egress_ready`). Boot scripts retry
+  apt/curl/S3 and stop with a clear `FATAL` message.
+
+**Workload** ([k8s/](k8s/)):
+- `Deployment` ([20-deployment.yaml](k8s/20-deployment.yaml)):
+  - 2 replicas, RollingUpdate `maxSurge 1 / maxUnavailable 0`, `revisionHistoryLimit 10`;
+  - requests 100m/160Mi, limits 500m/384Mi;
+  - startup + liveness `/healthz`, readiness `/readyz`;
+  - `runAsNonRoot` (uid 10001), read-only root FS, all capabilities dropped, seccomp RuntimeDefault, no SA token;
+  - `topologySpreadConstraints` on `topology.kubernetes.io/zone` (DoNotSchedule) and hostname;
+  - no toleration, so pods never run on the server.
+- `Service` ClusterIP → `Ingress` (Traefik) ([40-ingress.yaml](k8s/40-ingress.yaml)).
+- `ConfigMap` ([10-configmap.yaml](k8s/10-configmap.yaml)): values come from Terraform through the server's
+  env file. `DB_URL` keeps the `${DB_PASSWORD}` placeholder and uses `sslmode=require`.
+- `HPA` autoscaling/v2: CPU 50 % (variant), min 2, max 6, scale-down window 5 min ([50-hpa.yaml](k8s/50-hpa.yaml)).
+- `PDB` `minAvailable: 1`.
+- Namespace with Pod Security `restricted` enforced.
+
+**Secret at deploy time**: [deploy.sh](terraform/modules/compute/scripts/deploy.sh), run on the server through
+SSM:
+- reads `app/secret_key` and `db/app_rw` from Secrets Manager into a 0700 temp dir and creates Secret
+  `campus-app-secrets`;
+- the Secret is mounted as files (`SECRET_KEY_FILE`, `DB_PASSWORD_FILE`, mode 0440);
+- a hash of the values goes into a pod annotation, so a rotated secret triggers a rolling restart.
+
+**Rolling update / rollback**:
+- `deploy.sh` waits for `kubectl rollout status`. If the rollout fails, it runs `rollout undo` automatically and
+  exits 1.
+- Manual rollback: [rollback.sh](terraform/modules/compute/scripts/rollback.sh) `[revision]`.
+
+Validation done without a cloud:
+- `terraform validate`;
+- the manifests rendered with sample values ([scripts/render-k8s.sh](scripts/render-k8s.sh)) and parsed as YAML,
+  with structure checks.
+
+`kubectl --dry-run=client` cannot run without a cluster. Schema validation (kubeconform) runs in CI (step 6).
+
+TODO(шаг 4, live):
+- `kubectl get nodes -L topology.kubernetes.io/zone`;
+- `kubectl get pods -A -o wide` (nothing Pending);
+- pods spread over both zones;
+- HPA, rollout history, a rollback.
 
 Node/zone failure drill: TODO(шаг 7).
 
@@ -265,8 +317,13 @@ Not yet:
   - [st-08-properties-console.png](evidence/st-08-properties-console.png): versioning Enabled, tags;
   - [st-09-lifecycle-console.png](evidence/st-09-lifecycle-console.png): 3 lifecycle rules Enabled.
 - TODO(student): anonymous-access and plain-HTTP denial tests and the object-versions listing (`st-03`…`st-05`).
-- TODO(шаг 4): presigned URL working and then expiring. The app still streams downloads through itself; the
-  presigned-URL change comes with the k3s deploy.
+- Presigned URLs (code done in step 4, [app/storage.py](app/storage.py)):
+  - with `STORAGE_BACKEND=s3`, `GET /api/items/{id}/attachment` answers **307** to a SigV4 presigned S3 URL,
+    valid **300 s** (`PRESIGN_EXPIRES_SECONDS`, capped at 3600);
+  - `GET …/attachment/url` returns the link as JSON;
+  - the bucket stays private;
+  - unit tests check the signature, expiry, cap and header-safe file names ([tests/test_presign.py](tests/test_presign.py)).
+- TODO(шаг 4, live): the link works (200) and returns 403 *Request has expired* after 5 min.
 
 ### DB data disk and snapshots
 - Separate 10 GB gp3 data volume per DB node, `Encrypted = True` (CMK), next to a separate 10 GB root volume:

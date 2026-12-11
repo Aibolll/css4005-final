@@ -1,0 +1,12 @@
+[Unit]
+Description=Publish PostgreSQL replication lag / disk usage to CloudWatch
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=postgres
+Group=postgres
+ExecStart=/usr/local/lib/campus-db/db-metrics.sh
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes

@@ -50,6 +50,8 @@ def test_attachment_roundtrip(client):
     r = client.post(f"/api/items/{item_id}/attachment", files={"file": ("a.txt", b"hello", "text/plain")})
     assert r.json()["attachment_name"] == "a.txt"
     assert client.get(f"/api/items/{item_id}/attachment").content == b"hello"
+    # local backend: no presigned URL, the app streams the file itself
+    assert client.get(f"/api/items/{item_id}/attachment/url").json()["expires_in"] is None
 
 
 def test_metrics(client):

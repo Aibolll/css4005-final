@@ -14,3 +14,14 @@ deploy
 *.md
 Makefile
 compose.yaml
+# Never in the build context: infrastructure, evidence, local state, keys
+terraform
+evidence
+docs
+k8s
+scripts
+.claude
+*.pem
+*.key
+*.tfstate*
+*.tfplan
