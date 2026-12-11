@@ -288,7 +288,7 @@ Code written in step 5, **not yet run live**: [`terraform/modules/compute/alb.tf
 **Load test**: k6 ([loadtest/steady.js](loadtest/steady.js)):
 - 2 min ramp → 10 min flat plateau (40 VUs) → 2 min ramp-down;
 - mix of `GET /api/items`, `POST /api/admin/check-password` and `GET /info`;
-- thresholds: p95 < 800 ms, errors < 1 %.
+- thresholds: errors < 1 %, p95 < `P95_MS` (default 1200 ms, because the laptop in Kazakhstan → us-east-1 adds network latency; the server-side p95 is the ALB `TargetResponseTime` on the dashboard).
 
 How the graphs are captured: [loadtest/README.md](loadtest/README.md).
 
