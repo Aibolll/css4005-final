@@ -93,3 +93,8 @@ output "k3s_agent_asg_name" {
   description = "Auto Scaling Group of the k3s agents."
   value       = module.compute.agent_asg_name
 }
+
+output "alb_url" {
+  description = "Public URL of the app (self-signed certificate: curl -k / browser warning)."
+  value       = "https://${module.compute.alb_dns_name}"
+}

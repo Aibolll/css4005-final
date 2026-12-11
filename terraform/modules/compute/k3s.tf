@@ -154,8 +154,9 @@ resource "aws_autoscaling_group" "agents" {
   }
 
   lifecycle {
-    # Node scaling (step 5 policy) changes desired_capacity at run time.
-    ignore_changes = [desired_capacity]
+    # Node scaling (step 5 policy) changes desired_capacity at run time; the target
+    # group is attached by aws_autoscaling_attachment (alb.tf), not here.
+    ignore_changes = [desired_capacity, target_group_arns, load_balancers]
   }
 }
 

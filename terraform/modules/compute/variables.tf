@@ -151,3 +151,14 @@ variable "egress_ready" {
   description = "module.network.egress_ready: nodes are created only after NAT + private routes exist."
   type        = string
 }
+
+variable "node_cpu_target" {
+  description = "ASG target tracking: average agent CPU % (steady traffic: modest, below the 70 % alarm)."
+  type        = number
+  default     = 60
+
+  validation {
+    condition     = var.node_cpu_target >= 30 && var.node_cpu_target < 70
+    error_message = "Keep the node CPU target below the CPU alarm (70 %)."
+  }
+}

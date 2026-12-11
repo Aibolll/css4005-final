@@ -32,7 +32,7 @@ All values live in one file: [`terraform/terraform.tfvars`](terraform/terraform.
 | theme | Student startups (items = startups) | `app_name`, `item_type` in tfvars → `APP_NAME` ConfigMap: TODO(шаг 4) |
 | resource_prefix | `ci-aibol-amantai-2384` | `Name` of every resource (`${var.name_prefix}-…`), `Project` tag via provider `default_tags` ([providers.tf](terraform/providers.tf)); evidence net-03…net-08 |
 | vpc_cidr | `10.204.0.0/16` | [modules/network/main.tf](terraform/modules/network/main.tf), 6 × /24 subnets (§3) |
-| traffic_pattern | steady | TODO(шаг 5): ASG target tracking with a modest target, load test |
+| traffic_pattern | steady | HPA 50 % with a 5-min scale-down window ([50-hpa.yaml](k8s/50-hpa.yaml)); ASG target tracking 60 % CPU, warm-up 300 s ([alb.tf](terraform/modules/compute/alb.tf)); k6 steady plateau ([loadtest/](loadtest/README.md)). Live results TODO(шаг 5) |
 | rpo | 15 min | streaming replica + `pg-backup.timer` and `ebs-snapshot.timer` every 15 min (`backup_interval_minutes = var.rpo_minutes`, [main.tf](terraform/main.tf)); [ADR-003](docs/adr/0003-backups-rpo-15-min.md) |
 | rto | 30 min | [restore-test.sh](terraform/modules/database/scripts/restore-test.sh) PASS/FAIL against 30 min; [failover.sh](terraform/modules/database/scripts/failover.sh) timing. Measured: restore **3 s** (near-empty DB, see §7) in [db-08-restore-test.txt](evidence/db-08-restore-test.txt); failover TODO(шаг 7) |
 | monthly_budget_usd | 15 | [COST_LOG.md](COST_LOG.md): ~$0.12 spent after 3 sessions (own estimate); lab spend counter screenshot TODO(student): add to `evidence/`; budget alert attempt TODO(шаг 8) |
@@ -82,7 +82,7 @@ a restore test and a failover drill.
 | ADR-003 | Backups for RPO 15 min: replica + pg_dump to S3 + script EBS snapshots (DLM is hourly and needs a role) | [docs/adr/0003-backups-rpo-15-min.md](docs/adr/0003-backups-rpo-15-min.md) |
 | ADR-004 | Learner Lab: the S3 bucket is created by a script (`terraform_data`) because an SCP denies `s3:GetBucketObjectLockConfiguration`; all bucket settings stay Terraform resources | [docs/adr/0004-lab-s3-bucket-workaround.md](docs/adr/0004-lab-s3-bucket-workaround.md) |
 | ADR-005 | k3s: one server (fixed IP, tainted) + agent ASG min 2/max 4; ingress ALB → Traefik NodePort; deploy via SSM with automatic rollback | [docs/adr/0005-k3s-on-asg.md](docs/adr/0005-k3s-on-asg.md) |
-| ADR-006 | TODO(шаг 5): TLS with a self-signed certificate imported to ACM | |
+| ADR-006 | HTTPS: self-signed certificate (Terraform `tls`) imported into ACM, TLS 1.2/1.3 policy, 80 → 443 redirect | [docs/adr/0006-self-signed-tls-acm.md](docs/adr/0006-self-signed-tls-acm.md) |
 
 ## 3. Networking
 
@@ -269,11 +269,36 @@ TODO(шаг 4, live):
 Node/zone failure drill: TODO(шаг 7).
 
 ## 5. Load balancing and auto scaling
-TODO(шаг 5):
-- ALB listeners with health check `/readyz`;
-- pod and node scaling policies for `steady`;
-- load test with graphs;
-- HTTPS with a self-signed certificate in ACM.
+Code written in step 5, **not yet run live**: [`terraform/modules/compute/alb.tf`](terraform/modules/compute/alb.tf).
+
+| Piece | Setting |
+|---|---|
+| ALB | internet-facing, public-a + public-b (2 zones), sg-alb, `drop_invalid_header_fields`, no deletion protection (lab) |
+| Listener :80 | `301` → HTTPS |
+| Listener :443 | `ELBSecurityPolicy-TLS13-1-2-2021-06`, self-signed certificate imported into ACM ([ADR-006](docs/adr/0006-self-signed-tls-acm.md)) |
+| Target group | HTTP to NodePort 30080 (Traefik) on the agents, registered by `aws_autoscaling_attachment`; health check `GET /readyz` → 200, every 15 s, 2 healthy / 3 unhealthy; deregistration delay 30 s |
+| Pod scaling | HPA CPU **50 %** of requests, 2-6 pods, scale-up window 60 s, scale-down 300 s |
+| Node scaling | ASG target tracking, `ASGAverageCPUUtilization` = **60 %**, warm-up 300 s, min 2 / max 4 |
+
+**Why this fits `steady`:**
+- One reactive target-tracking policy per layer. Steady traffic does not need scheduled or predictive scaling.
+- Long stabilization windows avoid flapping. Node target 60 % > pod target 50 % and < CPU alarm 70 %: pods
+  scale first, then nodes, before the alarm fires.
+
+**Load test**: k6 ([loadtest/steady.js](loadtest/steady.js)):
+- 2 min ramp → 10 min flat plateau (40 VUs) → 2 min ramp-down;
+- mix of `GET /api/items`, `POST /api/admin/check-password` and `GET /info`;
+- thresholds: p95 < 800 ms, errors < 1 %.
+
+How the graphs are captured: [loadtest/README.md](loadtest/README.md).
+
+TODO(шаг 5, live):
+- target health = healthy;
+- `curl -k` 80 → 301 and 443 → 200;
+- certificate details;
+- k6 summary, HPA/pod/node graphs.
+
+Self-healing demo (pod kill + node terminate): TODO(шаг 7).
 
 Self-healing demo: TODO(шаг 7).
 
@@ -547,7 +572,8 @@ Partial: steps 1-3 only. Rows marked TODO get filled when the tool runs in CI.
 | Network review | manual | `ssh.socket` listens on :22 on DB nodes (db-03); not reachable (no SG/NACL rule, no key) | low | **open**: disable in bootstrap, TODO(шаг 4) |
 | Storage review | manual | versioning, SSE-KMS, BPA ×4, ACLs off, TLS-only, lifecycle: all present (st-01/02) | n/a | **pass** |
 | IAM review | manual | all instances use the broad `LabRole` | medium | **accepted**: lab limitation; least-privilege JSON in [docs/iam/](docs/iam/README.md) |
-| TLS | manual | DB replication `sslmode=require`, app → DB `hostssl` only; ALB HTTPS not built yet | n/a | partial; ALB TODO(шаг 5) |
+| TLS | manual | DB replication `sslmode=require`, app → DB `hostssl` + `sslmode=require`; ALB: TLS 1.2/1.3 policy, 80 → 301, **self-signed** certificate (not trusted by browsers) | low | **accepted**: no domain in the lab (ADR-006); live check TODO(шаг 5) |
+| LB logging | manual / scanners | ALB access logs off (log delivery needs an SSE-S3 bucket; ours is SSE-KMS) | low | **accepted**: app + Traefik logs go to CloudWatch (step 6) |
 
 ## 11. Infrastructure as Code
 Modules: `network`, `security`, `storage`, `database`, `netprobe` (done, applied live); `compute`, `monitoring`
@@ -628,8 +654,8 @@ TODO(шаг 6):
 | 2.2 Shared responsibility | done (design) | k3s row details after step 4 |
 | 2.3 ADRs | done for 1-4 | ADR-005 (k3s/ingress), ADR-006 (TLS) |
 | 3 Networking | **done** | none |
-| 4 Compute / k8s | DB nodes done | ssh.socket fix, unattended-upgrades proof, the whole cluster part (step 4), drills (step 7) |
-| 5 LB / autoscaling | not started | all (step 5) |
+| 4 Compute / k8s | DB nodes done; cluster code done | live cluster evidence (step 4), ssh.socket re-check, unattended-upgrades proof, drills (step 7) |
+| 5 LB / autoscaling | code done | live: target health, HTTPS check, load test graphs (step 5), self-healing (step 7) |
 | 6 Storage | mostly done | presigned URL (step 4), st-03…05 tests |
 | 7 Database | mostly done | failover drill (step 7), seeded restore timing, app endpoint check, replication lag monitoring |
 | 8 Identity / secrets | partial | KMS rotation, outputs check, LabRole screenshot, k3s secret files, gitleaks |

@@ -204,6 +204,21 @@ Bootstrap занимает ~5–8 минут после `apply`. Прогрес�
 - [ ] `k8s-11-presigned.txt`: `curl -sk https://<alb>/api/items/<id>/attachment/url` → `curl -s -o /dev/null -w "%{http_code}" "<url>"` = 200; через 5+ минут тот же URL = 403 (`Request has expired`)
 - [ ] `db-12-ssh-socket.txt`: `ss -tlnp | grep ':22' || echo "no ssh listener"` на DB-ноде и k3s-ноде (после фикса в bootstrap)
 
+## Шаг 5: ALB + HTTPS + автоскейлинг + нагрузка (код готов, вживую не проверялся)
+
+- [ ] `lb-01-target-health.txt`: `aws elbv2 describe-target-health --target-group-arn $(aws elbv2 describe-target-groups --names ci-aibol-amantai-2384-tg --query "TargetGroups[0].TargetGroupArn" --output text)` → оба агента `healthy`
+- [ ] `lb-02-listeners.png`: EC2 → Load Balancers → `ci-aibol-amantai-2384-alb` → Listeners (80 redirect, 443 HTTPS + policy) и вкладка Network mapping (2 зоны)
+- [ ] `lb-03-http-redirect.txt`: `curl -sI http://<alb-dns>/` → `301`, `Location: https://…`
+- [ ] `lb-04-https.txt`: `curl -sk https://<alb-dns>/readyz` → 200; `curl -vk https://<alb-dns>/ 2>&1 | grep -E "SSL connection|subject|issuer|expire"` (TLS 1.3, self-signed)
+- [ ] `lb-05-acm.png`: ACM → Certificates → импортированный сертификат (Type: Imported, домен = ALB DNS)
+- [ ] `lb-06-scaling-policies.txt`: `aws autoscaling describe-policies --auto-scaling-group-name ci-aibol-amantai-2384-asg-k3s-agents` и `kubectl -n campus get hpa campus-app -o yaml | grep -A6 metrics`
+- [ ] Нагрузочный тест (**клип 1–2 мин** + файлы), инструкция в `loadtest/README.md`:
+  - [ ] `load-01-k6-*.txt/json`: k6 summary (p95, error rate)
+  - [ ] `load-02-hpa-watch.txt` + **клип** `kubectl get hpa -w`: REPLICAS 2 → больше → обратно 2
+  - [ ] `load-03-top.txt`: `kubectl top pods -n campus`
+  - [ ] `load-04-nodes.txt` + `load-04-asg-activity.png`: новый агент от target tracking (если CPU > 60 %)
+  - [ ] `load-05-dashboard.png`: CloudWatch dashboard за время теста (requests, p95, 5xx, CPU, pods)
+
 ## Следующие модули (будут дополнены)
 
 - [ ] R8: только файлы на нодах (см. выше)

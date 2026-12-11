@@ -17,3 +17,18 @@ output "agent_asg_name" {
   description = "Auto Scaling Group of the k3s agents."
   value       = aws_autoscaling_group.agents.name
 }
+
+output "alb_dns_name" {
+  description = "Public entry point: https://<this> (self-signed certificate: curl -k)."
+  value       = aws_lb.app.dns_name
+}
+
+output "alb_arn_suffix" {
+  description = "For CloudWatch ALB metrics (dimension LoadBalancer)."
+  value       = aws_lb.app.arn_suffix
+}
+
+output "target_group_arn_suffix" {
+  description = "For CloudWatch target metrics (dimension TargetGroup)."
+  value       = aws_lb_target_group.app.arn_suffix
+}
