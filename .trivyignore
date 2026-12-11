@@ -1,0 +1,21 @@
+# Accepted Trivy findings for ci-aibol-amantai-2384. CI runs Trivy with
+# --severity HIGH,CRITICAL --exit-code 1: anything NOT listed here fails the build.
+# Every entry needs a reason; see REPORT.md section 10.
+
+# KSV-0109 (HIGH) k8s/10-configmap.yaml: "ConfigMap stores secrets".
+# False positive on key NAMES: PASSWORD_MIN_LENGTH=13 and PASSWORD_REQUIRE_SYMBOL=false
+# are policy settings, not secrets. Real secrets are a Secret created from
+# Secrets Manager at deploy time. The app reads exactly these env names.
+KSV-0109
+
+# AWS-0053 (HIGH) terraform/modules/compute/alb.tf: "Load balancer is exposed publicly".
+# By design: the ALB is the only public entry point (assignment: LB on 80/443 only).
+# :80 redirects to :443; the ALB reaches the nodes only on NodePort 30080 (sg-alb -> sg-app).
+AWS-0053
+
+# AWS-0131 (HIGH) terraform/modules/database/main.tf: "Root block device is not encrypted".
+# False positive: aws_instance.db gets its root disk from aws_launch_template.db, which sets
+# encrypted = true with our KMS key; Trivy does not follow the template. Verified live:
+# evidence/db-02-volumes.txt (Encrypted = True). Not duplicated on the instance, because
+# changing root_block_device on a running DB node can force its replacement.
+AWS-0131

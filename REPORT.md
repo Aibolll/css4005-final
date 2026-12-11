@@ -561,11 +561,19 @@ SHA tag → deploy → rollback), and how CI authenticates (lab credentials as G
 ## 10. Security checks: findings table
 Partial: steps 1-3 only. Rows marked TODO get filled when the tool runs in CI.
 
+**Gate policy (decided 2026-12-11):** Trivy config and Trivy image both run with `--severity HIGH,CRITICAL --exit-code 1`,
+so any HIGH or CRITICAL fails the build. Accepted findings are listed by ID with a reason in [`.trivyignore`](.trivyignore);
+a new HIGH that is not listed there fails CI. The image scan adds `--ignore-unfixed`: a CVE with no patched package
+cannot be fixed by us, and blocking on it would block every deploy; it is reported, not gated.
+
 | Check | Tool | Finding | Severity | Status (fixed / accepted + why) |
 |---|---|---|---|---|
 | Secret scan | gitleaks v8.30.1 | full git history (HEAD `ce1f4b6`, 10 commits; gitleaks reports 9 scanned): **no leaks found** ([sec-06-gitleaks-local.txt](evidence/sec-06-gitleaks-local.txt), run locally in Docker on 2026-12-11) | n/a | **pass**; gitleaks in CI on every push: TODO(шаг 6) |
-| Image scan | Trivy / ECR | no image built yet | n/a | TODO(шаг 4/6) |
-| IaC scan | Trivy config / tfsec / Checkov | not run yet. **Known gap**: with no `aws_s3_bucket` resource (ADR-004), the S3 bucket checks do not evaluate the bucket; the settings are proven by the API evidence instead (§6) | n/a | TODO(шаг 6) |
+| Image scan | Trivy 0.77.0 (local, 2026-12-11) | image built from the Dockerfile (Debian 13 slim + Python deps): **0 CRITICAL, 0 HIGH with a fix available**; 47 HIGH in Debian base packages (util-linux, ncurses, systemd libs, perl-base, sqlite…) have **no fixed version** yet; Python packages: 0 ([sec-08-trivy-image-local.txt](evidence/sec-08-trivy-image-local.txt)) | high (unfixed) | **pass** for the gate; the unfixed ones are **accepted**: no patched package exists, a rebuild picks the fix up as soon as Debian ships it (`--ignore-unfixed`); CI gate + ECR scan on push: TODO(шаг 6, live) |
+| IaC: KSV-0109 (HIGH) | Trivy config | `k8s/10-configmap.yaml`: "ConfigMap stores secrets" on keys `PASSWORD_MIN_LENGTH` / `PASSWORD_REQUIRE_SYMBOL` | n/a (false positive) | **accepted** (`.trivyignore`): policy values 13 / false, not secrets; real secrets are a Secret from Secrets Manager; the app reads exactly these env names |
+| IaC: AWS-0053 (HIGH) | Trivy config | `terraform/modules/compute/alb.tf`: "Load balancer is exposed publicly" | low | **accepted** (`.trivyignore`), design: the ALB is the only public entry (assignment: LB on 80/443); :80 → 301, the ALB reaches nodes only on NodePort 30080 |
+| IaC: AWS-0131 (HIGH) | Trivy config | `terraform/modules/database/main.tf`: "Root block device is not encrypted" | n/a (false positive) | **accepted** (`.trivyignore`): the root disk comes from the launch template with `encrypted = true` + our KMS key; Trivy does not follow the template; live proof `evidence/db-02-volumes.txt`; not duplicated on the instance because that can force replacement of a running DB node |
+| IaC scan | Trivy 0.77.0 config (local, 2026-12-11) / Checkov | Terraform + k8s + Dockerfile: 0 CRITICAL, 3 HIGH (the three rows above), all accepted; with `.trivyignore` the gate exits 0 ([sec-07-trivy-config-local.txt](evidence/sec-07-trivy-config-local.txt)). **Known gap**: with no `aws_s3_bucket` resource (ADR-004), the S3 bucket checks do not evaluate the bucket; the settings are proven by the API evidence instead (§6) | n/a | **pass**; Checkov (report only) + CI run: TODO(шаг 6) |
 | Code lint (security rules) | ruff (bandit S6xx) | S603/S607: subprocess call in `lab_bucket.py` | low | **accepted** with a per-line `noqa` + reason; CI run 48358026359 |
 | Password policy | DB + app + CI test | DB rejects 9 and 12 characters and no upper-case; accepts 19 characters without a symbol ([db-05-demo.txt](evidence/db-05-demo.txt)); CI test step | n/a | **pass** (app endpoint live check TODO(шаг 4)) |
 | Network review | manual | DB 5432 reachable only from sg-app (net-11/12/13); only 0/0 inbound = ALB 80/443 (net-07) | n/a | **pass** |

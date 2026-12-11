@@ -1,0 +1,8 @@
+== Trivy config (IaC: Terraform, k8s manifests, Dockerfile), local run before CI: ci-aibol-amantai-2384
+date (UTC): 2026-12-11T09:08:43Z  trivy Version: 0.77.0  HEAD: 1402e78 + .trivyignore (working tree)
+--- 1) WITHOUT ignore file (run from /tmp, so ./.trivyignore is not picked up), raw HIGH/CRITICAL:
+KSV-0109 (HIGH): ConfigMap 'campus-app-config' in 'campus' namespace stores secrets in key(s) or value(s) '{"PASSWORD_MIN_LENGTH", "PASSWORD_REQUIRE_SYMBOL"}'
+AWS-0053 (HIGH): Load balancer is exposed publicly.
+AWS-0131 (HIGH): Root block device is not encrypted.
+--- 2) CI gate WITH .trivyignore: trivy config . --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore
+exit code: 0 (0 = pass)
