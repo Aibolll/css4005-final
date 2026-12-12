@@ -1,0 +1,39 @@
+﻿k6 start 2026-12-12T19:51:40 (local UTC+5)
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(95)<1500' p(95)=286.64ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 139369  332.293445/s
+    checks_succeeded...: 100.00% 139369 out of 139369
+    checks_failed......: 0.00%   0 out of 139369
+
+    ✓ root 200
+
+    HTTP
+    http_req_duration..............: avg=221.53ms p(50)=206.41ms p(90)=249.33ms p(95)=286.64ms p(99)=515.96ms max=4.26s
+      { expected_response:true }...: avg=221.53ms p(50)=206.41ms p(90)=249.33ms p(95)=286.64ms p(99)=515.96ms max=4.26s
+    http_req_failed................: 0.00%  0 out of 139369
+    http_reqs......................: 139369 332.293445/s
+
+    EXECUTION
+    iteration_duration.............: avg=222.45ms p(50)=206.65ms p(90)=250.14ms p(95)=287.35ms p(99)=625.59ms max=4.26s
+    iterations.....................: 139369 332.293445/s
+    vus............................: 1      min=1           max=120
+    vus_max........................: 120    min=120         max=120
+
+    NETWORK
+    data_received..................: 54 MB  128 kB/s
+    data_sent......................: 5.5 MB 13 kB/s
+
+
+
+k6 end 2026-12-12T19:58:41  duration 421 s

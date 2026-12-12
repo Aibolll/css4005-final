@@ -1,0 +1,14 @@
+﻿# st-05: versioning keeps both uploads of items/t.txt
+# 2026-12-12T18:44:21
+> aws s3 cp t.txt s3://ci-aibol-amantai-2384-files/items/t.txt   (second upload, new content)
+Completed 29 Bytes/29 Bytes (30 Bytes/s) with 1 file(s) remaining
+upload: ..\..\AppData\Local\Temp\t.txt to s3://ci-aibol-amantai-2384-files/items/t.txt
+> aws s3api list-object-versions --bucket ci-aibol-amantai-2384-files --prefix items/t.txt
+------------------------------------------------------------------------------------------------------
+|                                         ListObjectVersions                                         |
++----------+--------------+-----------------------------+-------+------------------------------------+
+| IsLatest |     Key      |          Modified           | Size  |             VersionId              |
++----------+--------------+-----------------------------+-------+------------------------------------+
+|  True    |  items/t.txt |  2026-12-12T13:44:24+00:00  |  29   |  XbJ8.PdJWlDlHDu7WgJttSb.EHvQRrky  |
+|  False   |  items/t.txt |  2026-12-12T13:44:16+00:00  |  29   |  XPB1YtoOmIsuLh8v3WbrkqEy1ghaxrc6  |
++----------+--------------+-----------------------------+-------+------------------------------------+

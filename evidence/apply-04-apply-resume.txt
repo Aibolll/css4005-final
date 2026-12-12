@@ -1,0 +1,197 @@
+﻿module.storage.terraform_data.bucket: Destroying... [id=d81810c0-7a78-faff-2e72-ac1b6eaf991d]
+module.storage.terraform_data.bucket: Destruction complete after 0s
+module.storage.terraform_data.bucket: Creating...
+module.storage.terraform_data.bucket: Provisioning with 'local-exec'...
+module.storage.terraform_data.bucket (local-exec): Executing: ["bash" "-c" "python modules/storage/scripts/lab_bucket.py create ci-aibol-amantai-2384-files us-east-1 '{\"Environment\":\"lab\",\"ManagedBy\":\"terraform\",\"Name\":\"ci-aibol-amantai-2384-files\",\"Project\":\"ci-aibol-amantai-2384\",\"Theme\":\"Student Startups\"}'"]
+module.storage.terraform_data.bucket (local-exec): bucket ci-aibol-amantai-2384-files created
+module.storage.terraform_data.bucket: Creation complete after 8s [id=1627d47f-2684-dfea-7b65-a11605e10a19]
+module.storage.aws_s3_bucket_versioning.files: Creating...
+module.storage.aws_s3_bucket_public_access_block.files: Creating...
+module.storage.aws_s3_bucket_ownership_controls.files: Creating...
+module.database.aws_s3_object.db_scripts["pg-backup.sh"]: Creating...
+module.storage.aws_s3_bucket_server_side_encryption_configuration.files: Creating...
+module.compute.aws_s3_object.k8s_manifests["20-deployment.yaml"]: Creating...
+module.compute.aws_s3_object.k3s_scripts["deploy.sh"]: Creating...
+module.compute.aws_s3_object.k3s_scripts["k8s-metrics.timer"]: Creating...
+module.compute.aws_s3_object.k8s_manifests["00-namespace.yaml"]: Creating...
+module.compute.aws_launch_template.agent: Creating...
+module.compute.aws_s3_object.k8s_manifests["00-namespace.yaml"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/deploy/k8s/00-namespace.yaml]
+module.database.aws_s3_object.db_scripts["bootstrap-db.sh"]: Creating...
+module.compute.aws_s3_object.k3s_scripts["deploy.sh"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/k3s/deploy.sh]
+module.compute.aws_s3_object.k3s_scripts["bootstrap-k3s.sh"]: Creating...
+module.database.aws_s3_object.db_scripts["pg-backup.sh"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/db/pg-backup.sh]
+module.compute.aws_s3_object.k8s_manifests["20-deployment.yaml"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/deploy/k8s/20-deployment.yaml]
+module.database.aws_s3_object.db_scripts["ebs-snapshot.sh"]: Creating...
+module.compute.aws_s3_object.k3s_scripts["k8s-metrics.sh"]: Creating...
+module.compute.aws_s3_object.k3s_scripts["k8s-metrics.timer"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/k3s/k8s-metrics.timer]
+module.database.aws_s3_object.db_scripts["db-metrics.sh"]: Creating...
+module.storage.aws_s3_bucket_ownership_controls.files: Creation complete after 1s [id=ci-aibol-amantai-2384-files]
+module.database.aws_s3_object.db_scripts["roles.sql"]: Creating...
+module.storage.aws_s3_bucket_server_side_encryption_configuration.files: Creation complete after 1s [id=ci-aibol-amantai-2384-files]
+module.compute.aws_s3_object.k8s_manifests["logging/00-namespace.yaml"]: Creating...
+module.database.aws_s3_object.db_scripts["bootstrap-db.sh"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/db/bootstrap-db.sh]
+module.compute.aws_s3_object.k3s_scripts["bootstrap-k3s.sh"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/k3s/bootstrap-k3s.sh]
+module.database.aws_s3_object.db_scripts["ebs-snapshot.timer"]: Creating...
+module.compute.aws_s3_object.k8s_manifests["logging/10-rbac.yaml"]: Creating...
+module.compute.aws_s3_object.k3s_scripts["k8s-metrics.sh"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/k3s/k8s-metrics.sh]
+module.database.aws_s3_object.db_scripts["ebs-snapshot.sh"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/db/ebs-snapshot.sh]
+module.database.aws_s3_object.db_scripts["db-metrics.service"]: Creating...
+module.compute.aws_s3_object.k3s_scripts["ecr-pull-secret.sh"]: Creating...
+module.database.aws_s3_object.db_scripts["db-metrics.sh"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/db/db-metrics.sh]
+module.database.aws_s3_object.db_scripts["db-status.sh"]: Creating...
+module.database.aws_s3_object.db_scripts["roles.sql"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/db/roles.sql]
+module.compute.aws_s3_object.k3s_scripts["rollback.sh"]: Creating...
+module.compute.aws_s3_object.k8s_manifests["logging/00-namespace.yaml"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/deploy/k8s/logging/00-namespace.yaml]
+module.database.aws_s3_object.db_scripts["db-metrics.timer"]: Creating...
+module.database.aws_s3_object.db_scripts["ebs-snapshot.timer"]: Creation complete after 0s [id=ci-aibol-amantai-2384-files/scripts/db/ebs-snapshot.timer]
+module.compute.aws_s3_object.k3s_scripts["ecr-pull-secret.timer"]: Creating...
+module.storage.aws_s3_bucket_versioning.files: Creation complete after 2s [id=ci-aibol-amantai-2384-files]
+module.compute.aws_s3_object.k8s_manifests["logging/10-rbac.yaml"]: Creation complete after 0s [id=ci-aibol-amantai-2384-files/deploy/k8s/logging/10-rbac.yaml]
+module.database.aws_s3_object.db_scripts["db-metrics.service"]: Creation complete after 0s [id=ci-aibol-amantai-2384-files/scripts/db/db-metrics.service]
+module.database.aws_s3_object.db_scripts["fetch-secrets.sh"]: Creating...
+module.database.aws_s3_object.db_scripts["pg-backup.timer"]: Creating...
+module.compute.aws_s3_object.k8s_manifests["10-configmap.yaml"]: Creating...
+module.compute.aws_s3_object.k3s_scripts["ecr-pull-secret.sh"]: Creation complete after 0s [id=ci-aibol-amantai-2384-files/scripts/k3s/ecr-pull-secret.sh]
+module.storage.aws_s3_bucket_public_access_block.files: Creation complete after 2s [id=ci-aibol-amantai-2384-files]
+module.database.aws_s3_object.db_scripts["ebs-snapshot.service"]: Creating...
+module.database.aws_s3_object.db_scripts["db-status.sh"]: Creation complete after 0s [id=ci-aibol-amantai-2384-files/scripts/db/db-status.sh]
+module.database.aws_s3_object.db_scripts["db-secrets.service"]: Creating...
+module.database.aws_s3_object.db_scripts["db-demo.sh"]: Creating...
+module.compute.aws_s3_object.k3s_scripts["rollback.sh"]: Creation complete after 0s [id=ci-aibol-amantai-2384-files/scripts/k3s/rollback.sh]
+module.database.aws_s3_object.db_scripts["failover.sh"]: Creating...
+module.database.aws_s3_object.db_scripts["db-metrics.timer"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/db/db-metrics.timer]
+module.compute.aws_s3_object.k8s_manifests["60-pdb.yaml"]: Creating...
+module.compute.aws_s3_object.k3s_scripts["ecr-pull-secret.timer"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/k3s/ecr-pull-secret.timer]
+module.database.aws_s3_object.db_scripts["restore-test.sh"]: Creating...
+module.database.aws_s3_object.db_scripts["fetch-secrets.sh"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/db/fetch-secrets.sh]
+module.database.aws_s3_object.db_scripts["pg-backup.timer"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/db/pg-backup.timer]
+module.compute.aws_s3_object.k3s_scripts["ecr-pull-secret.service"]: Creating...
+module.compute.aws_s3_object.k8s_manifests["logging/30-daemonset.yaml"]: Creating...
+module.compute.aws_s3_object.k8s_manifests["10-configmap.yaml"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/deploy/k8s/10-configmap.yaml]
+module.compute.aws_s3_object.k8s_manifests["logging/20-configmap.yaml"]: Creating...
+module.database.aws_s3_object.db_scripts["ebs-snapshot.service"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/db/ebs-snapshot.service]
+module.compute.aws_s3_object.k8s_manifests["50-hpa.yaml"]: Creating...
+module.database.aws_s3_object.db_scripts["db-demo.sh"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/db/db-demo.sh]
+module.compute.aws_s3_object.k3s_scripts["k8s-metrics.service"]: Creating...
+module.database.aws_s3_object.db_scripts["failover.sh"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/db/failover.sh]
+module.compute.aws_s3_object.k8s_manifests["40-ingress.yaml"]: Creating...
+module.database.aws_s3_object.db_scripts["db-secrets.service"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/db/db-secrets.service]
+module.compute.aws_s3_object.k8s_manifests["30-service.yaml"]: Creating...
+module.compute.aws_s3_object.k8s_manifests["60-pdb.yaml"]: Creation complete after 0s [id=ci-aibol-amantai-2384-files/deploy/k8s/60-pdb.yaml]
+module.database.aws_s3_object.db_scripts["pg-backup.service"]: Creating...
+module.compute.aws_s3_object.k3s_scripts["ecr-pull-secret.service"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/k3s/ecr-pull-secret.service]
+module.database.aws_s3_object.db_scripts["restore-test.sh"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/db/restore-test.sh]
+module.compute.aws_s3_object.k8s_manifests["logging/30-daemonset.yaml"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/deploy/k8s/logging/30-daemonset.yaml]
+module.storage.aws_s3_bucket_policy.files: Creating...
+module.database.aws_launch_template.db: Creating...
+module.storage.aws_s3_bucket_lifecycle_configuration.files: Creating...
+module.compute.aws_s3_object.k8s_manifests["logging/20-configmap.yaml"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/deploy/k8s/logging/20-configmap.yaml]
+module.compute.aws_s3_object.k8s_manifests["50-hpa.yaml"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/deploy/k8s/50-hpa.yaml]
+module.compute.aws_s3_object.k3s_scripts["k8s-metrics.service"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/k3s/k8s-metrics.service]
+module.compute.aws_s3_object.k8s_manifests["40-ingress.yaml"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/deploy/k8s/40-ingress.yaml]
+module.compute.aws_s3_object.k8s_manifests["30-service.yaml"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/deploy/k8s/30-service.yaml]
+module.compute.aws_instance.server: Creating...
+module.database.aws_s3_object.db_scripts["pg-backup.service"]: Creation complete after 1s [id=ci-aibol-amantai-2384-files/scripts/db/pg-backup.service]
+module.storage.aws_s3_bucket_policy.files: Creation complete after 0s [id=ci-aibol-amantai-2384-files]
+module.compute.aws_launch_template.agent: Creation complete after 8s [id=lt-015da5bc921c74be5]
+module.database.aws_launch_template.db: Creation complete after 7s [id=lt-001a348a455c821a5]
+module.database.aws_instance.db["primary"]: Creating...
+module.database.aws_instance.db["replica"]: Creating...
+module.storage.aws_s3_bucket_lifecycle_configuration.files: Still creating... [00m10s elapsed]
+module.compute.aws_instance.server: Still creating... [00m10s elapsed]
+module.compute.aws_instance.server: Creation complete after 16s [id=i-0ef02e1263405fd8b]
+module.compute.aws_autoscaling_group.agents: Creating...
+module.database.aws_instance.db["primary"]: Still creating... [00m10s elapsed]
+module.database.aws_instance.db["replica"]: Still creating... [00m10s elapsed]
+module.storage.aws_s3_bucket_lifecycle_configuration.files: Still creating... [00m20s elapsed]
+module.database.aws_instance.db["primary"]: Creation complete after 17s [id=i-0aaa163d5c68da61f]
+module.database.aws_instance.db["replica"]: Creation complete after 17s [id=i-0f8d623ba3c61b137]
+module.database.aws_volume_attachment.pgdata["replica"]: Creating...
+module.database.aws_volume_attachment.pgdata["primary"]: Creating...
+module.compute.aws_autoscaling_group.agents: Still creating... [00m10s elapsed]
+module.storage.aws_s3_bucket_lifecycle_configuration.files: Still creating... [00m30s elapsed]
+module.database.aws_volume_attachment.pgdata["primary"]: Still creating... [00m10s elapsed]
+module.database.aws_volume_attachment.pgdata["replica"]: Still creating... [00m10s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [00m20s elapsed]
+module.storage.aws_s3_bucket_lifecycle_configuration.files: Still creating... [00m40s elapsed]
+module.database.aws_volume_attachment.pgdata["replica"]: Still creating... [00m20s elapsed]
+module.database.aws_volume_attachment.pgdata["primary"]: Still creating... [00m20s elapsed]
+module.database.aws_volume_attachment.pgdata["replica"]: Creation complete after 22s [id=vai-3299588577]
+module.database.aws_volume_attachment.pgdata["primary"]: Creation complete after 22s [id=vai-3511792950]
+module.compute.aws_autoscaling_group.agents: Still creating... [00m30s elapsed]
+module.storage.aws_s3_bucket_lifecycle_configuration.files: Still creating... [00m50s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [00m40s elapsed]
+module.storage.aws_s3_bucket_lifecycle_configuration.files: Creation complete after 59s [id=ci-aibol-amantai-2384-files]
+module.compute.aws_autoscaling_group.agents: Still creating... [00m50s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [01m00s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [01m10s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [01m20s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [01m30s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [01m40s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [01m50s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [02m00s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [02m10s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [02m20s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [02m30s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [02m40s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [02m50s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [03m00s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [03m10s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [03m20s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [03m30s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [03m40s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [03m50s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [04m00s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [04m10s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [04m20s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [04m30s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [04m40s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [04m50s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [05m00s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [05m10s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [05m20s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [05m30s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [05m40s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [05m50s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [06m00s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [06m10s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [06m20s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [06m30s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [06m40s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [06m50s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [07m00s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [07m10s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [07m20s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [07m30s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [07m40s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [07m50s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [08m00s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [08m10s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [08m20s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [08m30s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [08m40s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [08m50s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [09m00s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [09m10s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [09m20s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [09m30s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [09m40s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [09m50s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [10m00s elapsed]
+module.compute.aws_autoscaling_group.agents: Still creating... [10m10s elapsed]
+terraform : 
+At line:1 char:656
++ ... = Get-Date; terraform apply -input=false -no-color tfplan 2>&1 | Out- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Error: waiting for Auto Scaling Group (ci-aibol-amantai-2384-asg-k3s-agents) capacity satisfied: timeout while waiting 
+for state to become 'ok' (last state: 'want at least 2 healthy instance(s) in Auto Scaling Group, have 0', timeout: 
+10m0s): reading scaling activities: operation error Auto Scaling: DescribeScalingActivities, context deadline exceeded
+
+  with module.compute.aws_autoscaling_group.agents,
+  on modules\compute\k3s.tf line 111, in resource "aws_autoscaling_group" "agents":
+ 111: resource "aws_autoscaling_group" "agents" {
+
+start 2026-12-12T18:21:22  end 2026-12-12T18:32:08  duration 646 s  exit 1

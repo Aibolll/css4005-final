@@ -1,0 +1,2318 @@
+﻿module.security.random_password.app_secret_key: Refreshing state... [id=none]
+module.security.random_password.db["app_rw"]: Refreshing state... [id=none]
+module.security.random_password.db["admin"]: Refreshing state... [id=none]
+module.security.random_password.k3s_token: Refreshing state... [id=none]
+module.security.random_password.db["replicator"]: Refreshing state... [id=none]
+module.security.random_password.db["app_ro"]: Refreshing state... [id=none]
+module.compute.tls_private_key.alb: Refreshing state... [id=4ff95a63d041898d79d2468f75d3a822e6ea46b4]
+module.monitoring.data.aws_caller_identity.current: Reading...
+module.storage.data.aws_iam_policy_document.files: Reading...
+module.compute.data.aws_ami.ubuntu: Reading...
+module.monitoring.data.aws_region.current: Reading...
+module.database.data.aws_ami.ubuntu: Reading...
+module.security.aws_kms_key.main: Refreshing state... [id=aadee02e-a2a9-449a-8b23-2fec40502415]
+module.database.data.aws_region.current: Reading...
+module.database.data.aws_default_tags.current: Reading...
+module.security.data.aws_partition.current: Reading...
+module.storage.data.aws_default_tags.current: Reading...
+module.database.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.monitoring.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.security.data.aws_partition.current: Read complete after 0s [id=aws]
+module.storage.data.aws_region.current: Reading...
+module.storage.data.aws_iam_policy_document.files: Read complete after 0s [id=47852228]
+module.storage.data.aws_default_tags.current: Read complete after 0s [id=aws]
+module.database.data.aws_default_tags.current: Read complete after 0s [id=aws]
+module.network.data.aws_region.current: Reading...
+module.security.data.aws_caller_identity.current: Reading...
+module.compute.data.aws_default_tags.current: Reading...
+module.network.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.compute.data.aws_region.current: Reading...
+module.storage.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.network.aws_vpc.this: Refreshing state... [id=vpc-0ee99963ff327a1da]
+module.compute.data.aws_default_tags.current: Read complete after 0s [id=aws]
+module.compute.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.storage.terraform_data.bucket: Refreshing state... [id=d81810c0-7a78-faff-2e72-ac1b6eaf991d]
+module.monitoring.data.aws_caller_identity.current: Read complete after 0s [id=633116844163]
+module.monitoring.data.aws_iam_policy_document.observability_key: Reading...
+module.monitoring.data.aws_iam_policy_document.observability_key: Read complete after 0s [id=2790116959]
+module.monitoring.aws_kms_key.observability: Refreshing state... [id=41879fc4-9beb-423a-a535-acb6f2e8ccb0]
+module.security.data.aws_caller_identity.current: Read complete after 1s [id=633116844163]
+module.database.data.aws_ami.ubuntu: Read complete after 1s [id=ami-0a084a1652a5603a3]
+module.compute.data.aws_ami.ubuntu: Read complete after 1s [id=ami-0a084a1652a5603a3]
+module.security.aws_secretsmanager_secret.app_secret_key: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/app/secret_key-dHenNl]
+module.security.aws_secretsmanager_secret.k3s_token: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/k3s/token-ZNXBcn]
+module.security.aws_secretsmanager_secret.db["replicator"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/replicator-2Hk9ej]
+module.security.aws_secretsmanager_secret.db["app_ro"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/app_ro-3GwIFk]
+module.security.aws_secretsmanager_secret.db["admin"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/admin-lc0pr2]
+module.security.aws_secretsmanager_secret.db["app_rw"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/app_rw-zOz4XQ]
+module.security.aws_kms_alias.main: Refreshing state... [id=alias/ci-aibol-amantai-2384]
+module.database.aws_ebs_volume.pgdata["primary"]: Refreshing state... [id=vol-0b19a5700295ea661]
+module.database.aws_ebs_volume.pgdata["replica"]: Refreshing state... [id=vol-028dda287c0e47049]
+module.compute.aws_ecr_repository.app: Refreshing state... [id=ci-aibol-amantai-2384-app]
+module.monitoring.aws_kms_alias.observability: Refreshing state... [id=alias/ci-aibol-amantai-2384-observability]
+module.monitoring.aws_sns_topic.alarms: Refreshing state... [id=arn:aws:sns:us-east-1:633116844163:ci-aibol-amantai-2384-alarms]
+module.monitoring.aws_cloudwatch_log_group.this["cluster"]: Refreshing state... [id=/ci-aibol-amantai-2384/cluster]
+module.monitoring.aws_cloudwatch_log_group.this["app"]: Refreshing state... [id=/ci-aibol-amantai-2384/app]
+module.security.aws_secretsmanager_secret_version.k3s_token: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/k3s/token-ZNXBcn|terraform-pOnO6Yg4ZWqXlHxz9GS7ZjJMtF]
+module.security.aws_secretsmanager_secret_version.app_secret_key: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/app/secret_key-dHenNl|terraform-6JPOj4dTutr3MEslMMRk846AkE]
+module.security.aws_secretsmanager_secret_version.db["replicator"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/replicator-2Hk9ej|terraform-yh4CCiz5jBpISjfAU1xthsFFP6]
+module.security.aws_secretsmanager_secret_version.db["app_ro"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/app_ro-3GwIFk|terraform-3LC3827Z9RcvCzvpxHCoMe8A2f]
+module.security.aws_secretsmanager_secret_version.db["admin"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/admin-lc0pr2|terraform-chmGd3TqaaVmRgzPxJTApG1Bjz]
+module.security.aws_secretsmanager_secret_version.db["app_rw"]: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/app_rw-zOz4XQ|terraform-nUY6ByxB9HG79S5JMZXk55Avzy]
+module.compute.aws_ecr_lifecycle_policy.app: Refreshing state... [id=ci-aibol-amantai-2384-app]
+module.monitoring.aws_cloudwatch_metric_alarm.replication_lag: Refreshing state... [id=ci-aibol-amantai-2384-db-replication-lag]
+module.monitoring.aws_cloudwatch_metric_alarm.db_disk["primary"]: Refreshing state... [id=ci-aibol-amantai-2384-db-disk-primary]
+module.monitoring.aws_cloudwatch_metric_alarm.pods_ready: Refreshing state... [id=ci-aibol-amantai-2384-app-pods-ready-low]
+module.monitoring.aws_cloudwatch_metric_alarm.db_disk["replica"]: Refreshing state... [id=ci-aibol-amantai-2384-db-disk-replica]
+module.monitoring.aws_cloudwatch_query_definition.errors: Refreshing state... [id=9aa64488-cfe6-4090-86dc-18ce772a17a9]
+module.monitoring.aws_cloudwatch_query_definition.latency: Refreshing state... [id=4a9f53bf-2d0b-44d7-8617-b35171cbe038]
+module.monitoring.aws_cloudwatch_query_definition.by_request_id: Refreshing state... [id=738478d2-9740-43c1-8603-b7d35cb7663a]
+module.network.aws_security_group.alb: Refreshing state... [id=sg-08084d73979d03fbd]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-0117fec74fc584787]
+module.network.aws_default_security_group.this: Refreshing state... [id=sg-0e60316b8c3928b90]
+module.network.aws_security_group.db: Refreshing state... [id=sg-0a4514c97c538251a]
+module.network.aws_security_group.app: Refreshing state... [id=sg-01b9059db5b38e445]
+module.network.aws_subnet.this["db-b"]: Refreshing state... [id=subnet-0bb9a6b56ef2db626]
+module.network.aws_subnet.this["app-b"]: Refreshing state... [id=subnet-035026ba9b05e7aec]
+module.network.aws_subnet.this["app-a"]: Refreshing state... [id=subnet-0a9b042e26da1a044]
+module.network.aws_subnet.this["db-a"]: Refreshing state... [id=subnet-01d9f44e7e41a1426]
+module.network.aws_subnet.this["public-a"]: Refreshing state... [id=subnet-096ea484378d9db82]
+module.network.aws_subnet.this["public-b"]: Refreshing state... [id=subnet-05ba281bd4902ab39]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-090cc95ebafd56b70]
+module.network.aws_eip.nat[0]: Refreshing state... [id=eipalloc-0fd403ffad31bc032]
+module.network.aws_vpc_security_group_ingress_rule.alb_https: Refreshing state... [id=sgr-05a3f456ec78d187f]
+module.network.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-095dc420751f078be]
+module.network.aws_vpc_security_group_ingress_rule.db_replication: Refreshing state... [id=sgr-08833d31abd18e2b8]
+module.network.aws_vpc_security_group_egress_rule.db_replication: Refreshing state... [id=sgr-005dfc17a22641e92]
+module.network.aws_vpc_security_group_egress_rule.db_http: Refreshing state... [id=sgr-07d3afc17794e9a34]
+module.network.aws_vpc_security_group_egress_rule.db_https: Refreshing state... [id=sgr-01cd5bae40117f41d]
+module.network.aws_vpc_security_group_ingress_rule.app_kubelet: Refreshing state... [id=sgr-0fe3e1a4eb99d4bad]
+module.network.aws_vpc_security_group_egress_rule.app_to_db: Refreshing state... [id=sgr-09784b29d76378c33]
+module.network.aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-08765e7ec3e71bbdd]
+module.network.aws_vpc_security_group_egress_rule.app_to_app: Refreshing state... [id=sgr-08073404f7aa3827a]
+module.network.aws_vpc_security_group_ingress_rule.app_k3s_api: Refreshing state... [id=sgr-08a0453e15d6067b5]
+module.network.aws_vpc_security_group_ingress_rule.db_from_app: Refreshing state... [id=sgr-006dc84a23f9fa875]
+module.network.aws_vpc_security_group_ingress_rule.app_flannel: Refreshing state... [id=sgr-0c1b785dd990487ae]
+module.network.aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-04f3e761483b1c885]
+module.network.aws_vpc_security_group_egress_rule.app_http: Refreshing state... [id=sgr-0ad08044b90d2bcfd]
+module.network.aws_vpc_security_group_egress_rule.app_https: Refreshing state... [id=sgr-00e1d8c322a8b8937]
+module.compute.aws_lb_target_group.app: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:633116844163:targetgroup/ci-aibol-amantai-2384-tg/00ca047a7d62c1b1]
+module.network.aws_network_acl.db: Refreshing state... [id=acl-0846dc05f07890c97]
+module.network.aws_nat_gateway.this[0]: Refreshing state... [id=nat-0a47c9b43c378d1ac]
+module.compute.aws_lb.app: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:633116844163:loadbalancer/app/ci-aibol-amantai-2384-alb/392eac9ce24cb880]
+module.network.aws_route_table.private[1]: Refreshing state... [id=rtb-0d0948dbbb56cc869]
+module.network.aws_route_table.private[0]: Refreshing state... [id=rtb-0854b90e79eb38a99]
+module.network.aws_network_acl_rule.db_in_pg_from_db[1]: Refreshing state... [id=nacl-2372864403]
+module.network.aws_network_acl_rule.db_out_https: Refreshing state... [id=nacl-980415758]
+module.network.aws_network_acl_rule.db_out_http: Refreshing state... [id=nacl-2714417505]
+module.network.aws_network_acl_rule.db_in_pg_from_db[0]: Refreshing state... [id=nacl-382354940]
+module.network.aws_network_acl_rule.db_in_pg_deny_all: Refreshing state... [id=nacl-1288279697]
+module.network.aws_network_acl_rule.db_in_ephemeral: Refreshing state... [id=nacl-3074275746]
+module.network.aws_network_acl_rule.db_in_pg_from_app[0]: Refreshing state... [id=nacl-3411844217]
+module.network.aws_network_acl_rule.db_in_pg_from_app[1]: Refreshing state... [id=nacl-1358549014]
+module.network.aws_network_acl_rule.db_out_replies_vpc: Refreshing state... [id=nacl-3595856785]
+module.network.aws_network_acl_rule.db_out_pg_to_db[1]: Refreshing state... [id=nacl-2357196862]
+module.network.aws_network_acl_rule.db_out_pg_to_db[0]: Refreshing state... [id=nacl-1307650046]
+module.network.aws_route_table_association.this["db-b"]: Refreshing state... [id=rtbassoc-010837176a017f409]
+module.network.aws_vpc_endpoint.s3: Refreshing state... [id=vpce-0267195673808a925]
+module.network.aws_route_table_association.this["public-a"]: Refreshing state... [id=rtbassoc-059b113d41786e711]
+module.network.aws_route_table_association.this["app-a"]: Refreshing state... [id=rtbassoc-0487be9c18bc0d805]
+module.network.aws_route_table_association.this["app-b"]: Refreshing state... [id=rtbassoc-0e545acc25badc937]
+module.network.aws_route_table_association.this["public-b"]: Refreshing state... [id=rtbassoc-011e5073a901b848e]
+module.network.aws_route_table_association.this["db-a"]: Refreshing state... [id=rtbassoc-030b0d4e3e972359b]
+module.compute.tls_self_signed_cert.alb: Refreshing state... [id=142042504955453286732315248369268112781]
+module.compute.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:633116844163:listener/app/ci-aibol-amantai-2384-alb/392eac9ce24cb880/2c2769cebfd7e78f]
+module.monitoring.aws_cloudwatch_metric_alarm.p95_latency: Refreshing state... [id=ci-aibol-amantai-2384-p95-latency]
+module.monitoring.aws_cloudwatch_metric_alarm.unhealthy_targets: Refreshing state... [id=ci-aibol-amantai-2384-unhealthy-targets]
+module.monitoring.aws_cloudwatch_metric_alarm.http_5xx: Refreshing state... [id=ci-aibol-amantai-2384-5xx-per-minute]
+module.compute.aws_acm_certificate.self_signed: Refreshing state... [id=arn:aws:acm:us-east-1:633116844163:certificate/5f01d72b-1e6f-4d45-a412-a68c75c4f373]
+module.database.terraform_data.network_egress: Refreshing state... [id=2fafd20c-6c4f-105b-20b7-ee1dbd15372e]
+module.compute.terraform_data.network_egress: Refreshing state... [id=af7968c5-876b-8389-e197-7a6e6870baa9]
+module.compute.aws_lb_listener.https: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:633116844163:listener/app/ci-aibol-amantai-2384-alb/392eac9ce24cb880/a6afdb66cb2b8b1f]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # module.compute.aws_autoscaling_attachment.agents will be created
+  + resource "aws_autoscaling_attachment" "agents" {
+      + autoscaling_group_name = "ci-aibol-amantai-2384-asg-k3s-agents"
+      + id                     = (known after apply)
+      + lb_target_group_arn    = "arn:aws:elasticloadbalancing:us-east-1:633116844163:targetgroup/ci-aibol-amantai-2384-tg/00ca047a7d62c1b1"
+      + region                 = "us-east-1"
+    }
+
+  # module.compute.aws_autoscaling_group.agents will be created
+  + resource "aws_autoscaling_group" "agents" {
+      + arn                              = (known after apply)
+      + availability_zones               = (known after apply)
+      + default_cooldown                 = (known after apply)
+      + default_instance_warmup          = 300
+      + desired_capacity                 = 2
+      + enabled_metrics                  = [
+          + "GroupDesiredCapacity",
+          + "GroupInServiceInstances",
+          + "GroupMaxSize",
+          + "GroupMinSize",
+          + "GroupTotalInstances",
+        ]
+      + force_delete                     = false
+      + force_delete_warm_pool           = false
+      + health_check_grace_period        = 300
+      + health_check_type                = "EC2"
+      + id                               = (known after apply)
+      + ignore_failed_scaling_activities = false
+      + load_balancers                   = (known after apply)
+      + max_size                         = 4
+      + metrics_granularity              = "1Minute"
+      + min_size                         = 2
+      + name                             = "ci-aibol-amantai-2384-asg-k3s-agents"
+      + name_prefix                      = (known after apply)
+      + predicted_capacity               = (known after apply)
+      + protect_from_scale_in            = false
+      + region                           = "us-east-1"
+      + service_linked_role_arn          = (known after apply)
+      + target_group_arns                = (known after apply)
+      + vpc_zone_identifier              = [
+          + "subnet-035026ba9b05e7aec",
+          + "subnet-0a9b042e26da1a044",
+        ]
+      + wait_for_capacity_timeout        = "10m"
+      + warm_pool_size                   = (known after apply)
+
+      + availability_zone_distribution (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + instance_lifecycle_policy (known after apply)
+
+      + launch_template {
+          + id      = (known after apply)
+          + name    = (known after apply)
+          + version = (known after apply)
+        }
+
+      + mixed_instances_policy (known after apply)
+
+      + tag {
+          + key                 = "Environment"
+          + propagate_at_launch = true
+          + value               = "lab"
+        }
+      + tag {
+          + key                 = "ManagedBy"
+          + propagate_at_launch = true
+          + value               = "terraform"
+        }
+      + tag {
+          + key                 = "Name"
+          + propagate_at_launch = true
+          + value               = "ci-aibol-amantai-2384-k3s-agent"
+        }
+      + tag {
+          + key                 = "Project"
+          + propagate_at_launch = true
+          + value               = "ci-aibol-amantai-2384"
+        }
+      + tag {
+          + key                 = "Theme"
+          + propagate_at_launch = true
+          + value               = "Student Startups"
+        }
+
+      + traffic_source (known after apply)
+    }
+
+  # module.compute.aws_autoscaling_policy.agents_cpu will be created
+  + resource "aws_autoscaling_policy" "agents_cpu" {
+      + arn                       = (known after apply)
+      + autoscaling_group_name    = "ci-aibol-amantai-2384-asg-k3s-agents"
+      + enabled                   = true
+      + estimated_instance_warmup = 300
+      + id                        = (known after apply)
+      + metric_aggregation_type   = (known after apply)
+      + name                      = "ci-aibol-amantai-2384-agents-cpu-target"
+      + policy_type               = "TargetTrackingScaling"
+      + region                    = "us-east-1"
+
+      + target_tracking_configuration {
+          + disable_scale_in = false
+          + target_value     = 60
+
+          + predefined_metric_specification {
+              + predefined_metric_type = "ASGAverageCPUUtilization"
+            }
+        }
+    }
+
+  # module.compute.aws_instance.server will be created
+  + resource "aws_instance" "server" {
+      + ami                                  = "ami-0a084a1652a5603a3"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = (known after apply)
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "LabInstanceProfile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.small"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = false
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.204.10.10"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-0a9b042e26da1a044"
+      + tags                                 = {
+          + "Name" = "ci-aibol-amantai-2384-k3s-server"
+          + "Role" = "k3s-server"
+        }
+      + tags_all                             = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "ci-aibol-amantai-2384-k3s-server"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Role"        = "k3s-server"
+          + "Theme"       = "Student Startups"
+        }
+      + tenancy                              = (known after apply)
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = [
+          + "sg-01b9059db5b38e445",
+        ]
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 2
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = "arn:aws:kms:us-east-1:633116844163:key/aadee02e-a2a9-449a-8b23-2fec40502415"
+          + tags                  = {
+              + "Name" = "ci-aibol-amantai-2384-k3s-server-root"
+            }
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 20
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.compute.aws_launch_template.agent will be created
+  + resource "aws_launch_template" "agent" {
+      + arn                    = (known after apply)
+      + default_version        = (known after apply)
+      + description            = "k3s agent (joins 10.204.10.10:6443 with the token from Secrets Manager)"
+      + id                     = (known after apply)
+      + image_id               = "ami-0a084a1652a5603a3"
+      + instance_type          = "t3.small"
+      + latest_version         = (known after apply)
+      + name                   = "ci-aibol-amantai-2384-lt-k3s-agent"
+      + name_prefix            = (known after apply)
+      + region                 = "us-east-1"
+      + tags                   = {
+          + "Name" = "ci-aibol-amantai-2384-lt-k3s-agent"
+        }
+      + tags_all               = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "ci-aibol-amantai-2384-lt-k3s-agent"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + user_data              = (known after apply)
+      + vpc_security_group_ids = [
+          + "sg-01b9059db5b38e445",
+        ]
+
+      + block_device_mappings {
+          + device_name = "/dev/sda1"
+
+          + ebs {
+              + delete_on_termination      = "true"
+              + encrypted                  = "true"
+              + iops                       = (known after apply)
+              + kms_key_id                 = "arn:aws:kms:us-east-1:633116844163:key/aadee02e-a2a9-449a-8b23-2fec40502415"
+              + throughput                 = (known after apply)
+              + volume_initialization_rate = (known after apply)
+              + volume_size                = 20
+              + volume_type                = "gp3"
+            }
+        }
+
+      + iam_instance_profile {
+          + name = "LabInstanceProfile"
+        }
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = (known after apply)
+          + http_put_response_hop_limit = 2
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = "enabled"
+        }
+
+      + monitoring {
+          + enabled = false
+        }
+
+      + tag_specifications {
+          + resource_type = "instance"
+          + tags          = {
+              + "Environment" = "lab"
+              + "ManagedBy"   = "terraform"
+              + "Name"        = "ci-aibol-amantai-2384-k3s-agent"
+              + "Project"     = "ci-aibol-amantai-2384"
+              + "Role"        = "k3s-agent"
+              + "Theme"       = "Student Startups"
+            }
+        }
+      + tag_specifications {
+          + resource_type = "volume"
+          + tags          = {
+              + "Environment" = "lab"
+              + "ManagedBy"   = "terraform"
+              + "Name"        = "ci-aibol-amantai-2384-k3s-agent-root"
+              + "Project"     = "ci-aibol-amantai-2384"
+              + "Theme"       = "Student Startups"
+            }
+        }
+    }
+
+  # module.compute.aws_s3_object.k3s_scripts["bootstrap-k3s.sh"] will be created
+  + resource "aws_s3_object" "k3s_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/k3s/bootstrap-k3s.sh"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/compute/scripts/bootstrap-k3s.sh"
+      + source_hash                           = "014304ee7a0e0e9de689d0de3efdefca"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k3s_scripts["deploy.sh"] will be created
+  + resource "aws_s3_object" "k3s_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/k3s/deploy.sh"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/compute/scripts/deploy.sh"
+      + source_hash                           = "67ca8ee017a360d696cd6a52d5f4c440"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k3s_scripts["ecr-pull-secret.service"] will be created
+  + resource "aws_s3_object" "k3s_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/k3s/ecr-pull-secret.service"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/compute/scripts/ecr-pull-secret.service"
+      + source_hash                           = "07963c5223bedf23d38f28c03466da9a"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k3s_scripts["ecr-pull-secret.sh"] will be created
+  + resource "aws_s3_object" "k3s_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/k3s/ecr-pull-secret.sh"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/compute/scripts/ecr-pull-secret.sh"
+      + source_hash                           = "8007de246b905b7de6d2c3a25acf60bd"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k3s_scripts["ecr-pull-secret.timer"] will be created
+  + resource "aws_s3_object" "k3s_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/k3s/ecr-pull-secret.timer"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/compute/scripts/ecr-pull-secret.timer"
+      + source_hash                           = "071f7e8ae3e6b4448270c7f157cb397a"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k3s_scripts["k8s-metrics.service"] will be created
+  + resource "aws_s3_object" "k3s_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/k3s/k8s-metrics.service"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/compute/scripts/k8s-metrics.service"
+      + source_hash                           = "cf79389b9d4e547b17f06d330b17e923"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k3s_scripts["k8s-metrics.sh"] will be created
+  + resource "aws_s3_object" "k3s_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/k3s/k8s-metrics.sh"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/compute/scripts/k8s-metrics.sh"
+      + source_hash                           = "2fb45c1da4ee816b8266170b7fef89c5"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k3s_scripts["k8s-metrics.timer"] will be created
+  + resource "aws_s3_object" "k3s_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/k3s/k8s-metrics.timer"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/compute/scripts/k8s-metrics.timer"
+      + source_hash                           = "7e1d2a89122dd7cfc777ecdf85008aab"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k3s_scripts["rollback.sh"] will be created
+  + resource "aws_s3_object" "k3s_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/k3s/rollback.sh"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/compute/scripts/rollback.sh"
+      + source_hash                           = "6bb16a38bf4e3dfea794c39622504595"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k8s_manifests["00-namespace.yaml"] will be created
+  + resource "aws_s3_object" "k8s_manifests" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/yaml"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "deploy/k8s/00-namespace.yaml"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "./../k8s/00-namespace.yaml"
+      + source_hash                           = "e5e9764474a60402d77dea116d165397"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k8s_manifests["10-configmap.yaml"] will be created
+  + resource "aws_s3_object" "k8s_manifests" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/yaml"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "deploy/k8s/10-configmap.yaml"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "./../k8s/10-configmap.yaml"
+      + source_hash                           = "8adbb8164d69a2c2a3de1ef7c52eaaf0"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k8s_manifests["20-deployment.yaml"] will be created
+  + resource "aws_s3_object" "k8s_manifests" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/yaml"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "deploy/k8s/20-deployment.yaml"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "./../k8s/20-deployment.yaml"
+      + source_hash                           = "1a2928219e28f6e7921553aff53da8bc"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k8s_manifests["30-service.yaml"] will be created
+  + resource "aws_s3_object" "k8s_manifests" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/yaml"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "deploy/k8s/30-service.yaml"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "./../k8s/30-service.yaml"
+      + source_hash                           = "472678282708891921e1ca44a169a493"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k8s_manifests["40-ingress.yaml"] will be created
+  + resource "aws_s3_object" "k8s_manifests" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/yaml"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "deploy/k8s/40-ingress.yaml"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "./../k8s/40-ingress.yaml"
+      + source_hash                           = "cc5102a28373ec70c9bda279d0a1c8d1"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k8s_manifests["50-hpa.yaml"] will be created
+  + resource "aws_s3_object" "k8s_manifests" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/yaml"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "deploy/k8s/50-hpa.yaml"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "./../k8s/50-hpa.yaml"
+      + source_hash                           = "5f99f5d495ea9d2165426a70f14b7cc9"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k8s_manifests["60-pdb.yaml"] will be created
+  + resource "aws_s3_object" "k8s_manifests" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/yaml"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "deploy/k8s/60-pdb.yaml"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "./../k8s/60-pdb.yaml"
+      + source_hash                           = "fff47b5499ea1eb56bba6676dbb7d9b9"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k8s_manifests["logging/00-namespace.yaml"] will be created
+  + resource "aws_s3_object" "k8s_manifests" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/yaml"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "deploy/k8s/logging/00-namespace.yaml"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "./../k8s/logging/00-namespace.yaml"
+      + source_hash                           = "a1e4c6c5f038faeffc82201f9652464f"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k8s_manifests["logging/10-rbac.yaml"] will be created
+  + resource "aws_s3_object" "k8s_manifests" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/yaml"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "deploy/k8s/logging/10-rbac.yaml"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "./../k8s/logging/10-rbac.yaml"
+      + source_hash                           = "213104a17d5af4be6a7c762d900d453d"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k8s_manifests["logging/20-configmap.yaml"] will be created
+  + resource "aws_s3_object" "k8s_manifests" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/yaml"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "deploy/k8s/logging/20-configmap.yaml"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "./../k8s/logging/20-configmap.yaml"
+      + source_hash                           = "2b307d2e99ac22edc3ab8d606622e10a"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.compute.aws_s3_object.k8s_manifests["logging/30-daemonset.yaml"] will be created
+  + resource "aws_s3_object" "k8s_manifests" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/yaml"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "deploy/k8s/logging/30-daemonset.yaml"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "./../k8s/logging/30-daemonset.yaml"
+      + source_hash                           = "803ca37ca22428e5b9bc6f17de502d56"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_instance.db["primary"] will be created
+  + resource "aws_instance" "db" {
+      + ami                                  = (known after apply)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = (known after apply)
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = (known after apply)
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.204.20.10"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-01d9f44e7e41a1426"
+      + tags                                 = {
+          + "DbRole" = "primary"
+          + "Name"   = "ci-aibol-amantai-2384-db-primary"
+          + "Tier"   = "db"
+        }
+      + tags_all                             = {
+          + "DbRole"      = "primary"
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "ci-aibol-amantai-2384-db-primary"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+          + "Tier"        = "db"
+        }
+      + tenancy                              = (known after apply)
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = [
+          + "sg-0a4514c97c538251a",
+        ]
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + launch_template {
+          + id      = (known after apply)
+          + name    = (known after apply)
+          + version = (known after apply)
+        }
+
+      + maintenance_options (known after apply)
+
+      + metadata_options (known after apply)
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device (known after apply)
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.database.aws_instance.db["replica"] will be created
+  + resource "aws_instance" "db" {
+      + ami                                  = (known after apply)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = (known after apply)
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = (known after apply)
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.204.21.10"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-0bb9a6b56ef2db626"
+      + tags                                 = {
+          + "DbRole" = "replica"
+          + "Name"   = "ci-aibol-amantai-2384-db-replica"
+          + "Tier"   = "db"
+        }
+      + tags_all                             = {
+          + "DbRole"      = "replica"
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "ci-aibol-amantai-2384-db-replica"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+          + "Tier"        = "db"
+        }
+      + tenancy                              = (known after apply)
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = [
+          + "sg-0a4514c97c538251a",
+        ]
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + launch_template {
+          + id      = (known after apply)
+          + name    = (known after apply)
+          + version = (known after apply)
+        }
+
+      + maintenance_options (known after apply)
+
+      + metadata_options (known after apply)
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device (known after apply)
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.database.aws_launch_template.db will be created
+  + resource "aws_launch_template" "db" {
+      + arn             = (known after apply)
+      + default_version = (known after apply)
+      + description     = "PostgreSQL node (primary or replica by DbRole tag)"
+      + id              = (known after apply)
+      + image_id        = "ami-0a084a1652a5603a3"
+      + instance_type   = "t3.small"
+      + latest_version  = (known after apply)
+      + name            = "ci-aibol-amantai-2384-lt-db"
+      + name_prefix     = (known after apply)
+      + region          = "us-east-1"
+      + tags            = {
+          + "Name" = "ci-aibol-amantai-2384-lt-db"
+        }
+      + tags_all        = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "ci-aibol-amantai-2384-lt-db"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + user_data       = (known after apply)
+
+      + block_device_mappings {
+          + device_name = "/dev/sda1"
+
+          + ebs {
+              + delete_on_termination      = "true"
+              + encrypted                  = "true"
+              + iops                       = (known after apply)
+              + kms_key_id                 = "arn:aws:kms:us-east-1:633116844163:key/aadee02e-a2a9-449a-8b23-2fec40502415"
+              + throughput                 = (known after apply)
+              + volume_initialization_rate = (known after apply)
+              + volume_size                = 10
+              + volume_type                = "gp3"
+            }
+        }
+
+      + iam_instance_profile {
+          + name = "LabInstanceProfile"
+        }
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = (known after apply)
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = "enabled"
+        }
+
+      + monitoring {
+          + enabled = false
+        }
+
+      + tag_specifications {
+          + resource_type = "volume"
+          + tags          = {
+              + "Environment" = "lab"
+              + "ManagedBy"   = "terraform"
+              + "Name"        = "ci-aibol-amantai-2384-db-root"
+              + "Project"     = "ci-aibol-amantai-2384"
+              + "Theme"       = "Student Startups"
+              + "Tier"        = "db"
+            }
+        }
+    }
+
+  # module.database.aws_s3_object.db_scripts["bootstrap-db.sh"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/bootstrap-db.sh"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/bootstrap-db.sh"
+      + source_hash                           = "10b323676ba43e8075d87a5ee3ab480e"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_s3_object.db_scripts["db-demo.sh"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/db-demo.sh"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/db-demo.sh"
+      + source_hash                           = "d6c8b730c919a82c22cc56e30a6cc97a"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_s3_object.db_scripts["db-metrics.service"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/db-metrics.service"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/db-metrics.service"
+      + source_hash                           = "cbc8509ad06da802f8de873339d82dac"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_s3_object.db_scripts["db-metrics.sh"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/db-metrics.sh"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/db-metrics.sh"
+      + source_hash                           = "34e9699bf259f68cf102a32a3efcba7f"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_s3_object.db_scripts["db-metrics.timer"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/db-metrics.timer"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/db-metrics.timer"
+      + source_hash                           = "b0ccc5d0593267fbcc5a725c06b6a529"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_s3_object.db_scripts["db-secrets.service"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/db-secrets.service"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/db-secrets.service"
+      + source_hash                           = "8f1db69941fe1b9f81c969f9655c2f67"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_s3_object.db_scripts["db-status.sh"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/db-status.sh"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/db-status.sh"
+      + source_hash                           = "7c71eeb1997b55b8535aeed6c9ab55ba"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_s3_object.db_scripts["ebs-snapshot.service"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/ebs-snapshot.service"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/ebs-snapshot.service"
+      + source_hash                           = "f8440678349393e52c7bb0b3731626f0"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_s3_object.db_scripts["ebs-snapshot.sh"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/ebs-snapshot.sh"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/ebs-snapshot.sh"
+      + source_hash                           = "883fdf8db5c1368e818dbba886f1986a"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_s3_object.db_scripts["ebs-snapshot.timer"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/ebs-snapshot.timer"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/ebs-snapshot.timer"
+      + source_hash                           = "129c9221ff76d2816a06307f932b1690"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_s3_object.db_scripts["failover.sh"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/failover.sh"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/failover.sh"
+      + source_hash                           = "eb99cc9aab6104be54ab92044d0c8967"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_s3_object.db_scripts["fetch-secrets.sh"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/fetch-secrets.sh"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/fetch-secrets.sh"
+      + source_hash                           = "dd09ef3af6ccb5f7b253283ee0e6b690"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_s3_object.db_scripts["pg-backup.service"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/pg-backup.service"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/pg-backup.service"
+      + source_hash                           = "414e8889abbed008345bc73c6072441d"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_s3_object.db_scripts["pg-backup.sh"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/pg-backup.sh"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/pg-backup.sh"
+      + source_hash                           = "1d58ae9119b09445cb8568aac4d0ab25"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_s3_object.db_scripts["pg-backup.timer"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/pg-backup.timer"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/pg-backup.timer"
+      + source_hash                           = "a73d968f15e5fbf5c5fda11ebe4e9b86"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_s3_object.db_scripts["restore-test.sh"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/restore-test.sh"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/restore-test.sh"
+      + source_hash                           = "7a1eb5bf4139b7be80c9107e5ef0ad5e"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_s3_object.db_scripts["roles.sql"] will be created
+  + resource "aws_s3_object" "db_scripts" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "scripts/db/roles.sql"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "modules/database/scripts/roles.sql"
+      + source_hash                           = "223c103a525e2feda05a5fe93c31b3b7"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # module.database.aws_volume_attachment.pgdata["primary"] will be created
+  + resource "aws_volume_attachment" "pgdata" {
+      + device_name                    = "/dev/sdf"
+      + id                             = (known after apply)
+      + instance_id                    = (known after apply)
+      + region                         = "us-east-1"
+      + stop_instance_before_detaching = true
+      + volume_id                      = "vol-0b19a5700295ea661"
+    }
+
+  # module.database.aws_volume_attachment.pgdata["replica"] will be created
+  + resource "aws_volume_attachment" "pgdata" {
+      + device_name                    = "/dev/sdf"
+      + id                             = (known after apply)
+      + instance_id                    = (known after apply)
+      + region                         = "us-east-1"
+      + stop_instance_before_detaching = true
+      + volume_id                      = "vol-028dda287c0e47049"
+    }
+
+  # module.monitoring.aws_cloudwatch_dashboard.main will be created
+  + resource "aws_cloudwatch_dashboard" "main" {
+      + dashboard_arn  = (known after apply)
+      + dashboard_body = (known after apply)
+      + dashboard_name = "ci-aibol-amantai-2384"
+      + id             = (known after apply)
+      + region         = "us-east-1"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.cpu["db-primary"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "cpu" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:us-east-1:633116844163:ci-aibol-amantai-2384-alarms",
+        ]
+      + alarm_description                     = "CPU > 70 % for 10 min on db-primary (variant alert_cpu_pct). Runbook: REPORT §12."
+      + alarm_name                            = "ci-aibol-amantai-2384-cpu-high-db-primary"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "CPUUtilization"
+      + namespace                             = "AWS/EC2"
+      + ok_actions                            = [
+          + "arn:aws:sns:us-east-1:633116844163:ci-aibol-amantai-2384-alarms",
+        ]
+      + period                                = 300
+      + region                                = "us-east-1"
+      + statistic                             = "Average"
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + threshold                             = 70
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.cpu["db-replica"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "cpu" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:us-east-1:633116844163:ci-aibol-amantai-2384-alarms",
+        ]
+      + alarm_description                     = "CPU > 70 % for 10 min on db-replica (variant alert_cpu_pct). Runbook: REPORT §12."
+      + alarm_name                            = "ci-aibol-amantai-2384-cpu-high-db-replica"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "CPUUtilization"
+      + namespace                             = "AWS/EC2"
+      + ok_actions                            = [
+          + "arn:aws:sns:us-east-1:633116844163:ci-aibol-amantai-2384-alarms",
+        ]
+      + period                                = 300
+      + region                                = "us-east-1"
+      + statistic                             = "Average"
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + threshold                             = 70
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.cpu["k3s-agents"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "cpu" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:us-east-1:633116844163:ci-aibol-amantai-2384-alarms",
+        ]
+      + alarm_description                     = "CPU > 70 % for 10 min on k3s-agents (variant alert_cpu_pct). Runbook: REPORT §12."
+      + alarm_name                            = "ci-aibol-amantai-2384-cpu-high-k3s-agents"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = {
+          + "AutoScalingGroupName" = "ci-aibol-amantai-2384-asg-k3s-agents"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "CPUUtilization"
+      + namespace                             = "AWS/EC2"
+      + ok_actions                            = [
+          + "arn:aws:sns:us-east-1:633116844163:ci-aibol-amantai-2384-alarms",
+        ]
+      + period                                = 300
+      + region                                = "us-east-1"
+      + statistic                             = "Average"
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + threshold                             = 70
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.cpu["k3s-server"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "cpu" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:us-east-1:633116844163:ci-aibol-amantai-2384-alarms",
+        ]
+      + alarm_description                     = "CPU > 70 % for 10 min on k3s-server (variant alert_cpu_pct). Runbook: REPORT §12."
+      + alarm_name                            = "ci-aibol-amantai-2384-cpu-high-k3s-server"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "CPUUtilization"
+      + namespace                             = "AWS/EC2"
+      + ok_actions                            = [
+          + "arn:aws:sns:us-east-1:633116844163:ci-aibol-amantai-2384-alarms",
+        ]
+      + period                                = 300
+      + region                                = "us-east-1"
+      + statistic                             = "Average"
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "ci-aibol-amantai-2384"
+          + "Theme"       = "Student Startups"
+        }
+      + threshold                             = 70
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.storage.aws_s3_bucket_lifecycle_configuration.files will be created
+  + resource "aws_s3_bucket_lifecycle_configuration" "files" {
+      + bucket                                 = (known after apply)
+      + expected_bucket_owner                  = (known after apply)
+      + id                                     = (known after apply)
+      + region                                 = "us-east-1"
+      + transition_default_minimum_object_size = "all_storage_classes_128K"
+
+      + rule {
+          + id     = "expire-noncurrent-versions"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+
+          + abort_incomplete_multipart_upload {
+              + days_after_initiation = 7
+            }
+
+          + filter {
+                # (1 unchanged attribute hidden)
+            }
+
+          + noncurrent_version_expiration {
+              + noncurrent_days = 14
+            }
+        }
+      + rule {
+          + id     = "attachments-to-standard-ia"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+
+          + filter {
+              + prefix = "items/"
+            }
+
+          + transition {
+              + days          = 30
+              + storage_class = "STANDARD_IA"
+            }
+        }
+      + rule {
+          + id     = "backups-retention"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+
+          + expiration {
+              + days                         = 14
+              + expired_object_delete_marker = false
+            }
+
+          + filter {
+              + prefix = "backups/"
+            }
+        }
+    }
+
+  # module.storage.aws_s3_bucket_ownership_controls.files will be created
+  + resource "aws_s3_bucket_ownership_controls" "files" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+
+      + rule {
+          + object_ownership = "BucketOwnerEnforced"
+        }
+    }
+
+  # module.storage.aws_s3_bucket_policy.files will be created
+  + resource "aws_s3_bucket_policy" "files" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + policy = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "s3:*"
+                      + Condition = {
+                          + Bool = {
+                              + "aws:SecureTransport" = "false"
+                            }
+                        }
+                      + Effect    = "Deny"
+                      + Principal = "*"
+                      + Resource  = [
+                          + "arn:aws:s3:::ci-aibol-amantai-2384-files/*",
+                          + "arn:aws:s3:::ci-aibol-amantai-2384-files",
+                        ]
+                      + Sid       = "DenyInsecureTransport"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + region = "us-east-1"
+    }
+
+  # module.storage.aws_s3_bucket_public_access_block.files will be created
+  + resource "aws_s3_bucket_public_access_block" "files" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + region                  = "us-east-1"
+      + restrict_public_buckets = true
+    }
+
+  # module.storage.aws_s3_bucket_server_side_encryption_configuration.files will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "files" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = true
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = "arn:aws:kms:us-east-1:633116844163:key/aadee02e-a2a9-449a-8b23-2fec40502415"
+              + sse_algorithm     = "aws:kms"
+            }
+        }
+    }
+
+  # module.storage.aws_s3_bucket_versioning.files will be created
+  + resource "aws_s3_bucket_versioning" "files" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # module.storage.terraform_data.bucket is tainted, so must be replaced
+-/+ resource "terraform_data" "bucket" {
+      ~ id     = "d81810c0-7a78-faff-2e72-ac1b6eaf991d" -> (known after apply)
+      ~ output = {
+          - force  = "true"
+          - name   = "ci-aibol-amantai-2384-files"
+          - region = "us-east-1"
+          - tags   = jsonencode(
+                {
+                  - Environment = "lab"
+                  - ManagedBy   = "terraform"
+                  - Name        = "ci-aibol-amantai-2384-files"
+                  - Project     = "ci-aibol-amantai-2384"
+                  - Theme       = "Student Startups"
+                }
+            )
+        } -> (known after apply)
+        # (1 unchanged attribute hidden)
+    }
+
+Plan: 59 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  + bucket_name           = (known after apply)
+  + db_instance_ids       = {
+      + primary = (known after apply)
+      + replica = (known after apply)
+    }
+  + k3s_server_id         = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"

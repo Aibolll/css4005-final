@@ -1,0 +1,45 @@
+﻿# ASG activity of the NEW (replaced) ASG after the key-policy fix: both launches succeed. The failed InvalidKMSKey launches belonged to the tainted ASG (deleted); they are in apply-04-apply-resume.txt and in the CLI output captured in the session.
+# 2026-12-12T18:43:33
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|                                                                                                                       DescribeScalingActivities                                                                                                                       |
++----------------------------------+---------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|  2026-12-12T13:41:59.029000+00:00|  Successful               |  Updating load balancers/target groups: Successful.  Status Reason: Added: arn:aws:elasticloadbalancing:us-east-1:633116844163:targetgroup/ci-aibol-amantai-2384-tg/00ca047a7d62c1b1 (Target Group).   |
+|  2026-12-12T13:41:37.914000+00:00|  WaitingForInstanceWarmup |  Launching a new EC2 instance: i-093ecda3af2c1fda6                                                                                                                                                     |
+|  2026-12-12T13:41:37.695000+00:00|  WaitingForInstanceWarmup |  Launching a new EC2 instance: i-09a3992d0a8fd8cc1                                                                                                                                                     |
++----------------------------------+---------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+# key policy (statements Sid list)
+{
+  "Version" : "2012-10-17",
+  "Id" : "ci-aibol-amantai-2384-kms-policy",
+  "Statement" : [ {
+    "Sid" : "EnableRootAndIamPolicies",
+    "Effect" : "Allow",
+    "Principal" : {
+      "AWS" : "arn:aws:iam::633116844163:root"
+    },
+    "Action" : "kms:*",
+    "Resource" : "*"
+  }, {
+    "Sid" : "AllowAutoScalingServiceRoleUseOfKey",
+    "Effect" : "Allow",
+    "Principal" : {
+      "AWS" : "arn:aws:iam::633116844163:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling"
+    },
+    "Action" : [ "kms:Encrypt", "kms:Decrypt", "kms:ReEncrypt*", "kms:GenerateDataKey*", "kms:DescribeKey" ],
+    "Resource" : "*"
+  }, {
+    "Sid" : "AllowAutoScalingServiceRoleGrantsForAwsResources",
+    "Effect" : "Allow",
+    "Principal" : {
+      "AWS" : "arn:aws:iam::633116844163:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling"
+    },
+    "Action" : "kms:CreateGrant",
+    "Resource" : "*",
+    "Condition" : {
+      "Bool" : {
+        "kms:GrantIsForAWSResource" : "true"
+      }
+    }
+  } ]
+}

@@ -1,0 +1,10 @@
+﻿# lb-03: HTTP -> HTTPS redirect  2026-12-12T19:14:19
+> curl -sI http://ci-aibol-amantai-2384-alb-696968268.us-east-1.elb.amazonaws.com/
+HTTP/1.1 301 Moved Permanently
+Server: awselb/2.0
+Date: Sat, 12 Dec 2026 14:14:19 GMT
+Content-Type: text/html
+Content-Length: 134
+Connection: keep-alive
+Location: https://ci-aibol-amantai-2384-alb-696968268.us-east-1.elb.amazonaws.com:443/
+

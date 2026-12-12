@@ -5,6 +5,9 @@
 output "kms_key_arn" {
   description = "ARN of the platform KMS key (secrets, S3, EBS)."
   value       = aws_kms_key.main.arn
+  # Consumers (launch templates, ASG) must wait for the key policy that lets the
+  # Auto Scaling service-linked role use the key, else agent launches fail.
+  depends_on = [aws_kms_key_policy.main]
 }
 
 output "kms_alias" {

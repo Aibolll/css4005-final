@@ -1,0 +1,40 @@
+﻿# k8s-04: ECR scan on push (BASIC) for tag e792fc795a26d95308d47ccc518b702ec1f16754, counts by severity only
+# 2026-12-12T19:12:50
+> aws ecr describe-repositories --repository-names ci-aibol-amantai-2384-app
+--------------------------------------------
+|           DescribeRepositories           |
++------------+--------------+--------------+
+| Encryption | Mutability   | ScanOnPush   |
++------------+--------------+--------------+
+|  KMS       |  IMMUTABLE   |  True        |
++------------+--------------+--------------+
+
+# The tag points to an OCI image index (Docker 29 pushes image + provenance attestation).
+# BASIC scanning does not scan an index: describe-image-scan-findings --image-id imageTag=... -> ScanNotFoundException.
+# The scan exists on the linux/amd64 image manifest inside the index:
+> docker buildx imagetools inspect <repo>:e792fc795a26d95308d47ccc518b702ec1f16754
+Name:      633116844163.dkr.ecr.us-east-1.amazonaws.com/ci-aibol-amantai-2384-app:e792fc795a26d95308d47ccc518b702ec1f16754
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:22ad20d8cb3e1f68c2ff95587dfc67d6b508647be7a3f772b1b77d50f11bb6d5
+  Name:        633116844163.dkr.ecr.us-east-1.amazonaws.com/ci-aibol-amantai-2384-app:e792fc795a26d95308d47ccc518b702ec1f16754@sha256:fbf0189d4977ba0345096296c574f8381a005ad93abf3a2bae23c7c447b4faa6
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+  Name:        633116844163.dkr.ecr.us-east-1.amazonaws.com/ci-aibol-amantai-2384-app:e792fc795a26d95308d47ccc518b702ec1f16754@sha256:5b3932898f9862e3362d79b8302f73d31e6bd741149a4f431946fd663dad3829
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+    vnd.docker.reference.digest: sha256:fbf0189d4977ba0345096296c574f8381a005ad93abf3a2bae23c7c447b4faa6
+
+> aws ecr describe-image-scan-findings --image-id imageDigest=sha256:fbf0...faa6   (linux/amd64 image)
+{
+    "Status": "COMPLETE",
+    "Desc": "The scan was completed successfully.",
+    "Completed": "2026-12-12T18:53:01+05:00",
+    "Counts": {
+        "HIGH": 5,
+        "MEDIUM": 2
+    }
+}
+
+> attestation manifest sha256:5b39...3829 (unknown/unknown): not an image, scan FAILED UnsupportedImageError (expected)
+
+# Result: CRITICAL = 0 (gate passes). HIGH/MEDIUM are OS-package findings of the base image (see REPORT §10, .trivyignore).

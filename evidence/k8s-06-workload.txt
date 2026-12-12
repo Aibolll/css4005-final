@@ -1,0 +1,60 @@
+﻿# k8s-06 workload in namespace campus  2026-12-12T14:13:31Z
+$ kubectl -n campus get deploy,rs,svc,ingress,hpa,pdb -o wide
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                                                            SELECTOR
+deployment.apps/campus-app   2/2     2            2           14m   app          633116844163.dkr.ecr.us-east-1.amazonaws.com/ci-aibol-amantai-2384-app:e792fc795a26d95308d47ccc518b702ec1f16754   app=campus-app
+
+NAME                                   DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES                                                                                                            SELECTOR
+replicaset.apps/campus-app-6b7c8c487   2         2         2       14m   app          633116844163.dkr.ecr.us-east-1.amazonaws.com/ci-aibol-amantai-2384-app:e792fc795a26d95308d47ccc518b702ec1f16754   app=campus-app,pod-template-hash=6b7c8c487
+
+NAME                 TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/campus-app   ClusterIP   10.43.154.79   <none>        80/TCP    14m   app=campus-app
+
+NAME                                   CLASS     HOSTS   ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/campus-app   traefik   *                 80      14m
+
+NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/campus-app   Deployment/campus-app   cpu: 4%/50%   2         6         2          14m
+
+NAME                                    MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/campus-app   1               N/A               1                     14m
+
+$ kubectl -n campus get pods -o wide -L topology.kubernetes.io/zone   (pod node -> node zone below)
+NAME                         READY   STATUS    RESTARTS   AGE   IP          NODE               NOMINATED NODE   READINESS GATES
+campus-app-6b7c8c487-j5s58   1/1     Running   0          14m   10.42.2.4   ip-10-204-10-150   <none>           <none>
+campus-app-6b7c8c487-k5g6k   1/1     Running   0          14m   10.42.1.6   ip-10-204-11-60    <none>           <none>
+
+$ pod -> node -> zone
+pod/campus-app-6b7c8c487-j5s58  node=ip-10-204-10-150  zone=us-east-1a
+pod/campus-app-6b7c8c487-k5g6k  node=ip-10-204-11-60  zone=us-east-1b
+
+$ kubectl -n campus get deploy campus-app -o jsonpath topologySpreadConstraints / probes
+[{"labelSelector":{"matchLabels":{"app":"campus-app"}},"maxSkew":1,"topologyKey":"topology.kubernetes.io/zone","whenUnsatisfiable":"DoNotSchedule"},{"labelSelector":{"matchLabels":{"app":"campus-app"}},"maxSkew":1,"topologyKey":"kubernetes.io/hostname","whenUnsatisfiable":"ScheduleAnyway"}]
+liveness=/healthz readiness=/readyz
+
+$ kubectl -n campus describe hpa campus-app | head -25
+Name:                                                  campus-app
+Namespace:                                             campus
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Sat, 12 Dec 2026 13:59:20 +0000
+Reference:                                             Deployment/campus-app
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  4% (4m) / 50%
+Min replicas:                                          2
+Max replicas:                                          6
+Behavior:
+  Scale Up:
+    Stabilization Window: 60 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods     Value: 4    Period: 15 seconds
+      - Type: Percent  Value: 100  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 300 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 100  Period: 15 seconds
+Deployment pods:       2 current / 2 desired
+Conditions:
+  Type            Status  Reason            Message
+

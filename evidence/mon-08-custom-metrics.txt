@@ -1,0 +1,25 @@
+﻿# mon-08: custom metrics in namespace CampusPlatform  2026-12-12T20:06:51
+> aws cloudwatch list-metrics --namespace CampusPlatform (unique metric names)
+AppPodRestarts
+AppPodsReady
+DataDiskUsedPercent
+HpaCpuUtilization
+HpaCurrentReplicas
+HpaDesiredReplicas
+NodesReady
+ReplicasStreaming
+ReplicationLagSeconds
+
+# on the k3s server (publisher of pod/HPA metrics):
+$ systemctl list-timers k8s-metrics.timer --no-pager
+NEXT                        LEFT LAST                        PASSED UNIT              ACTIVATES
+Sat 2026-12-12 15:07:30 UTC  48s Sat 2026-12-12 15:06:34 UTC 6s ago k8s-metrics.timer k8s-metrics.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+$ journalctl -u k8s-metrics -n 5 --no-pager
+Dec 12 15:06:34 ip-10-204-10-10 systemd[1]: Starting k8s-metrics.service - campus: publish k8s metrics to CloudWatch + clean up terminated agent nodes...
+Dec 12 15:06:36 ip-10-204-10-10 k8s-metrics.sh[24968]: metrics: nodes_ready=3 pods_ready=2 restarts=0 hpa=2/2 cpu=4%
+Dec 12 15:06:36 ip-10-204-10-10 systemd[1]: k8s-metrics.service: Deactivated successfully.
+Dec 12 15:06:36 ip-10-204-10-10 systemd[1]: Finished k8s-metrics.service - campus: publish k8s metrics to CloudWatch + clean up terminated agent nodes.
+Dec 12 15:06:36 ip-10-204-10-10 systemd[1]: k8s-metrics.service: Consumed 1.386s CPU time.

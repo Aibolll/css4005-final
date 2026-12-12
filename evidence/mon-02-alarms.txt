@@ -1,0 +1,17 @@
+﻿# mon-02: CloudWatch alarms  2026-12-12T20:05:10
+> aws cloudwatch describe-alarms --alarm-name-prefix ci-aibol-amantai-2384
+---------------------------------------------------------------------------------------------------------------------------
+|                                                     DescribeAlarms                                                      |
++--------------------------------------------+-----+------------------------+-----------------------+-------+-------+-----+
+|  ci-aibol-amantai-2384-5xx-per-minute      |  OK |  None                  |  GreaterThanThreshold |  10.0 |  None |  1  |
+|  ci-aibol-amantai-2384-app-pods-ready-low  |  OK |  AppPodsReady          |  LessThanThreshold    |  2.0  |  60   |  3  |
+|  ci-aibol-amantai-2384-cpu-high-db-primary |  OK |  CPUUtilization        |  GreaterThanThreshold |  70.0 |  300  |  2  |
+|  ci-aibol-amantai-2384-cpu-high-db-replica |  OK |  CPUUtilization        |  GreaterThanThreshold |  70.0 |  300  |  2  |
+|  ci-aibol-amantai-2384-cpu-high-k3s-agents |  OK |  CPUUtilization        |  GreaterThanThreshold |  70.0 |  300  |  2  |
+|  ci-aibol-amantai-2384-cpu-high-k3s-server |  OK |  CPUUtilization        |  GreaterThanThreshold |  70.0 |  300  |  2  |
+|  ci-aibol-amantai-2384-db-disk-primary     |  OK |  DataDiskUsedPercent   |  GreaterThanThreshold |  80.0 |  300  |  1  |
+|  ci-aibol-amantai-2384-db-disk-replica     |  OK |  DataDiskUsedPercent   |  GreaterThanThreshold |  80.0 |  300  |  1  |
+|  ci-aibol-amantai-2384-db-replication-lag  |  OK |  ReplicationLagSeconds |  GreaterThanThreshold |  60.0 |  60   |  3  |
+|  ci-aibol-amantai-2384-p95-latency         |  OK |  TargetResponseTime    |  GreaterThanThreshold |  1.0  |  60   |  3  |
+|  ci-aibol-amantai-2384-unhealthy-targets   |  OK |  UnHealthyHostCount    |  GreaterThanThreshold |  0.0  |  60   |  2  |
++--------------------------------------------+-----+------------------------+-----------------------+-------+-------+-----+

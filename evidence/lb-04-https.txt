@@ -1,0 +1,18 @@
+﻿# lb-04: HTTPS via ALB (self-signed certificate imported to ACM, so -k)  2026-12-12T19:14:20
+> curl -sk -w ' HTTP %{http_code}' https://ci-aibol-amantai-2384-alb-696968268.us-east-1.elb.amazonaws.com/readyz
+{"ready":true,"checks":{"db":true,"storage":true}} HTTP 200
+> curl -sk -w ' HTTP %{http_code}' https://ci-aibol-amantai-2384-alb-696968268.us-east-1.elb.amazonaws.com/healthz
+{"status":"ok"} HTTP 200
+> curl -sk -w ' HTTP %{http_code}' https://ci-aibol-amantai-2384-alb-696968268.us-east-1.elb.amazonaws.com/info
+{"app":"Student Startups","owner":"Aibol Amantai (student ID: <student-id redacted>)","version":"e792fc795a26d95308d47ccc518b702ec1f16754","git_sha":"e792fc795a26d95308d47ccc518b702ec1f16754","hostname":"campus-app-6b7c8c487-j5s58","db_engine":"postgresql","storage_backend":"s3","analytics":false} HTTP 200
+> curl -vk https://ci-aibol-amantai-2384-alb-696968268.us-east-1.elb.amazonaws.com/readyz  (TLS details)
+> openssl s_client -connect ci-aibol-amantai-2384-alb-696968268.us-east-1.elb.amazonaws.com:443  (protocol / cipher)
+New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+Verify return code: 18 (self-signed certificate)
+> openssl x509 -subject -issuer -dates
+Warning: Reading certificate from stdin since no -in or -new option is given
+subject=O=ci-aibol-amantai-2384, CN=ci-aibol-amantai-2384-alb-696968268.us-east-1.elb.amazonaws.com
+issuer=O=ci-aibol-amantai-2384, CN=ci-aibol-amantai-2384-alb-696968268.us-east-1.elb.amazonaws.com
+notBefore=Dec 12 13:16:25 2026 GMT
+notAfter=Jan 11 13:16:25 2027 GMT
+

@@ -1,0 +1,16 @@
+﻿# k8s-07 pod security for campus-app-6b7c8c487-j5s58  2026-12-12T14:13:33Z
+$ pod securityContext
+{"fsGroup":10001,"runAsGroup":10001,"runAsNonRoot":true,"runAsUser":10001,"seccompProfile":{"type":"RuntimeDefault"}}
+$ container securityContext
+{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true}
+$ container resources
+{"limits":{"cpu":"500m","memory":"384Mi"},"requests":{"cpu":"100m","memory":"160Mi"}}
+$ automountServiceAccountToken
+false
+$ kubectl exec -- id
+uid=10001(app) gid=10001(app) groups=10001(app)
+$ kubectl exec -- touch /should-fail  (read-only root filesystem)
+touch: cannot touch '/should-fail': Read-only file system
+command terminated with exit code 1
+-> write denied (expected)
+

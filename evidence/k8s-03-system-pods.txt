@@ -1,0 +1,16 @@
+﻿===== i-0ef02e1263405fd8b (Success)
+# k8s-03 system pods  2026-12-12T13:50:17Z
+$ kubectl get pods -A -o wide
+NAMESPACE     NAME                                      READY   STATUS      RESTARTS        AGE    IP          NODE               NOMINATED NODE   READINESS GATES
+kube-system   coredns-b665f9f77-gnfg6                   1/1     Running     0               27m    10.42.0.4   ip-10-204-10-10    <none>           <none>
+kube-system   helm-install-gateway-api-crd-794lz        0/1     Completed   0               27m    10.42.1.3   ip-10-204-11-60    <none>           <none>
+kube-system   helm-install-traefik-crd-r6qbb            0/1     Completed   0               27m    10.42.1.2   ip-10-204-11-60    <none>           <none>
+kube-system   helm-install-traefik-vm8sx                0/1     Completed   2 (7m22s ago)   27m    10.42.1.4   ip-10-204-11-60    <none>           <none>
+kube-system   local-path-provisioner-56c6584955-r7pvd   1/1     Running     0               27m    10.42.0.2   ip-10-204-10-10    <none>           <none>
+kube-system   metrics-server-7ff696777f-vb4nn           1/1     Running     0               27m    10.42.0.3   ip-10-204-10-10    <none>           <none>
+kube-system   traefik-5df67fd886-992zn                  1/1     Running     0               7m6s   10.42.2.2   ip-10-204-10-150   <none>           <none>
+kube-system   traefik-5df67fd886-fmjh4                  1/1     Running     0               7m6s   10.42.1.5   ip-10-204-11-60    <none>           <none>
+
+$ kubectl get pods -A --field-selector=status.phase=Pending   (empty = OK)
+No resources found
+

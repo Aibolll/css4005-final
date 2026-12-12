@@ -1,0 +1,36 @@
+﻿===== i-0ef02e1263405fd8b (Success)
+# k8s-05 deploy.sh  2026-12-12T13:59:14Z
+=== deploy 633116844163.dkr.ecr.us-east-1.amazonaws.com/ci-aibol-amantai-2384-app:e792fc795a26d95308d47ccc518b702ec1f16754 (git e792fc795a26d95308d47ccc518b702ec1f16754) 2026-12-12T13:59:14Z ===
+secret/ecr-pull configured
+ecr-pull secret refreshed for 633116844163.dkr.ecr.us-east-1.amazonaws.com
+Warning: resource namespaces/campus is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+namespace/campus configured
+secret/campus-app-secrets created
+namespace/campus unchanged
+configmap/campus-app-config created
+deployment.apps/campus-app created
+service/campus-app created
+ingress.networking.k8s.io/campus-app created
+horizontalpodautoscaler.autoscaling/campus-app created
+poddisruptionbudget.policy/campus-app created
+namespace/logging created
+serviceaccount/fluent-bit created
+clusterrole.rbac.authorization.k8s.io/fluent-bit-read created
+clusterrolebinding.rbac.authorization.k8s.io/fluent-bit-read created
+configmap/fluent-bit-config created
+Warning: would violate PodSecurity "baseline:latest": hostPath volumes (volumes "varlog", "state")
+daemonset.apps/fluent-bit created
+deployment.apps/campus-app annotated
+Waiting for deployment "campus-app" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "campus-app" rollout to finish: 1 of 2 updated replicas are available...
+deployment "campus-app" successfully rolled out
+deployment.apps/campus-app 
+REVISION  CHANGE-CAUSE
+1         deploy git=e792fc795a26d95308d47ccc518b702ec1f16754 image=ci-aibol-amantai-2384-app:e792fc795a26d95308d47ccc518b702ec1f16754
+
+NAME                         READY   STATUS    RESTARTS   AGE   IP          NODE               NOMINATED NODE   READINESS GATES   ZONE
+campus-app-6b7c8c487-j5s58   1/1     Running   0          15s   10.42.2.4   ip-10-204-10-150   <none>           <none>            us-east-1a
+campus-app-6b7c8c487-k5g6k   1/1     Running   0          15s   10.42.1.6   ip-10-204-11-60    <none>           <none>            us-east-1b
+=== deploy OK: 633116844163.dkr.ecr.us-east-1.amazonaws.com/ci-aibol-amantai-2384-app:e792fc795a26d95308d47ccc518b702ec1f16754 ===
+deploy.sh exit=0  took 21 s
+

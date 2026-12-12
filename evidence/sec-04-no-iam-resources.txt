@@ -1,0 +1,20 @@
+﻿# sec-04: IAM resources in terraform/ (empty = OK, lab forbids IAM creation)
+# 2026-12-12T18:41:34
+> git grep -nE 'resource "aws_iam_(role|user|policy|instance_profile|group)' -- terraform/
+(no matches)
+
+> git grep -nE 'LabInstanceProfile|LabRole' -- terraform/*.tf* terraform/modules
+terraform/main.tf:25:# SECRET_KEY, k3s token), LabInstanceProfile name (no IAM resources in the lab).
+terraform/modules/compute/ecr.tf:2:# console user may push); nodes pull with LabRole (read-only on ECR).
+terraform/modules/compute/k3s.tf:14:  iam_instance_profile   = var.instance_profile_name # LabInstanceProfile: no keys on the node
+terraform/modules/compute/main.tf:11:# k3s join token from Secrets Manager at boot with LabInstanceProfile.
+terraform/modules/compute/variables.tf:42:  description = "Learner Lab: LabInstanceProfile (no IAM resources may be created)."
+terraform/modules/database/variables.tf:37:  description = "Instance profile (Learner Lab: LabInstanceProfile)."
+terraform/modules/netprobe/variables.tf:33:  description = "Instance profile for SSM (Learner Lab: LabInstanceProfile)."
+terraform/modules/security/kms.tf:7:# root full control, access delegated to IAM policies), so LabRole (instances)
+terraform/modules/security/main.tf:6:# "LabInstanceProfile" (role "LabRole"). We pass its NAME to the other modules.
+terraform/modules/security/outputs.tf:50:  description = "ARN of LabRole (the role behind LabInstanceProfile)."
+terraform/modules/security/secrets.tf:6:# boot with the LabInstanceProfile role (aws secretsmanager get-secret-value)
+terraform/modules/security/variables.tf:53:  default     = "LabRole"
+terraform/modules/security/variables.tf:59:  default     = "LabInstanceProfile"
+terraform/outputs.tf:46:  description = "Instance profile used by every EC2 (Learner Lab: LabInstanceProfile)."

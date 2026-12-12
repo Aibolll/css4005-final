@@ -1,0 +1,9 @@
+﻿===== i-0ef02e1263405fd8b (Success)
+# k8s-05 deploy.sh  2026-12-12T13:54:19Z
+=== deploy 633116844163.dkr.ecr.us-east-1.amazonaws.com/ci-aibol-amantai-2384-app:e792fc795a26d95308d47ccc518b702ec1f16754 (git e792fc795a26d95308d47ccc518b702ec1f16754) 2026-12-12T13:54:19Z ===
+secret/ecr-pull configured
+ecr-pull secret refreshed for 633116844163.dkr.ecr.us-east-1.amazonaws.com
+Warning: resource namespaces/campus is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+The Namespace "campus" is invalid: metadata.labels: Invalid value: "${PREFIX}": a valid label must be an empty string or consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyValue',  or 'my_value',  or '12345', regex used for validation is '(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?')
+deploy.sh exit=1  took 5 s
+

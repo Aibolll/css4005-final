@@ -1,0 +1,20 @@
+﻿# sec-02b: KMS key rotation
+# 2026-12-12T18:41:34
+> aws kms describe-key --key-id alias/ci-aibol-amantai-2384
+-----------------------------------------------------
+|                    DescribeKey                    |
++---------+-----------------------------------------+
+|  Id     |  aadee02e-a2a9-449a-8b23-2fec40502415   |
+|  Manager|  CUSTOMER                               |
+|  Spec   |  SYMMETRIC_DEFAULT                      |
+|  State  |  Enabled                                |
++---------+-----------------------------------------+
+> aws kms get-key-rotation-status --key-id alias/ci-aibol-amantai-2384
+# get-key-rotation-status does not accept an alias: use the key id from describe-key
+> aws kms get-key-rotation-status --key-id aadee02e-a2a9-449a-8b23-2fec40502415
+{
+    "KeyRotationEnabled": true,
+    "KeyId": "arn:aws:kms:us-east-1:633116844163:key/aadee02e-a2a9-449a-8b23-2fec40502415",
+    "RotationPeriodInDays": 365,
+    "NextRotationDate": "2027-12-12T18:13:47.250000+05:00"
+}

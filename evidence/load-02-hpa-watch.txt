@@ -1,0 +1,338 @@
+﻿# ci-aibol-amantai-2384 load test (k6 stepped, GET /), snapshot every 30 s via SSM
+===== 19:48:20 (local, UTC+5)  #1
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 4%/50%   2         6         2          49m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:48:50 (local, UTC+5)  #2
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 5%/50%   2         6         2          49m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:49:20 (local, UTC+5)  #3
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 4%/50%   2         6         2          50m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:49:51 (local, UTC+5)  #4
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 3%/50%   2         6         2          50m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:50:21 (local, UTC+5)  #5
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 4%/50%   2         6         2          51m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:50:50 (local, UTC+5)  #6
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 7%/50%   2         6         2          51m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:51:20 (local, UTC+5)  #7
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 4%/50%   2         6         2          52m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:51:50 (local, UTC+5)  #8
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 4%/50%   2         6         2          52m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:52:20 (local, UTC+5)  #9
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 12%/50%   2         6         2          53m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:52:50 (local, UTC+5)  #10
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 68%/50%   2         6         2          53m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:53:20 (local, UTC+5)  #11
+NAME         REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 109%/50%   2         6         2          54m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:53:50 (local, UTC+5)  #12
+NAME         REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 148%/50%   2         6         3          54m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:54:21 (local, UTC+5)  #13
+NAME         REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 126%/50%   2         6         5          55m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-85nrs  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-bxscx  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:54:50 (local, UTC+5)  #14
+NAME         REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 102%/50%   2         6         6          55m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-85nrs  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-bxscx  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:55:20 (local, UTC+5)  #15
+NAME         REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 111%/50%   2         6         6          56m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-85nrs  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-bxscx  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:55:50 (local, UTC+5)  #16
+NAME         REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 146%/50%   2         6         6          56m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-85nrs  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-bxscx  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:56:20 (local, UTC+5)  #17
+NAME         REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 167%/50%   2         6         6          57m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-85nrs  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-bxscx  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:56:50 (local, UTC+5)  #18
+NAME         REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 171%/50%   2         6         6          57m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-85nrs  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-bxscx  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:57:21 (local, UTC+5)  #19
+NAME         REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 166%/50%   2         6         6          58m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-85nrs  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-bxscx  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:57:51 (local, UTC+5)  #20
+NAME         REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 174%/50%   2         6         6          58m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-85nrs  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-bxscx  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:58:20 (local, UTC+5)  #21
+NAME         REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 157%/50%   2         6         6          59m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-85nrs  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-bxscx  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:58:50 (local, UTC+5)  #22
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 94%/50%   2         6         6          59m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-85nrs  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-bxscx  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:59:20 (local, UTC+5)  #23
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 10%/50%   2         6         6          60m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-85nrs  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-bxscx  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 19:59:50 (local, UTC+5)  #24
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 3%/50%   2         6         6          60m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-85nrs  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-bxscx  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 20:00:20 (local, UTC+5)  #25
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 3%/50%   2         6         6          61m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-85nrs  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-bxscx  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 20:00:51 (local, UTC+5)  #26
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 4%/50%   2         6         6          61m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-85nrs  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-bxscx  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 20:01:20 (local, UTC+5)  #27
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 3%/50%   2         6         6          62m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-85nrs  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-bxscx  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 20:01:51 (local, UTC+5)  #28
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 3%/50%   2         6         6          62m
+
+campus-app-6b7c8c487-5x9nq  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-85nrs  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-bxscx  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-c4b2t  Running  node=ip-10-204-11-60  zone=us-east-1b
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+# --- extension: scale-down after the test ---
+===== 20:04:27 (local, UTC+5)  #29
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 4%/50%   2         6         2          65m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 20:04:57 (local, UTC+5)  #30
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 4%/50%   2         6         2          65m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 20:05:27 (local, UTC+5)  #31
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 4%/50%   2         6         2          66m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 20:05:57 (local, UTC+5)  #32
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 3%/50%   2         6         2          66m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 20:06:27 (local, UTC+5)  #33
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 4%/50%   2         6         2          67m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 20:06:57 (local, UTC+5)  #34
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 4%/50%   2         6         2          67m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 20:07:26 (local, UTC+5)  #35
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 6%/50%   2         6         2          68m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+===== 20:07:57 (local, UTC+5)  #36
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+campus-app   Deployment/campus-app   cpu: 4%/50%   2         6         2          68m
+
+campus-app-6b7c8c487-j5s58  Running  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-6b7c8c487-k5g6k  Running  node=ip-10-204-11-60  zone=us-east-1b
+
+
+# --- HPA / Deployment events (UTC; local = UTC+5): exact times of scale-up and scale-down ---
+===== i-0ef02e1263405fd8b (Success)
+2026-12-12T15:13:34Z
+FIRST                  LAST                   REASON              MESSAGE
+2026-12-12T14:53:23Z   2026-12-12T14:53:23Z   SuccessfulRescale   New size: 3; reason: cpu resource utilization (percentage of request) above target
+2026-12-12T14:53:38Z   2026-12-12T14:53:38Z   SuccessfulRescale   New size: 4; reason: cpu resource utilization (percentage of request) above target
+2026-12-12T14:53:53Z   2026-12-12T14:53:53Z   SuccessfulRescale   New size: 5; reason: cpu resource utilization (percentage of request) above target
+2026-12-12T14:54:08Z   2026-12-12T14:54:08Z   SuccessfulRescale   New size: 6; reason: cpu resource utilization (percentage of request) above target
+2026-12-12T15:03:53Z   2026-12-12T15:03:53Z   SuccessfulRescale   New size: 2; reason: All metrics below target
+
+LAST                   REASON              MESSAGE
+2026-12-12T14:53:23Z   ScalingReplicaSet   Scaled up replica set campus-app-6b7c8c487 from 2 to 3
+2026-12-12T14:53:38Z   ScalingReplicaSet   Scaled up replica set campus-app-6b7c8c487 from 3 to 4
+2026-12-12T14:53:53Z   ScalingReplicaSet   Scaled up replica set campus-app-6b7c8c487 from 4 to 5
+2026-12-12T14:54:08Z   ScalingReplicaSet   Scaled up replica set campus-app-6b7c8c487 from 5 to 6
+2026-12-12T15:03:53Z   ScalingReplicaSet   Scaled down replica set campus-app-6b7c8c487 from 6 to 2
+

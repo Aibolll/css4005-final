@@ -1,0 +1,16 @@
+﻿===== i-0ef02e1263405fd8b (Success)
+# k8s-02 nodes, zones, taints  2026-12-12T13:50:08Z
+$ kubectl get nodes -o wide -L topology.kubernetes.io/zone
+NAME               STATUS   ROLES           AGE     VERSION        INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION           CONTAINER-RUNTIME         ZONE
+ip-10-204-10-10    Ready    control-plane   27m     v1.37.3+k3s1   10.204.10.10    <none>        Ubuntu 24.04.5 LTS   7.0.0-1021-aws (amd64)   containerd://2.3.7-k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          7m30s   v1.37.3+k3s1   10.204.10.150   <none>        Ubuntu 24.04.5 LTS   7.0.0-1021-aws (amd64)   containerd://2.3.7-k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          7m32s   v1.37.3+k3s1   10.204.11.60    <none>        Ubuntu 24.04.5 LTS   7.0.0-1021-aws (amd64)   containerd://2.3.7-k3s1   us-east-1b
+
+$ kubectl describe nodes | grep -E "^Name:|^Taints:"
+Name:               ip-10-204-10-10
+Taints:             CriticalAddonsOnly=true:NoSchedule
+Name:               ip-10-204-10-150
+Taints:             <none>
+Name:               ip-10-204-11-60
+Taints:             <none>
+

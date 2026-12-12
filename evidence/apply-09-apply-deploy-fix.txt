@@ -1,0 +1,93 @@
+﻿module.compute.aws_s3_object.k3s_scripts["deploy.sh"]: Modifying... [id=ci-aibol-amantai-2384-files/scripts/k3s/deploy.sh]
+module.compute.aws_s3_object.k3s_scripts["deploy.sh"]: Modifications complete after 1s [id=ci-aibol-amantai-2384-files/scripts/k3s/deploy.sh]
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+alarm_names = [
+  "ci-aibol-amantai-2384-cpu-high-db-primary",
+  "ci-aibol-amantai-2384-cpu-high-db-replica",
+  "ci-aibol-amantai-2384-cpu-high-k3s-agents",
+  "ci-aibol-amantai-2384-cpu-high-k3s-server",
+  "ci-aibol-amantai-2384-db-disk-primary",
+  "ci-aibol-amantai-2384-db-disk-replica",
+  "ci-aibol-amantai-2384-5xx-per-minute",
+  "ci-aibol-amantai-2384-unhealthy-targets",
+  "ci-aibol-amantai-2384-p95-latency",
+  "ci-aibol-amantai-2384-db-replication-lag",
+  "ci-aibol-amantai-2384-app-pods-ready-low",
+]
+alb_url = "https://ci-aibol-amantai-2384-alb-696968268.us-east-1.elb.amazonaws.com"
+bucket_name = "ci-aibol-amantai-2384-files"
+dashboard_url = "https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards/dashboard/ci-aibol-amantai-2384"
+db_ami = "ami-0a084a1652a5603a3 (ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261211)"
+db_instance_ids = {
+  "primary" = "i-0aaa163d5c68da61f"
+  "replica" = "i-0f8d623ba3c61b137"
+}
+db_primary_ip = "10.204.20.10"
+db_replica_ip = "10.204.21.10"
+ecr_repository_url = "633116844163.dkr.ecr.us-east-1.amazonaws.com/ci-aibol-amantai-2384-app"
+instance_profile_name = "LabInstanceProfile"
+k3s_agent_asg_name = "ci-aibol-amantai-2384-asg-k3s-agents"
+k3s_server_id = "i-0ef02e1263405fd8b"
+kms_alias = "alias/ci-aibol-amantai-2384"
+nat_public_ips = [
+  "44.214.63.85",
+]
+probe_instance_ids = {}
+secret_names = {
+  "app_secret_key" = "ci-aibol-amantai-2384/app/secret_key"
+  "db_admin" = "ci-aibol-amantai-2384/db/admin"
+  "db_app_ro" = "ci-aibol-amantai-2384/db/app_ro"
+  "db_app_rw" = "ci-aibol-amantai-2384/db/app_rw"
+  "db_replicator" = "ci-aibol-amantai-2384/db/replicator"
+  "k3s_token" = "ci-aibol-amantai-2384/k3s/token"
+}
+security_group_ids = {
+  "alb" = "sg-08084d73979d03fbd"
+  "app" = "sg-01b9059db5b38e445"
+  "db" = "sg-0a4514c97c538251a"
+}
+subnet_plan = {
+  "ci-aibol-amantai-2384-app-a" = {
+    "az" = "us-east-1a"
+    "cidr" = "10.204.10.0/24"
+    "id" = "subnet-0a9b042e26da1a044"
+    "tier" = "app"
+  }
+  "ci-aibol-amantai-2384-app-b" = {
+    "az" = "us-east-1b"
+    "cidr" = "10.204.11.0/24"
+    "id" = "subnet-035026ba9b05e7aec"
+    "tier" = "app"
+  }
+  "ci-aibol-amantai-2384-db-a" = {
+    "az" = "us-east-1a"
+    "cidr" = "10.204.20.0/24"
+    "id" = "subnet-01d9f44e7e41a1426"
+    "tier" = "db"
+  }
+  "ci-aibol-amantai-2384-db-b" = {
+    "az" = "us-east-1b"
+    "cidr" = "10.204.21.0/24"
+    "id" = "subnet-0bb9a6b56ef2db626"
+    "tier" = "db"
+  }
+  "ci-aibol-amantai-2384-public-a" = {
+    "az" = "us-east-1a"
+    "cidr" = "10.204.0.0/24"
+    "id" = "subnet-096ea484378d9db82"
+    "tier" = "public"
+  }
+  "ci-aibol-amantai-2384-public-b" = {
+    "az" = "us-east-1b"
+    "cidr" = "10.204.1.0/24"
+    "id" = "subnet-05ba281bd4902ab39"
+    "tier" = "public"
+  }
+}
+vpc_cidr = "10.204.0.0/16"
+vpc_id = "vpc-0ee99963ff327a1da"
+start 2026-12-12T18:58:10  end 2026-12-12T18:58:19  duration 9 s  exit 0

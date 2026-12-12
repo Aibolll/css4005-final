@@ -1,0 +1,17 @@
+﻿# mon-09: Fluent Bit DaemonSet (one pod per node) -> CloudWatch Logs  2026-12-12T20:06:51
+$ kubectl -n logging get ds,pods -o wide
+NAME                        DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE   CONTAINERS   IMAGES                                     SELECTOR
+daemonset.apps/fluent-bit   3         3         3       3            3           <none>          67m   fluent-bit   cr.fluentbit.io/fluent/fluent-bit:3.2.10   app=fluent-bit
+
+NAME                   READY   STATUS    RESTARTS   AGE   IP          NODE               NOMINATED NODE   READINESS GATES
+pod/fluent-bit-h82x7   1/1     Running   0          67m   10.42.1.7   ip-10-204-11-60    <none>           <none>
+pod/fluent-bit-nhwq4   1/1     Running   0          67m   10.42.0.5   ip-10-204-10-10    <none>           <none>
+pod/fluent-bit-zg8f6   1/1     Running   0          67m   10.42.2.3   ip-10-204-10-150   <none>           <none>
+
+$ kubectl -n logging logs ds/fluent-bit --tail=5
+Found 3 pods, using pod/fluent-bit-nhwq4
+[2026/12/12 13:59:25] [ info] [input:tail:tail.1] inotify_fs_add(): inode=531571 watch_fd=4 name=/var/log/containers/fluent-bit-nhwq4_logging_fluent-bit-523b5cbd40b4af4e42adfeb394bc9040ed080d54ecea1fdbce9d40c177e08889.lo
+[2026/12/12 13:59:29] [ info] [output:cloudwatch_logs:cloudwatch_logs.1] Creating log stream logging.fluent-bit-nhwq4 in log group /ci-aibol-amantai-2384/cluster
+[2026/12/12 13:59:29] [ info] [output:cloudwatch_logs:cloudwatch_logs.1] Created log stream logging.fluent-bit-nhwq4
+[2026/12/12 13:59:44] [ info] [output:cloudwatch_logs:cloudwatch_logs.1] Creating log stream kube-system.coredns-b665f9f77-gnfg6 in log group /ci-aibol-amantai-2384/cluster
+[2026/12/12 13:59:44] [ info] [output:cloudwatch_logs:cloudwatch_logs.1] Created log stream kube-system.coredns-b665f9f77-gnfg6

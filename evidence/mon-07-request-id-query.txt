@@ -1,0 +1,12 @@
+﻿# mon-07: follow one request by request_id in Logs Insights  2026-12-12T20:09:37
+> curl -sik https://<alb>/api/items | grep -i x-request-id   (20:06:39 local)
+HTTP/1.1 200 OK
+x-request-id: 5d46e004bd1646a6
+
+> Logs Insights, log group /ci-aibol-amantai-2384/app, saved query ci-aibol-amantai-2384/follow-one-request-id with the id filled in:
+fields @timestamp, level, msg, method, path, status, duration_ms, kubernetes.pod_name, kubernetes.host | filter request_id = "5d46e004bd1646a6" | sort @timestamp asc
+
+timestamp | method | path | status | duration_ms | pod | node | msg
+2026-12-12 15:06:39.268 | GET | /api/items | 200 | 9.9 | campus-app-6b7c8c487-k5g6k | ip-10-204-11-60 | request
+
+# 1.0 records matched, 20.0 scanned

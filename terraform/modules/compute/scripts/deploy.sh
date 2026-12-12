@@ -40,7 +40,8 @@ aws secretsmanager get-secret-value --region "$AWS_REGION" --secret-id "$SECRET_
 # A changed secret changes this hash -> pod template annotation -> rolling restart.
 SECRET_VERSION=$(cat "$work/secret/"* | sha256sum | cut -c1-16)
 export SECRET_VERSION
-kubectl apply -f "$work/src/00-namespace.yaml"
+# Rendered too: the namespace has a ${PREFIX} label and must exist before the Secret.
+envsubst '${PREFIX}' < "$work/src/00-namespace.yaml" | kubectl apply -f -
 kubectl -n "$NAMESPACE" create secret generic campus-app-secrets \
   --from-file=secret_key="$work/secret/secret_key" \
   --from-file=db_password="$work/secret/db_password" \

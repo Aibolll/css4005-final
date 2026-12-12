@@ -1,0 +1,14 @@
+﻿# st-03: anonymous access to an object is denied
+# 2026-12-12T18:44:14
+> aws s3 cp t.txt s3://ci-aibol-amantai-2384-files/items/t.txt
+Completed 29 Bytes/29 Bytes (30 Bytes/s) with 1 file(s) remaining
+upload: ..\..\AppData\Local\Temp\t.txt to s3://ci-aibol-amantai-2384-files/items/t.txt
+> curl -s -o NUL -w '%{http_code}' https://ci-aibol-amantai-2384-files.s3.amazonaws.com/items/t.txt   (expect 403)
+403
+
+> curl -s https://ci-aibol-amantai-2384-files.s3.amazonaws.com/items/t.txt (body)
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>AccessDenied</Code><Message>Access Denied</Message><RequestId>AMNABPDQ0BGZHVEG</RequestId><HostId>1Cof+mI1z+g2+JHJ3BZbM49wQIDRmy4LTcrmWQElyjlR4TjHAHOumLxk2+kF/5M9C66dpHaV90k=</HostId></Error>
+
+> curl list bucket anonymously (expect 403)
+403

@@ -1,0 +1,27 @@
+﻿# lb-01: ALB DNS and target group health  2026-12-12T19:14:14
+> aws elbv2 describe-load-balancers --names ci-aibol-amantai-2384-alb
+-------------------------------------------------------------------------------
+|                            DescribeLoadBalancers                            |
++--------+--------------------------------------------------------------------+
+|  AZs   |  us-east-1b,us-east-1a                                             |
+|  DNS   |  ci-aibol-amantai-2384-alb-696968268.us-east-1.elb.amazonaws.com   |
+|  Scheme|  internet-facing                                                   |
+|  State |  active                                                            |
++--------+--------------------------------------------------------------------+
+> aws elbv2 describe-target-groups --names ci-aibol-amantai-2384-tg (health check)
+----------------------------------------------------------
+|                  DescribeTargetGroups                  |
++---------+----------------+----------+--------+---------+
+| HCPath  |    HCPort      | Matcher  | Port   |  Proto  |
++---------+----------------+----------+--------+---------+
+|  /readyz|  traffic-port  |  200     |  30080 |  HTTP   |
++---------+----------------+----------+--------+---------+
+> aws elbv2 describe-target-health --target-group-arn <tg>
+-----------------------------------------------------
+|               DescribeTargetHealth                |
++------+--------+----------+------------------------+
+|  AZ  | Port   |  State   |        Target          |
++------+--------+----------+------------------------+
+|  None|  30080 |  healthy |  i-09a3992d0a8fd8cc1   |
+|  None|  30080 |  healthy |  i-093ecda3af2c1fda6   |
++------+--------+----------+------------------------+

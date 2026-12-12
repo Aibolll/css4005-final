@@ -1,0 +1,254 @@
+﻿# ci-aibol-amantai-2384 load test (k6 stepped, GET /), snapshot every 30 s via SSM
+===== 19:48:20 (local, UTC+5)  #1
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   85m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          65m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          65m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:48:50 (local, UTC+5)  #2
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   86m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          66m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          66m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:49:20 (local, UTC+5)  #3
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   86m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          66m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          66m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:49:51 (local, UTC+5)  #4
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   87m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          67m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          67m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:50:21 (local, UTC+5)  #5
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   87m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          67m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          67m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:50:50 (local, UTC+5)  #6
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   88m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          68m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          68m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:51:20 (local, UTC+5)  #7
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   88m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          68m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          68m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:51:50 (local, UTC+5)  #8
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   89m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          69m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          69m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:52:20 (local, UTC+5)  #9
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   89m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          69m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          69m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:52:50 (local, UTC+5)  #10
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   90m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          70m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          70m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:53:20 (local, UTC+5)  #11
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   90m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          70m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          70m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:53:50 (local, UTC+5)  #12
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   91m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          71m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          71m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:54:21 (local, UTC+5)  #13
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   91m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          71m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          71m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:54:50 (local, UTC+5)  #14
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   92m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          72m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          72m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:55:20 (local, UTC+5)  #15
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   92m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          72m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          72m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:55:50 (local, UTC+5)  #16
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   93m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          73m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          73m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:56:20 (local, UTC+5)  #17
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   93m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          73m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          73m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:56:50 (local, UTC+5)  #18
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   94m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          74m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          74m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:57:21 (local, UTC+5)  #19
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   94m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          74m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          74m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:57:51 (local, UTC+5)  #20
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   95m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          75m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          75m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:58:20 (local, UTC+5)  #21
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   95m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          75m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          75m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:58:50 (local, UTC+5)  #22
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   96m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          76m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          76m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:59:20 (local, UTC+5)  #23
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   96m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          76m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          76m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 19:59:50 (local, UTC+5)  #24
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   97m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          77m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          77m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 20:00:20 (local, UTC+5)  #25
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   97m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          77m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          77m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 20:00:51 (local, UTC+5)  #26
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   98m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          78m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          78m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 20:01:20 (local, UTC+5)  #27
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   98m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          78m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          78m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 20:01:51 (local, UTC+5)  #28
+NAME               STATUS   ROLES           AGE   VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   99m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          79m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          79m   v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+# --- extension: scale-down after the test ---
+===== 20:04:27 (local, UTC+5)  #29
+NAME               STATUS   ROLES           AGE    VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   101m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          81m    v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          81m    v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 20:04:57 (local, UTC+5)  #30
+NAME               STATUS   ROLES           AGE    VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   102m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          82m    v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          82m    v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 20:05:27 (local, UTC+5)  #31
+NAME               STATUS   ROLES           AGE    VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   102m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          82m    v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          82m    v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 20:05:57 (local, UTC+5)  #32
+NAME               STATUS   ROLES           AGE    VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   103m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          83m    v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          83m    v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 20:06:27 (local, UTC+5)  #33
+NAME               STATUS   ROLES           AGE    VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   103m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          83m    v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          83m    v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 20:06:57 (local, UTC+5)  #34
+NAME               STATUS   ROLES           AGE    VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   104m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          84m    v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          84m    v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 20:07:26 (local, UTC+5)  #35
+NAME               STATUS   ROLES           AGE    VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   104m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          84m    v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          84m    v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
+===== 20:07:57 (local, UTC+5)  #36
+NAME               STATUS   ROLES           AGE    VERSION        ZONE
+ip-10-204-10-10    Ready    control-plane   105m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready    <none>          85m    v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready    <none>          85m    v1.37.3+k3s1   us-east-1b
+ASG desired / instances: 2	2
+
