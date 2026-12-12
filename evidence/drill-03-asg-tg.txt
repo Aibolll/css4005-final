@@ -1,0 +1,423 @@
+﻿# drill-03: ASG instances and target group health every 15 s (local time UTC+5)
+===== 20:42:20  #1
+ASG:
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	InService	Healthy
+TG:
+i-09a3992d0a8fd8cc1	healthy	None
+i-093ecda3af2c1fda6	healthy	None
+
+===== 20:42:35  #2
+ASG:
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	InService	Healthy
+TG:
+i-09a3992d0a8fd8cc1	healthy	None
+i-093ecda3af2c1fda6	healthy	None
+
+===== 20:42:50  #3
+ASG:
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	InService	Healthy
+TG:
+i-09a3992d0a8fd8cc1	healthy	None
+i-093ecda3af2c1fda6	healthy	None
+
+===== 20:43:05  #4
+ASG:
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	InService	Healthy
+TG:
+i-09a3992d0a8fd8cc1	healthy	None
+i-093ecda3af2c1fda6	healthy	None
+
+===== 20:43:21  #5
+ASG:
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	InService	Healthy
+TG:
+i-09a3992d0a8fd8cc1	healthy	None
+i-093ecda3af2c1fda6	healthy	None
+
+===== 20:43:37  #6
+ASG:
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	InService	Healthy
+TG:
+i-09a3992d0a8fd8cc1	healthy	None
+i-093ecda3af2c1fda6	healthy	None
+
+===== 20:43:52  #7
+ASG:
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	InService	Healthy
+TG:
+i-09a3992d0a8fd8cc1	healthy	None
+i-093ecda3af2c1fda6	healthy	None
+
+===== 20:44:07  #8
+ASG:
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	InService	Healthy
+TG:
+i-09a3992d0a8fd8cc1	healthy	None
+i-093ecda3af2c1fda6	healthy	None
+
+===== 20:44:22  #9
+ASG:
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	InService	Healthy
+TG:
+i-09a3992d0a8fd8cc1	healthy	None
+i-093ecda3af2c1fda6	healthy	None
+
+===== 20:44:37  #10
+ASG:
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	InService	Healthy
+TG:
+i-09a3992d0a8fd8cc1	healthy	None
+i-093ecda3af2c1fda6	healthy	None
+
+===== 20:44:53  #11
+ASG:
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	InService	Healthy
+TG:
+i-09a3992d0a8fd8cc1	healthy	None
+i-093ecda3af2c1fda6	healthy	None
+
+===== 20:45:07  #12
+ASG:
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	InService	Healthy
+TG:
+i-09a3992d0a8fd8cc1	healthy	None
+i-093ecda3af2c1fda6	healthy	None
+
+===== 20:45:23  #13
+ASG:
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	InService	Healthy
+TG:
+i-09a3992d0a8fd8cc1	healthy	None
+i-093ecda3af2c1fda6	healthy	None
+
+===== 20:45:39  #14
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	Pending	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	Terminating	Healthy
+TG:
+i-09a3992d0a8fd8cc1	draining	Target.DeregistrationInProgress
+i-093ecda3af2c1fda6	healthy	None
+
+===== 20:45:55  #15
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	Terminating	Healthy
+TG:
+i-09a3992d0a8fd8cc1	draining	Target.DeregistrationInProgress
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	initial	Elb.RegistrationInProgress
+
+===== 20:46:12  #16
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	Terminating	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	initial	Elb.RegistrationInProgress
+
+===== 20:46:26  #17
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	Terminating	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	unhealthy	Target.FailedHealthChecks
+
+===== 20:46:42  #18
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+i-09a3992d0a8fd8cc1	us-east-1a	Terminating	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	unhealthy	Target.FailedHealthChecks
+
+===== 20:46:58  #19
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:47:14  #20
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:47:28  #21
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:47:44  #22
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:47:58  #23
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:48:14  #24
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:48:29  #25
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:48:43  #26
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:48:58  #27
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:49:13  #28
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:49:28  #29
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:49:43  #30
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:49:58  #31
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:50:13  #32
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:50:28  #33
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:50:43  #34
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:50:58  #35
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:51:13  #36
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:51:28  #37
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:51:43  #38
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:51:58  #39
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:52:13  #40
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:52:29  #41
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:52:44  #42
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:52:59  #43
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:53:14  #44
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:53:29  #45
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:53:45  #46
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:54:00  #47
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:54:15  #48
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:54:30  #49
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:55:04  #50
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:55:20  #51
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+
+===== 20:55:35  #52
+ASG:
+i-040624ad86ab2f5e7	us-east-1a	InService	Healthy
+i-093ecda3af2c1fda6	us-east-1b	InService	Healthy
+TG:
+i-093ecda3af2c1fda6	healthy	None
+i-040624ad86ab2f5e7	healthy	None
+

@@ -1,0 +1,47 @@
+﻿# destroy-03: teardown check after terraform destroy  2026-12-12T21:14:44  (empty = nothing left)
+> EC2 instances not terminated
+(none)
+> VPCs
+(none)
+> NAT gateways not deleted
+(none)
+> Elastic IPs
+(none)
+> Load balancers
+(none)
+> Auto Scaling groups
+(none)
+> EBS volumes
+(none)
+> S3 bucket (expect 404 Not Found)
+
+ 
+aws: [ERROR]: An error occurred (404) when calling the HeadBucket operation: Not Found
+> ECR repository (expect RepositoryNotFoundException)
+
+ 
+aws: [ERROR]: An error occurred (RepositoryNotFoundException) when calling the DescribeRepositories operation: The 
+repository with name 'ci-aibol-amantai-2384-app' does not exist in the registry with id '633116844163'
+> KMS key (expect PendingDeletion)
+PendingDeletion	2026-12-19T21:11:42.208000+05:00
+> Secrets with the prefix (incl. planned deletion)
+(none)
+> EBS snapshots (not managed by terraform, remain until cleanup script)
+11
+
+# --- EBS snapshot cleanup  2026-12-12T21:23:15 ---
+> bash scripts/cleanup-db-snapshots.sh --delete   (filter: tag Project=ci-aibol-amantai-2384 AND tag CreatedBy=ebs-snapshot.sh, owner self)
+snapshots of ci-aibol-amantai-2384: 11
+deleted snap-040b3de13fee20518
+deleted snap-02aca279152047566
+deleted snap-01f843b09f3ddd9bb
+deleted snap-02ed9bf8b090b8813
+deleted snap-0cf332b1e069a5df8
+deleted snap-0761ac442c163688e
+deleted snap-02d4a16cdedfa2475
+deleted snap-0a8dcc09ac5b93e8b
+deleted snap-0ecce6df5092efbc3
+deleted snap-02deb92ceaa93b859
+deleted snap-030ed8af0982b4f73
+> aws ec2 describe-snapshots --owner-ids self --filters Name=tag:Project,Values=ci-aibol-amantai-2384 --query length(Snapshots)
+0

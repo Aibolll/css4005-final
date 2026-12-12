@@ -1,0 +1,477 @@
+﻿# drill-02: cluster view every 15 s via SSM (local time UTC+5)
+===== 20:42:20  #1
+ip-10-204-10-10    Ready   control-plane   139m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          119m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          119m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-bgmk2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:42:35  #2
+ip-10-204-10-10    Ready   control-plane   139m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          119m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          120m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-bgmk2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:42:50  #3
+ip-10-204-10-10    Ready   control-plane   140m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          120m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          120m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-bgmk2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:43:05  #4
+ip-10-204-10-10    Ready   control-plane   140m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          120m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          120m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-bgmk2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:43:21  #5
+ip-10-204-10-10    Ready   control-plane   140m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          120m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          120m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-bgmk2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:43:37  #6
+ip-10-204-10-10    Ready   control-plane   140m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          121m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          121m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-bgmk2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:43:52  #7
+ip-10-204-10-10    Ready   control-plane   141m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          121m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          121m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-bgmk2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:44:07  #8
+ip-10-204-10-10    Ready   control-plane   141m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          121m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          121m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-bgmk2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:44:22  #9
+ip-10-204-10-10    Ready   control-plane   141m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          121m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          121m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-685h2  Running ready=false  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-bgmk2    node=<none>  zone=?
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+----- stderr
+Error from server (NotFound): pods "campus-app-56955f869b-bgmk2" not found
+Error from server (NotFound): pods "campus-app-56955f869b-bgmk2" not found
+
+
+===== 20:44:37  #10
+ip-10-204-10-10    Ready   control-plane   141m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          122m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          122m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-685h2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:44:53  #11
+ip-10-204-10-10    Ready   control-plane   142m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          122m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          122m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-685h2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:45:07  #12
+ip-10-204-10-10    Ready   control-plane   142m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          122m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          122m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-685h2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:45:23  #13
+ip-10-204-10-10    Ready   control-plane   142m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          122m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          122m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-685h2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:45:39  #14
+ip-10-204-10-10    Ready   control-plane   142m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          123m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          123m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-685h2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:45:55  #15
+ip-10-204-10-10    Ready   control-plane   143m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          123m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          123m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-685h2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:46:12  #16
+ip-10-204-10-10    Ready   control-plane   143m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          123m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          123m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-685h2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:46:26  #17
+ip-10-204-10-10    Ready   control-plane   143m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          123m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          123m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-685h2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:46:42  #18
+ip-10-204-10-10    Ready   control-plane   144m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          124m   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          124m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-685h2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:46:58  #19
+ip-10-204-10-10    Ready   control-plane   144m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   Ready   <none>          124m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          12s    v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          124m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-685h2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:47:14  #20
+ip-10-204-10-10    Ready      control-plane   144m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   NotReady   <none>          124m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready      <none>          28s    v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready      <none>          124m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-685h2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:47:28  #21
+ip-10-204-10-10    Ready      control-plane   144m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-150   NotReady   <none>          124m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready      <none>          42s    v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready      <none>          124m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-685h2  Running ready=true  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:47:44  #22
+ip-10-204-10-10    Ready   control-plane   145m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          58s    v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          125m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-685h2  Running ready=true  node=ip-10-204-10-150  zone=?
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:47:58  #23
+ip-10-204-10-10    Ready   control-plane   145m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          72s    v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          125m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-685h2  Running ready=true  node=ip-10-204-10-150  zone=?
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:48:14  #24
+ip-10-204-10-10    Ready   control-plane   145m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          88s    v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          125m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-685h2  Running ready=true  node=ip-10-204-10-150  zone=?
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:48:29  #25
+ip-10-204-10-10    Ready   control-plane   145m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          102s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          125m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Pending ready=false  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:48:43  #26
+ip-10-204-10-10    Ready   control-plane   146m   v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          117s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          126m   v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:48:58  #27
+ip-10-204-10-10    Ready   control-plane   146m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          2m12s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          126m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:49:13  #28
+ip-10-204-10-10    Ready   control-plane   146m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          2m27s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          126m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:49:28  #29
+ip-10-204-10-10    Ready   control-plane   146m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          2m42s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          126m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:49:43  #30
+ip-10-204-10-10    Ready   control-plane   147m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          2m57s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          127m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:49:58  #31
+ip-10-204-10-10    Ready   control-plane   147m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          3m12s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          127m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:50:13  #32
+ip-10-204-10-10    Ready   control-plane   147m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          3m26s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          127m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:50:28  #33
+ip-10-204-10-10    Ready   control-plane   147m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          3m42s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          127m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:50:43  #34
+ip-10-204-10-10    Ready   control-plane   148m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          3m56s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          128m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:50:58  #35
+ip-10-204-10-10    Ready   control-plane   148m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          4m11s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          128m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:51:13  #36
+ip-10-204-10-10    Ready   control-plane   148m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          4m27s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          128m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:51:28  #37
+ip-10-204-10-10    Ready   control-plane   148m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          4m42s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          128m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:51:43  #38
+ip-10-204-10-10    Ready   control-plane   149m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          4m57s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          129m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:51:58  #39
+ip-10-204-10-10    Ready   control-plane   149m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          5m12s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          129m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:52:13  #40
+ip-10-204-10-10    Ready   control-plane   149m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          5m27s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          129m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:52:29  #41
+ip-10-204-10-10    Ready   control-plane   149m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          5m43s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          129m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:52:44  #42
+ip-10-204-10-10    Ready   control-plane   150m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          5m58s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          130m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:52:59  #43
+ip-10-204-10-10    Ready   control-plane   150m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          6m13s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          130m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:53:14  #44
+ip-10-204-10-10    Ready   control-plane   150m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          6m28s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          130m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:53:29  #45
+ip-10-204-10-10    Ready   control-plane   150m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          6m43s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          130m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:53:45  #46
+ip-10-204-10-10    Ready   control-plane   151m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          6m59s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          131m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:54:00  #47
+ip-10-204-10-10    Ready   control-plane   151m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          7m14s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          131m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:54:15  #48
+ip-10-204-10-10    Ready   control-plane   151m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          7m29s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          131m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:54:30  #49
+ip-10-204-10-10    Ready   control-plane   152m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          7m55s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          132m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:55:04  #50
+ip-10-204-10-10    Ready   control-plane   152m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          8m18s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          132m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:55:20  #51
+ip-10-204-10-10    Ready   control-plane   152m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          8m34s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          132m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+
+===== 20:55:35  #52
+ip-10-204-10-10    Ready   control-plane   152m    v1.37.3+k3s1   us-east-1a
+ip-10-204-10-171   Ready   <none>          8m49s   v1.37.3+k3s1   us-east-1a
+ip-10-204-11-60    Ready   <none>          133m    v1.37.3+k3s1   us-east-1b
+--
+campus-app-56955f869b-d7q59  Running ready=true  node=ip-10-204-10-171  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true  node=ip-10-204-11-60  zone=us-east-1b
+
+

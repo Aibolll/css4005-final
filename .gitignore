@@ -20,6 +20,7 @@ data/
 # Plans and crash logs can contain secrets from the state.
 *.tfplan
 tfplan
+tfplan-*
 crash.log
 crash.*.log
 .terraform.tfstate.lock.info

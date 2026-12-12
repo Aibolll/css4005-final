@@ -1,0 +1,11 @@
+﻿# drill-04 stage B: terminate the k3s agent in us-east-1a through the ASG (desired stays 2)
+t0 = 20:45:40.705 local (UTC+5)
+> aws autoscaling terminate-instance-in-auto-scaling-group --instance-id i-09a3992d0a8fd8cc1 --no-should-decrement-desired-capacity
+InProgress	Terminating EC2 instance: i-09a3992d0a8fd8cc1	At 2026-12-12T15:45:42Z instance i-09a3992d0a8fd8cc1 was taken out of service in response to a user request.
+
+# ASG scaling activities after the drill  2026-12-12T20:56:33
+2026-12-12T15:45:50.794000+00:00	2026-12-12T15:50:55+00:00	Successful	Launching a new EC2 instance: i-040624ad86ab2f5e7
+2026-12-12T15:45:42.392000+00:00	2026-12-12T15:46:54+00:00	Successful	Terminating EC2 instance: i-09a3992d0a8fd8cc1
+2026-12-12T13:41:59.029000+00:00	2026-12-12T13:41:59+00:00	Successful	Updating load balancers/target groups: Successful.  Status Reason: Added: arn:aws:elasticloadbalancing:us-east-1:633116844163:targetgroup/ci-aibol-amantai-2384-tg/00ca047a7d62c1b1 (Target Group).
+2026-12-12T13:41:37.914000+00:00	2026-12-12T13:46:42+00:00	Successful	Launching a new EC2 instance: i-093ecda3af2c1fda6
+None

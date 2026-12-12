@@ -1,0 +1,42 @@
+﻿# ci-08: state after the auto-rollback demo (workflow_dispatch deploy image_tag=doesnotexist, rollout_timeout=90s)  2026-12-12T20:38:33
+
+> latest CI runs (GitHub API)
+#18 id=48991933955 workflow_dispatch completed/failure sha=775de70 2026-12-12T15:31:33Z
+#17 id=48991667605 workflow_dispatch completed/cancelled sha=775de70 2026-12-12T15:29:01Z
+#16 id=48990771354 push completed/success sha=775de70 2026-12-12T15:20:11Z
+
+> on the k3s server:
+===== i-0ef02e1263405fd8b (Success)
+$ kubectl -n campus rollout history deploy/campus-app
+deployment.apps/campus-app 
+REVISION  CHANGE-CAUSE
+1         deploy git=e792fc795a26d95308d47ccc518b702ec1f16754 image=ci-aibol-amantai-2384-app:e792fc795a26d95308d47ccc518b702ec1f16754
+3         deploy git=doesnotexist image=ci-aibol-amantai-2384-app:doesnotexist
+4         deploy git=775de70636887042836a2f29799fb1cfc8447330 image=ci-aibol-amantai-2384-app:775de70636887042836a2f29799fb1cfc8447330
+
+$ deployment image
+633116844163.dkr.ecr.us-east-1.amazonaws.com/ci-aibol-amantai-2384-app:775de70636887042836a2f29799fb1cfc8447330
+$ kubectl -n campus get deploy,rs -o wide
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                                                            SELECTOR
+deployment.apps/campus-app   2/2     2            2           99m   app          633116844163.dkr.ecr.us-east-1.amazonaws.com/ci-aibol-amantai-2384-app:775de70636887042836a2f29799fb1cfc8447330   app=campus-app
+
+NAME                                    DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                                                                                                            SELECTOR
+replicaset.apps/campus-app-56955f869b   2         2         2       16m     app          633116844163.dkr.ecr.us-east-1.amazonaws.com/ci-aibol-amantai-2384-app:775de70636887042836a2f29799fb1cfc8447330   app=campus-app,pod-template-hash=56955f869b
+replicaset.apps/campus-app-69966d65bd   0         0         0       4m54s   app          633116844163.dkr.ecr.us-east-1.amazonaws.com/ci-aibol-amantai-2384-app:doesnotexist                               app=campus-app,pod-template-hash=69966d65bd
+replicaset.apps/campus-app-6b7c8c487    0         0         0       99m     app          633116844163.dkr.ecr.us-east-1.amazonaws.com/ci-aibol-amantai-2384-app:e792fc795a26d95308d47ccc518b702ec1f16754   app=campus-app,pod-template-hash=6b7c8c487
+$ pods -> node -> zone
+campus-app-56955f869b-bgmk2  Running ready=true img=ci-aibol-amantai-2384-app:775de70636887042836a2f29799fb1cfc8447330  node=ip-10-204-10-150  zone=us-east-1a
+campus-app-56955f869b-jl78x  Running ready=true img=ci-aibol-amantai-2384-app:775de70636887042836a2f29799fb1cfc8447330  node=ip-10-204-11-60  zone=us-east-1b
+$ recent deployment events
+2026-12-12T14:54:08Z   ScalingReplicaSet   Scaled up replica set campus-app-6b7c8c487 from 5 to 6
+2026-12-12T15:03:53Z   ScalingReplicaSet   Scaled down replica set campus-app-6b7c8c487 from 6 to 2
+2026-12-12T15:22:13Z   ScalingReplicaSet   Scaled up replica set campus-app-56955f869b from 0 to 1
+2026-12-12T15:22:24Z   ScalingReplicaSet   Scaled down replica set campus-app-6b7c8c487 from 2 to 1
+2026-12-12T15:22:24Z   ScalingReplicaSet   Scaled up replica set campus-app-56955f869b from 1 to 2
+2026-12-12T15:22:34Z   ScalingReplicaSet   Scaled down replica set campus-app-6b7c8c487 from 1 to 0
+2026-12-12T15:33:29Z   ScalingReplicaSet   Scaled up replica set campus-app-69966d65bd from 0 to 1
+2026-12-12T15:35:01Z   ScalingReplicaSet   Scaled down replica set campus-app-69966d65bd from 1 to 0
+
+
+> curl -sk https://<alb>/info
+{"app":"Student Startups","owner":"Aibol Amantai (student ID: <student-id redacted>)","version":"775de70636887042836a2f29799fb1cfc8447330","git_sha":"775de70636887042836a2f29799fb1cfc8447330","hostname":"campus-app-56955f869b-jl78x","db_engine":"postgresql","storage_backend":"s3","analytics":false} HTTP 200

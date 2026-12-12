@@ -1,0 +1,26 @@
+﻿# ci-07: CI deploy of commit 775de70 (GitHub Actions run 48990771354), checked from the cluster side  2026-12-12T20:26:14
+# run 48990771354: success, 15:20:11Z -> 15:22:42Z; jobs: test, terraform, gitleaks, iac-scan, build, deploy = success; rollback = skipped
+# https://github.com/Aibolll/css4005-final/actions/runs/48990771354  (the Deploy/Smoke step log itself: screenshot ci-07, needs GitHub login)
+
+> SSM Run Command history on the k3s server (sent by CI with the lab credentials)
+2026-12-12T20:22:06.283000+05:00	Success	ci-aibol-amantai-2384 ci	9e2a7b51-d5f4-47c3-a4fe-5093b8aaf17d
+None
+
+> on the k3s server:
+===== i-0ef02e1263405fd8b (Success)
+$ kubectl -n campus rollout history deploy/campus-app
+deployment.apps/campus-app 
+REVISION  CHANGE-CAUSE
+1         deploy git=e792fc795a26d95308d47ccc518b702ec1f16754 image=ci-aibol-amantai-2384-app:e792fc795a26d95308d47ccc518b702ec1f16754
+2         deploy git=775de70636887042836a2f29799fb1cfc8447330 image=ci-aibol-amantai-2384-app:775de70636887042836a2f29799fb1cfc8447330
+
+$ kubectl -n campus get pods -o wide
+NAME                          READY   STATUS    RESTARTS   AGE     IP           NODE               NOMINATED NODE   READINESS GATES
+campus-app-56955f869b-bgmk2   1/1     Running   0          3m39s   10.42.2.7    ip-10-204-10-150   <none>           <none>
+campus-app-56955f869b-jl78x   1/1     Running   0          3m50s   10.42.1.10   ip-10-204-11-60    <none>           <none>
+$ image of the deployment
+633116844163.dkr.ecr.us-east-1.amazonaws.com/ci-aibol-amantai-2384-app:775de70636887042836a2f29799fb1cfc8447330
+
+
+> curl -sk https://<alb>/info
+{"app":"Student Startups","owner":"Aibol Amantai (student ID: <student-id redacted>)","version":"775de70636887042836a2f29799fb1cfc8447330","git_sha":"775de70636887042836a2f29799fb1cfc8447330","hostname":"campus-app-56955f869b-jl78x","db_engine":"postgresql","storage_backend":"s3","analytics":false}

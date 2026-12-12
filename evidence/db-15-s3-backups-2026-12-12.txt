@@ -1,0 +1,26 @@
+﻿# db-15: logical backups (pg_dump every 15 min) in S3 and EBS snapshots, session 2026-12-12, captured before destroy  2026-12-12T21:07:50
+> aws s3 ls s3://ci-aibol-amantai-2384-files/backups/campus/
+2026-12-12 18:30:07       4986 campus-20261212T133005Z.dump
+2026-12-12 18:46:15       4986 campus-20261212T134612Z.dump
+2026-12-12 19:00:18       4986 campus-20261212T140015Z.dump
+2026-12-12 19:16:08       4986 campus-20261212T141605Z.dump
+2026-12-12 19:31:14       4986 campus-20261212T143112Z.dump
+2026-12-12 19:46:14       4986 campus-20261212T144612Z.dump
+2026-12-12 20:01:15       4986 campus-20261212T150112Z.dump
+2026-12-12 20:15:18       4986 campus-20261212T151516Z.dump
+2026-12-12 20:31:07       4986 campus-20261212T153105Z.dump
+2026-12-12 20:46:14       4986 campus-20261212T154612Z.dump
+2026-12-12 21:00:07       4986 campus-20261212T160005Z.dump
+
+> aws ec2 describe-snapshots --owner-ids self --filters Name=tag:Project,Values=ci-aibol-amantai-2384
+snap-030ed8af0982b4f73	10	2026-12-12T13:31:15.404000+00:00	completed	ci-aibol-amantai-2384-pgdata-20261212T133114Z
+snap-02deb92ceaa93b859	10	2026-12-12T13:46:16.604000+00:00	completed	ci-aibol-amantai-2384-pgdata-20261212T134615Z
+snap-0cf332b1e069a5df8	10	2026-12-12T14:00:19.101000+00:00	completed	ci-aibol-amantai-2384-pgdata-20261212T140017Z
+snap-0ecce6df5092efbc3	10	2026-12-12T14:16:09.039000+00:00	completed	ci-aibol-amantai-2384-pgdata-20261212T141607Z
+snap-0a8dcc09ac5b93e8b	10	2026-12-12T14:30:17.334000+00:00	completed	ci-aibol-amantai-2384-pgdata-20261212T143016Z
+snap-02ed9bf8b090b8813	10	2026-12-12T14:45:17.305000+00:00	completed	ci-aibol-amantai-2384-pgdata-20261212T144516Z
+snap-02d4a16cdedfa2475	10	2026-12-12T15:01:16.552000+00:00	completed	ci-aibol-amantai-2384-pgdata-20261212T150115Z
+snap-01f843b09f3ddd9bb	10	2026-12-12T15:15:18.469000+00:00	completed	ci-aibol-amantai-2384-pgdata-20261212T151516Z
+snap-02aca279152047566	10	2026-12-12T15:30:17.368000+00:00	completed	ci-aibol-amantai-2384-pgdata-20261212T153016Z
+snap-040b3de13fee20518	10	2026-12-12T15:45:17.352000+00:00	completed	ci-aibol-amantai-2384-pgdata-20261212T154516Z
+snap-0761ac442c163688e	10	2026-12-12T16:00:17.329000+00:00	completed	ci-aibol-amantai-2384-pgdata-20261212T160016Z

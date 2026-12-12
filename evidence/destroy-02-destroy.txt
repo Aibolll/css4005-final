@@ -1,0 +1,365 @@
+﻿module.monitoring.aws_cloudwatch_query_definition.latency: Destroying... [id=4a9f53bf-2d0b-44d7-8617-b35171cbe038]
+module.network.aws_network_acl_rule.db_in_pg_deny_all: Destroying... [id=nacl-1288279697]
+module.monitoring.aws_cloudwatch_dashboard.main: Destroying... [id=ci-aibol-amantai-2384]
+module.database.aws_volume_attachment.pgdata["replica"]: Destroying... [id=vai-3299588577]
+module.security.aws_secretsmanager_secret_version.db["app_ro"]: Destroying... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/app_ro-3GwIFk|terraform-3LC3827Z9RcvCzvpxHCoMe8A2f]
+module.security.aws_secretsmanager_secret_version.db["admin"]: Destroying... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/admin-lc0pr2|terraform-chmGd3TqaaVmRgzPxJTApG1Bjz]
+module.monitoring.aws_cloudwatch_query_definition.by_request_id: Destroying... [id=738478d2-9740-43c1-8603-b7d35cb7663a]
+module.security.aws_secretsmanager_secret_version.app_secret_key: Destroying... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/app/secret_key-dHenNl|terraform-6JPOj4dTutr3MEslMMRk846AkE]
+module.storage.aws_s3_bucket_policy.files: Destroying... [id=ci-aibol-amantai-2384-files]
+module.network.aws_vpc_security_group_ingress_rule.app_from_alb: Destroying... [id=sgr-04f3e761483b1c885]
+module.security.aws_secretsmanager_secret_version.db["admin"]: Destruction complete after 0s
+module.security.aws_secretsmanager_secret_version.app_secret_key: Destruction complete after 0s
+module.security.aws_secretsmanager_secret_version.db["app_ro"]: Destruction complete after 0s
+module.network.aws_network_acl_rule.db_in_pg_from_app[1]: Destroying... [id=nacl-1358549014]
+module.network.aws_vpc_security_group_ingress_rule.db_from_app: Destroying... [id=sgr-006dc84a23f9fa875]
+module.compute.aws_autoscaling_policy.agents_cpu: Destroying... [id=ci-aibol-amantai-2384-agents-cpu-target]
+module.network.aws_network_acl_rule.db_in_pg_deny_all: Destruction complete after 1s
+module.monitoring.aws_cloudwatch_query_definition.by_request_id: Destruction complete after 1s
+module.network.aws_network_acl_rule.db_in_pg_from_db[1]: Destroying... [id=nacl-2372864403]
+module.monitoring.aws_cloudwatch_query_definition.latency: Destruction complete after 1s
+module.network.aws_vpc_security_group_ingress_rule.db_replication: Destroying... [id=sgr-08833d31abd18e2b8]
+module.network.aws_default_security_group.this: Destroying... [id=sg-0e60316b8c3928b90]
+module.network.aws_default_security_group.this: Destruction complete after 0s
+module.network.aws_vpc_security_group_egress_rule.app_http: Destroying... [id=sgr-0ad08044b90d2bcfd]
+module.network.aws_vpc_security_group_ingress_rule.app_from_alb: Destruction complete after 1s
+module.network.aws_network_acl_rule.db_out_https: Destroying... [id=nacl-980415758]
+module.monitoring.aws_cloudwatch_dashboard.main: Destruction complete after 1s
+module.network.aws_network_acl_rule.db_in_ephemeral: Destroying... [id=nacl-3074275746]
+module.network.aws_network_acl_rule.db_in_pg_from_app[1]: Destruction complete after 1s
+module.storage.aws_s3_bucket_policy.files: Destruction complete after 1s
+module.network.aws_vpc_security_group_egress_rule.alb_to_app: Destroying... [id=sgr-08765e7ec3e71bbdd]
+module.network.aws_vpc_security_group_egress_rule.db_http: Destroying... [id=sgr-07d3afc17794e9a34]
+module.network.aws_network_acl_rule.db_in_pg_from_db[1]: Destruction complete after 0s
+module.compute.aws_autoscaling_attachment.agents: Destroying... [id=ci-aibol-amantai-2384-asg-k3s-agents-20261212134149119000000001]
+module.network.aws_vpc_security_group_ingress_rule.db_replication: Destruction complete after 0s
+module.network.aws_vpc_security_group_ingress_rule.db_from_app: Destruction complete after 1s
+module.network.aws_network_acl_rule.db_out_http: Destroying... [id=nacl-2714417505]
+module.network.aws_network_acl_rule.db_out_https: Destruction complete after 0s
+module.network.aws_vpc_security_group_egress_rule.app_https: Destroying... [id=sgr-00e1d8c322a8b8937]
+module.network.aws_network_acl_rule.db_in_pg_from_app[0]: Destroying... [id=nacl-3411844217]
+module.network.aws_network_acl_rule.db_in_ephemeral: Destruction complete after 0s
+module.network.aws_network_acl_rule.db_out_pg_to_db[1]: Destroying... [id=nacl-2357196862]
+module.network.aws_vpc_security_group_egress_rule.app_http: Destruction complete after 1s
+module.security.aws_secretsmanager_secret_version.db["app_rw"]: Destroying... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/app_rw-zOz4XQ|terraform-nUY6ByxB9HG79S5JMZXk55Avzy]
+module.network.aws_vpc_security_group_egress_rule.db_http: Destruction complete after 1s
+module.network.aws_vpc_security_group_ingress_rule.app_flannel: Destroying... [id=sgr-0c1b785dd990487ae]
+module.network.aws_vpc_security_group_egress_rule.alb_to_app: Destruction complete after 1s
+module.network.aws_network_acl_rule.db_out_http: Destruction complete after 1s
+module.compute.aws_lb_listener.http: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:633116844163:listener/app/ci-aibol-amantai-2384-alb/392eac9ce24cb880/2c2769cebfd7e78f]
+module.network.aws_network_acl_rule.db_in_pg_from_app[0]: Destruction complete after 1s
+module.network.aws_vpc_security_group_ingress_rule.alb_http: Destroying... [id=sgr-095dc420751f078be]
+module.network.aws_network_acl_rule.db_out_pg_to_db[0]: Destroying... [id=nacl-1307650046]
+module.compute.aws_autoscaling_policy.agents_cpu: Destruction complete after 2s
+module.monitoring.aws_cloudwatch_query_definition.errors: Destroying... [id=9aa64488-cfe6-4090-86dc-18ce772a17a9]
+module.security.aws_secretsmanager_secret_version.db["app_rw"]: Destruction complete after 0s
+module.network.aws_vpc_security_group_egress_rule.db_https: Destroying... [id=sgr-01cd5bae40117f41d]
+module.network.aws_network_acl_rule.db_out_pg_to_db[1]: Destruction complete after 1s
+module.security.aws_kms_alias.main: Destroying... [id=alias/ci-aibol-amantai-2384]
+module.network.aws_vpc_security_group_egress_rule.app_https: Destruction complete after 1s
+module.network.aws_vpc_security_group_egress_rule.app_to_db: Destroying... [id=sgr-09784b29d76378c33]
+module.monitoring.aws_cloudwatch_query_definition.errors: Destruction complete after 0s
+module.network.aws_vpc_security_group_ingress_rule.app_kubelet: Destroying... [id=sgr-0fe3e1a4eb99d4bad]
+module.network.aws_network_acl_rule.db_out_pg_to_db[0]: Destruction complete after 0s
+module.monitoring.aws_kms_alias.observability: Destroying... [id=alias/ci-aibol-amantai-2384-observability]
+module.compute.aws_autoscaling_attachment.agents: Destruction complete after 1s
+module.storage.aws_s3_bucket_lifecycle_configuration.files: Destroying... [id=ci-aibol-amantai-2384-files]
+module.network.aws_vpc_security_group_ingress_rule.app_flannel: Destruction complete after 0s
+module.compute.aws_lb_listener.https: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:633116844163:listener/app/ci-aibol-amantai-2384-alb/392eac9ce24cb880/a6afdb66cb2b8b1f]
+module.network.aws_vpc_security_group_ingress_rule.alb_http: Destruction complete after 0s
+module.compute.aws_ecr_lifecycle_policy.app: Destroying... [id=ci-aibol-amantai-2384-app]
+module.network.aws_vpc_security_group_egress_rule.db_https: Destruction complete after 0s
+module.network.aws_vpc_security_group_ingress_rule.alb_https: Destroying... [id=sgr-05a3f456ec78d187f]
+module.network.aws_vpc_security_group_egress_rule.app_to_db: Destruction complete after 0s
+module.security.aws_secretsmanager_secret_version.k3s_token: Destroying... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/k3s/token-ZNXBcn|terraform-pOnO6Yg4ZWqXlHxz9GS7ZjJMtF]
+module.network.aws_vpc_security_group_ingress_rule.app_kubelet: Destruction complete after 1s
+module.database.aws_volume_attachment.pgdata["primary"]: Destroying... [id=vai-3511792950]
+module.security.aws_kms_alias.main: Destruction complete after 1s
+module.network.aws_network_acl_rule.db_out_replies_vpc: Destroying... [id=nacl-3595856785]
+module.security.aws_secretsmanager_secret_version.k3s_token: Destruction complete after 1s
+module.compute.aws_lb_listener.http: Destruction complete after 1s
+module.storage.aws_s3_bucket_server_side_encryption_configuration.files: Destroying... [id=ci-aibol-amantai-2384-files]
+module.storage.aws_s3_bucket_lifecycle_configuration.files: Destruction complete after 1s
+module.network.aws_vpc_security_group_ingress_rule.app_k3s_api: Destroying... [id=sgr-08a0453e15d6067b5]
+module.network.aws_vpc_security_group_egress_rule.app_to_app: Destroying... [id=sgr-08073404f7aa3827a]
+module.monitoring.aws_kms_alias.observability: Destruction complete after 1s
+module.storage.aws_s3_bucket_ownership_controls.files: Destroying... [id=ci-aibol-amantai-2384-files]
+module.network.aws_vpc_security_group_ingress_rule.alb_https: Destruction complete after 1s
+module.network.aws_vpc_security_group_egress_rule.db_replication: Destroying... [id=sgr-005dfc17a22641e92]
+module.network.aws_network_acl_rule.db_out_replies_vpc: Destruction complete after 0s
+module.security.aws_secretsmanager_secret_version.db["replicator"]: Destroying... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/replicator-2Hk9ej|terraform-yh4CCiz5jBpISjfAU1xthsFFP6]
+module.compute.aws_lb_listener.https: Destruction complete after 1s
+module.network.aws_network_acl_rule.db_in_pg_from_db[0]: Destroying... [id=nacl-382354940]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.files: Destruction complete after 0s
+module.security.random_password.app_secret_key: Destroying... [id=none]
+module.security.random_password.app_secret_key: Destruction complete after 0s
+module.monitoring.aws_cloudwatch_metric_alarm.cpu["db-replica"]: Destroying... [id=ci-aibol-amantai-2384-cpu-high-db-replica]
+module.compute.aws_ecr_lifecycle_policy.app: Destruction complete after 1s
+module.security.aws_secretsmanager_secret_version.db["replicator"]: Destruction complete after 0s
+module.monitoring.aws_cloudwatch_metric_alarm.unhealthy_targets: Destroying... [id=ci-aibol-amantai-2384-unhealthy-targets]
+module.network.aws_vpc_security_group_ingress_rule.app_k3s_api: Destruction complete after 0s
+module.monitoring.aws_cloudwatch_metric_alarm.db_disk["replica"]: Destroying... [id=ci-aibol-amantai-2384-db-disk-replica]
+module.network.aws_vpc_security_group_egress_rule.app_to_app: Destruction complete after 0s
+module.monitoring.aws_cloudwatch_metric_alarm.http_5xx: Destroying... [id=ci-aibol-amantai-2384-5xx-per-minute]
+module.monitoring.aws_cloudwatch_metric_alarm.cpu["db-primary"]: Destroying... [id=ci-aibol-amantai-2384-cpu-high-db-primary]
+module.network.aws_network_acl_rule.db_in_pg_from_db[0]: Destruction complete after 0s
+module.monitoring.aws_cloudwatch_metric_alarm.pods_ready: Destroying... [id=ci-aibol-amantai-2384-app-pods-ready-low]
+module.monitoring.aws_cloudwatch_metric_alarm.cpu["db-replica"]: Destruction complete after 0s
+module.monitoring.aws_cloudwatch_metric_alarm.replication_lag: Destroying... [id=ci-aibol-amantai-2384-db-replication-lag]
+module.network.aws_vpc_security_group_egress_rule.db_replication: Destruction complete after 0s
+module.monitoring.aws_cloudwatch_metric_alarm.cpu["k3s-server"]: Destroying... [id=ci-aibol-amantai-2384-cpu-high-k3s-server]
+module.storage.aws_s3_bucket_ownership_controls.files: Destruction complete after 0s
+module.monitoring.aws_cloudwatch_metric_alarm.cpu["k3s-agents"]: Destroying... [id=ci-aibol-amantai-2384-cpu-high-k3s-agents]
+module.monitoring.aws_cloudwatch_metric_alarm.unhealthy_targets: Destruction complete after 1s
+module.monitoring.aws_cloudwatch_metric_alarm.p95_latency: Destroying... [id=ci-aibol-amantai-2384-p95-latency]
+module.monitoring.aws_cloudwatch_metric_alarm.db_disk["replica"]: Destruction complete after 1s
+module.monitoring.aws_cloudwatch_metric_alarm.db_disk["primary"]: Destroying... [id=ci-aibol-amantai-2384-db-disk-primary]
+module.monitoring.aws_cloudwatch_metric_alarm.http_5xx: Destruction complete after 1s
+module.storage.aws_s3_bucket_public_access_block.files: Destroying... [id=ci-aibol-amantai-2384-files]
+module.monitoring.aws_cloudwatch_metric_alarm.cpu["db-primary"]: Destruction complete after 1s
+module.monitoring.aws_cloudwatch_log_group.this["app"]: Destroying... [id=/ci-aibol-amantai-2384/app]
+module.monitoring.aws_cloudwatch_metric_alarm.pods_ready: Destruction complete after 1s
+module.monitoring.aws_cloudwatch_log_group.this["cluster"]: Destroying... [id=/ci-aibol-amantai-2384/cluster]
+module.monitoring.aws_cloudwatch_metric_alarm.replication_lag: Destruction complete after 1s
+module.security.random_password.k3s_token: Destroying... [id=none]
+module.security.random_password.k3s_token: Destruction complete after 0s
+module.storage.aws_s3_bucket_versioning.files: Destroying... [id=ci-aibol-amantai-2384-files]
+module.monitoring.aws_cloudwatch_metric_alarm.cpu["k3s-agents"]: Destruction complete after 0s
+module.monitoring.aws_cloudwatch_metric_alarm.cpu["k3s-server"]: Destruction complete after 1s
+module.security.random_password.db["replicator"]: Destroying... [id=none]
+module.compute.aws_acm_certificate.self_signed: Destroying... [id=arn:aws:acm:us-east-1:633116844163:certificate/5f01d72b-1e6f-4d45-a412-a68c75c4f373]
+module.security.random_password.db["replicator"]: Destruction complete after 0s
+module.security.random_password.db["app_rw"]: Destroying... [id=none]
+module.security.random_password.db["app_rw"]: Destruction complete after 0s
+module.security.random_password.db["app_ro"]: Destroying... [id=none]
+module.security.random_password.db["app_ro"]: Destruction complete after 0s
+module.monitoring.aws_cloudwatch_metric_alarm.p95_latency: Destruction complete after 0s
+module.security.random_password.db["admin"]: Destroying... [id=none]
+module.security.random_password.db["admin"]: Destruction complete after 0s
+module.monitoring.aws_cloudwatch_metric_alarm.db_disk["primary"]: Destruction complete after 0s
+module.compute.aws_autoscaling_group.agents: Destroying... [id=ci-aibol-amantai-2384-asg-k3s-agents]
+module.network.aws_network_acl.db: Destroying... [id=acl-0846dc05f07890c97]
+module.compute.aws_lb_target_group.app: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:633116844163:targetgroup/ci-aibol-amantai-2384-tg/00ca047a7d62c1b1]
+module.monitoring.aws_cloudwatch_log_group.this["app"]: Destruction complete after 0s
+module.monitoring.aws_sns_topic.alarms: Destroying... [id=arn:aws:sns:us-east-1:633116844163:ci-aibol-amantai-2384-alarms]
+module.monitoring.aws_cloudwatch_log_group.this["cluster"]: Destruction complete after 0s
+module.storage.aws_s3_bucket_public_access_block.files: Destruction complete after 1s
+module.storage.aws_s3_bucket_versioning.files: Destruction complete after 1s
+module.compute.aws_lb_target_group.app: Destruction complete after 1s
+module.monitoring.aws_sns_topic.alarms: Destruction complete after 1s
+module.monitoring.aws_kms_key.observability: Destroying... [id=41879fc4-9beb-423a-a535-acb6f2e8ccb0]
+module.monitoring.aws_kms_key.observability: Destruction complete after 1s
+module.network.aws_network_acl.db: Destruction complete after 3s
+module.database.aws_volume_attachment.pgdata["replica"]: Still destroying... [id=vai-3299588577, 00m10s elapsed]
+module.database.aws_volume_attachment.pgdata["primary"]: Still destroying... [id=vai-3511792950, 00m10s elapsed]
+module.compute.aws_acm_certificate.self_signed: Still destroying... [id=arn:aws:acm:us-east-1:633116844163:cert...e/5f01d72b-1e6f-4d45-a412-a68c75c4f373, 00m10s elapsed]
+module.compute.aws_autoscaling_group.agents: Still destroying... [id=ci-aibol-amantai-2384-asg-k3s-agents, 00m10s elapsed]
+module.database.aws_volume_attachment.pgdata["replica"]: Still destroying... [id=vai-3299588577, 00m20s elapsed]
+module.database.aws_volume_attachment.pgdata["primary"]: Still destroying... [id=vai-3511792950, 00m20s elapsed]
+module.compute.aws_acm_certificate.self_signed: Destruction complete after 20s
+module.compute.tls_self_signed_cert.alb: Destroying... [id=142042504955453286732315248369268112781]
+module.compute.tls_self_signed_cert.alb: Destruction complete after 0s
+module.compute.tls_private_key.alb: Destroying... [id=4ff95a63d041898d79d2468f75d3a822e6ea46b4]
+module.compute.aws_lb.app: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:633116844163:loadbalancer/app/ci-aibol-amantai-2384-alb/392eac9ce24cb880]
+module.compute.tls_private_key.alb: Destruction complete after 0s
+module.compute.aws_autoscaling_group.agents: Still destroying... [id=ci-aibol-amantai-2384-asg-k3s-agents, 00m20s elapsed]
+module.database.aws_volume_attachment.pgdata["replica"]: Still destroying... [id=vai-3299588577, 00m30s elapsed]
+module.database.aws_volume_attachment.pgdata["replica"]: Destruction complete after 32s
+module.database.aws_volume_attachment.pgdata["primary"]: Still destroying... [id=vai-3511792950, 00m30s elapsed]
+module.database.aws_volume_attachment.pgdata["primary"]: Destruction complete after 31s
+module.database.aws_ebs_volume.pgdata["primary"]: Destroying... [id=vol-0b19a5700295ea661]
+module.database.aws_ebs_volume.pgdata["replica"]: Destroying... [id=vol-028dda287c0e47049]
+module.database.aws_instance.db["replica"]: Destroying... [id=i-0f8d623ba3c61b137]
+module.database.aws_instance.db["primary"]: Destroying... [id=i-0aaa163d5c68da61f]
+module.compute.aws_lb.app: Still destroying... [id=arn:aws:elasticloadbalancing:us-east-1:...ibol-amantai-2384-alb/392eac9ce24cb880, 00m10s elapsed]
+module.compute.aws_autoscaling_group.agents: Still destroying... [id=ci-aibol-amantai-2384-asg-k3s-agents, 00m30s elapsed]
+module.compute.aws_lb.app: Destruction complete after 18s
+module.network.aws_security_group.alb: Destroying... [id=sg-08084d73979d03fbd]
+module.network.aws_security_group.alb: Destruction complete after 1s
+module.database.aws_ebs_volume.pgdata["replica"]: Still destroying... [id=vol-028dda287c0e47049, 00m10s elapsed]
+module.database.aws_ebs_volume.pgdata["primary"]: Still destroying... [id=vol-0b19a5700295ea661, 00m10s elapsed]
+module.database.aws_instance.db["replica"]: Still destroying... [id=i-0f8d623ba3c61b137, 00m10s elapsed]
+module.database.aws_instance.db["primary"]: Still destroying... [id=i-0aaa163d5c68da61f, 00m10s elapsed]
+module.compute.aws_autoscaling_group.agents: Still destroying... [id=ci-aibol-amantai-2384-asg-k3s-agents, 00m40s elapsed]
+module.database.aws_ebs_volume.pgdata["replica"]: Destruction complete after 11s
+module.database.aws_instance.db["primary"]: Destruction complete after 11s
+module.database.aws_instance.db["replica"]: Destruction complete after 11s
+module.database.terraform_data.network_egress: Destroying... [id=2fafd20c-6c4f-105b-20b7-ee1dbd15372e]
+module.database.terraform_data.network_egress: Destruction complete after 0s
+module.database.aws_s3_object.db_scripts["failover.sh"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/failover.sh]
+module.database.aws_s3_object.db_scripts["db-status.sh"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/db-status.sh]
+module.database.aws_s3_object.db_scripts["ebs-snapshot.sh"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/ebs-snapshot.sh]
+module.database.aws_s3_object.db_scripts["pg-backup.service"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/pg-backup.service]
+module.database.aws_s3_object.db_scripts["db-metrics.timer"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/db-metrics.timer]
+module.database.aws_s3_object.db_scripts["pg-backup.timer"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/pg-backup.timer]
+module.database.aws_s3_object.db_scripts["pg-backup.sh"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/pg-backup.sh]
+module.database.aws_s3_object.db_scripts["ebs-snapshot.service"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/ebs-snapshot.service]
+module.database.aws_ebs_volume.pgdata["primary"]: Destruction complete after 11s
+module.database.aws_s3_object.db_scripts["db-demo.sh"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/db-demo.sh]
+module.database.aws_s3_object.db_scripts["ebs-snapshot.sh"]: Destruction complete after 1s
+module.database.aws_s3_object.db_scripts["db-metrics.service"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/db-metrics.service]
+module.database.aws_s3_object.db_scripts["db-demo.sh"]: Destruction complete after 1s
+module.database.aws_s3_object.db_scripts["pg-backup.timer"]: Destruction complete after 1s
+module.database.aws_s3_object.db_scripts["db-status.sh"]: Destruction complete after 1s
+module.database.aws_s3_object.db_scripts["db-metrics.sh"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/db-metrics.sh]
+module.database.aws_s3_object.db_scripts["pg-backup.sh"]: Destruction complete after 1s
+module.database.aws_s3_object.db_scripts["db-metrics.timer"]: Destruction complete after 1s
+module.database.aws_s3_object.db_scripts["ebs-snapshot.service"]: Destruction complete after 1s
+module.database.aws_s3_object.db_scripts["db-secrets.service"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/db-secrets.service]
+module.database.aws_s3_object.db_scripts["roles.sql"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/roles.sql]
+module.database.aws_s3_object.db_scripts["failover.sh"]: Destruction complete after 1s
+module.database.aws_s3_object.db_scripts["restore-test.sh"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/restore-test.sh]
+module.database.aws_s3_object.db_scripts["fetch-secrets.sh"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/fetch-secrets.sh]
+module.database.aws_s3_object.db_scripts["pg-backup.service"]: Destruction complete after 1s
+module.database.aws_launch_template.db: Destroying... [id=lt-001a348a455c821a5]
+module.database.aws_s3_object.db_scripts["ebs-snapshot.timer"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/ebs-snapshot.timer]
+module.network.aws_security_group.db: Destroying... [id=sg-0a4514c97c538251a]
+module.database.aws_launch_template.db: Destruction complete after 0s
+module.database.aws_s3_object.db_scripts["bootstrap-db.sh"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/db/bootstrap-db.sh]
+module.database.aws_s3_object.db_scripts["db-metrics.service"]: Destruction complete after 1s
+module.database.aws_s3_object.db_scripts["db-metrics.sh"]: Destruction complete after 1s
+module.database.aws_s3_object.db_scripts["roles.sql"]: Destruction complete after 1s
+module.database.aws_s3_object.db_scripts["db-secrets.service"]: Destruction complete after 1s
+module.database.aws_s3_object.db_scripts["fetch-secrets.sh"]: Destruction complete after 1s
+module.database.aws_s3_object.db_scripts["restore-test.sh"]: Destruction complete after 1s
+module.database.aws_s3_object.db_scripts["ebs-snapshot.timer"]: Destruction complete after 1s
+module.database.aws_s3_object.db_scripts["bootstrap-db.sh"]: Destruction complete after 1s
+module.network.aws_security_group.db: Destruction complete after 1s
+module.compute.aws_autoscaling_group.agents: Still destroying... [id=ci-aibol-amantai-2384-asg-k3s-agents, 00m50s elapsed]
+module.compute.aws_autoscaling_group.agents: Still destroying... [id=ci-aibol-amantai-2384-asg-k3s-agents, 01m00s elapsed]
+module.compute.aws_autoscaling_group.agents: Still destroying... [id=ci-aibol-amantai-2384-asg-k3s-agents, 01m10s elapsed]
+module.compute.aws_autoscaling_group.agents: Still destroying... [id=ci-aibol-amantai-2384-asg-k3s-agents, 01m20s elapsed]
+module.compute.aws_autoscaling_group.agents: Still destroying... [id=ci-aibol-amantai-2384-asg-k3s-agents, 01m30s elapsed]
+module.compute.aws_autoscaling_group.agents: Still destroying... [id=ci-aibol-amantai-2384-asg-k3s-agents, 01m40s elapsed]
+module.compute.aws_autoscaling_group.agents: Still destroying... [id=ci-aibol-amantai-2384-asg-k3s-agents, 01m50s elapsed]
+module.compute.aws_autoscaling_group.agents: Still destroying... [id=ci-aibol-amantai-2384-asg-k3s-agents, 02m00s elapsed]
+module.compute.aws_autoscaling_group.agents: Still destroying... [id=ci-aibol-amantai-2384-asg-k3s-agents, 02m10s elapsed]
+module.compute.aws_autoscaling_group.agents: Still destroying... [id=ci-aibol-amantai-2384-asg-k3s-agents, 02m20s elapsed]
+module.compute.aws_autoscaling_group.agents: Destruction complete after 2m24s
+module.compute.aws_launch_template.agent: Destroying... [id=lt-015da5bc921c74be5]
+module.compute.aws_instance.server: Destroying... [id=i-0ef02e1263405fd8b]
+module.compute.aws_launch_template.agent: Destruction complete after 1s
+module.compute.aws_instance.server: Still destroying... [id=i-0ef02e1263405fd8b, 00m10s elapsed]
+module.compute.aws_instance.server: Still destroying... [id=i-0ef02e1263405fd8b, 00m20s elapsed]
+module.compute.aws_instance.server: Still destroying... [id=i-0ef02e1263405fd8b, 00m30s elapsed]
+module.compute.aws_instance.server: Still destroying... [id=i-0ef02e1263405fd8b, 00m40s elapsed]
+module.compute.aws_instance.server: Destruction complete after 41s
+module.compute.terraform_data.network_egress: Destroying... [id=af7968c5-876b-8389-e197-7a6e6870baa9]
+module.security.aws_secretsmanager_secret.k3s_token: Destroying... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/k3s/token-ZNXBcn]
+module.security.aws_secretsmanager_secret.db["app_ro"]: Destroying... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/app_ro-3GwIFk]
+module.compute.aws_s3_object.k8s_manifests["60-pdb.yaml"]: Destroying... [id=ci-aibol-amantai-2384-files/deploy/k8s/60-pdb.yaml]
+module.security.aws_secretsmanager_secret.db["app_rw"]: Destroying... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/app_rw-zOz4XQ]
+module.compute.aws_s3_object.k3s_scripts["k8s-metrics.sh"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/k3s/k8s-metrics.sh]
+module.compute.aws_s3_object.k8s_manifests["logging/10-rbac.yaml"]: Destroying... [id=ci-aibol-amantai-2384-files/deploy/k8s/logging/10-rbac.yaml]
+module.compute.aws_s3_object.k8s_manifests["10-configmap.yaml"]: Destroying... [id=ci-aibol-amantai-2384-files/deploy/k8s/10-configmap.yaml]
+module.compute.aws_s3_object.k3s_scripts["ecr-pull-secret.timer"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/k3s/ecr-pull-secret.timer]
+module.compute.terraform_data.network_egress: Destruction complete after 0s
+module.security.aws_secretsmanager_secret.db["replicator"]: Destroying... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/replicator-2Hk9ej]
+module.compute.aws_s3_object.k8s_manifests["logging/30-daemonset.yaml"]: Destroying... [id=ci-aibol-amantai-2384-files/deploy/k8s/logging/30-daemonset.yaml]
+module.security.aws_secretsmanager_secret.db["app_ro"]: Destruction complete after 1s
+module.compute.aws_s3_object.k3s_scripts["rollback.sh"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/k3s/rollback.sh]
+module.security.aws_secretsmanager_secret.k3s_token: Destruction complete after 2s
+module.security.aws_secretsmanager_secret.db["replicator"]: Destruction complete after 2s
+module.compute.aws_s3_object.k8s_manifests["50-hpa.yaml"]: Destroying... [id=ci-aibol-amantai-2384-files/deploy/k8s/50-hpa.yaml]
+module.security.aws_secretsmanager_secret.db["app_rw"]: Destruction complete after 2s
+module.compute.aws_s3_object.k8s_manifests["30-service.yaml"]: Destroying... [id=ci-aibol-amantai-2384-files/deploy/k8s/30-service.yaml]
+module.compute.aws_s3_object.k8s_manifests["logging/20-configmap.yaml"]: Destroying... [id=ci-aibol-amantai-2384-files/deploy/k8s/logging/20-configmap.yaml]
+module.compute.aws_s3_object.k8s_manifests["10-configmap.yaml"]: Destruction complete after 2s
+module.compute.aws_s3_object.k3s_scripts["bootstrap-k3s.sh"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/k3s/bootstrap-k3s.sh]
+module.compute.aws_s3_object.k8s_manifests["logging/10-rbac.yaml"]: Destruction complete after 2s
+module.compute.aws_s3_object.k3s_scripts["deploy.sh"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/k3s/deploy.sh]
+module.compute.aws_s3_object.k3s_scripts["k8s-metrics.sh"]: Destruction complete after 2s
+module.compute.aws_s3_object.k3s_scripts["ecr-pull-secret.timer"]: Destruction complete after 2s
+module.compute.aws_s3_object.k8s_manifests["logging/30-daemonset.yaml"]: Destruction complete after 2s
+module.compute.aws_ecr_repository.app: Destroying... [id=ci-aibol-amantai-2384-app]
+module.compute.aws_s3_object.k8s_manifests["20-deployment.yaml"]: Destroying... [id=ci-aibol-amantai-2384-files/deploy/k8s/20-deployment.yaml]
+module.network.aws_security_group.app: Destroying... [id=sg-01b9059db5b38e445]
+module.compute.aws_s3_object.k8s_manifests["60-pdb.yaml"]: Destruction complete after 2s
+module.compute.aws_s3_object.k3s_scripts["ecr-pull-secret.sh"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/k3s/ecr-pull-secret.sh]
+module.compute.aws_s3_object.k3s_scripts["rollback.sh"]: Destruction complete after 1s
+module.compute.aws_s3_object.k8s_manifests["30-service.yaml"]: Destruction complete after 1s
+module.compute.aws_s3_object.k8s_manifests["logging/00-namespace.yaml"]: Destroying... [id=ci-aibol-amantai-2384-files/deploy/k8s/logging/00-namespace.yaml]
+module.security.aws_secretsmanager_secret.db["admin"]: Destroying... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/db/admin-lc0pr2]
+module.compute.aws_s3_object.k8s_manifests["logging/20-configmap.yaml"]: Destruction complete after 1s
+module.compute.aws_s3_object.k8s_manifests["50-hpa.yaml"]: Destruction complete after 1s
+module.compute.aws_s3_object.k8s_manifests["40-ingress.yaml"]: Destroying... [id=ci-aibol-amantai-2384-files/deploy/k8s/40-ingress.yaml]
+module.security.aws_secretsmanager_secret.app_secret_key: Destroying... [id=arn:aws:secretsmanager:us-east-1:633116844163:secret:ci-aibol-amantai-2384/app/secret_key-dHenNl]
+module.compute.aws_s3_object.k3s_scripts["bootstrap-k3s.sh"]: Destruction complete after 1s
+module.compute.aws_s3_object.k8s_manifests["00-namespace.yaml"]: Destroying... [id=ci-aibol-amantai-2384-files/deploy/k8s/00-namespace.yaml]
+module.compute.aws_s3_object.k8s_manifests["20-deployment.yaml"]: Destruction complete after 1s
+module.compute.aws_s3_object.k3s_scripts["k8s-metrics.service"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/k3s/k8s-metrics.service]
+module.compute.aws_s3_object.k3s_scripts["ecr-pull-secret.sh"]: Destruction complete after 1s
+module.compute.aws_s3_object.k3s_scripts["ecr-pull-secret.service"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/k3s/ecr-pull-secret.service]
+module.security.aws_secretsmanager_secret.db["admin"]: Destruction complete after 0s
+module.compute.aws_s3_object.k3s_scripts["k8s-metrics.timer"]: Destroying... [id=ci-aibol-amantai-2384-files/scripts/k3s/k8s-metrics.timer]
+module.security.aws_secretsmanager_secret.app_secret_key: Destruction complete after 0s
+module.network.aws_route_table_association.this["app-a"]: Destroying... [id=rtbassoc-0487be9c18bc0d805]
+module.network.aws_security_group.app: Destruction complete after 1s
+module.network.aws_route_table_association.this["app-b"]: Destroying... [id=rtbassoc-0e545acc25badc937]
+module.compute.aws_s3_object.k3s_scripts["deploy.sh"]: Destruction complete after 1s
+module.network.aws_route_table_association.this["db-a"]: Destroying... [id=rtbassoc-030b0d4e3e972359b]
+module.compute.aws_ecr_repository.app: Destruction complete after 1s
+module.network.aws_route_table_association.this["public-a"]: Destroying... [id=rtbassoc-059b113d41786e711]
+module.compute.aws_s3_object.k8s_manifests["logging/00-namespace.yaml"]: Destruction complete after 1s
+module.network.aws_route_table_association.this["public-b"]: Destroying... [id=rtbassoc-011e5073a901b848e]
+module.compute.aws_s3_object.k8s_manifests["40-ingress.yaml"]: Destruction complete after 1s
+module.network.aws_vpc_endpoint.s3: Destroying... [id=vpce-0267195673808a925]
+module.compute.aws_s3_object.k8s_manifests["00-namespace.yaml"]: Destruction complete after 1s
+module.network.aws_route_table_association.this["app-a"]: Destruction complete after 1s
+module.network.aws_route_table_association.this["db-b"]: Destroying... [id=rtbassoc-010837176a017f409]
+module.security.aws_kms_key_policy.main: Destroying... [id=aadee02e-a2a9-449a-8b23-2fec40502415]
+module.compute.aws_s3_object.k3s_scripts["k8s-metrics.service"]: Destruction complete after 1s
+module.compute.aws_s3_object.k3s_scripts["ecr-pull-secret.service"]: Destruction complete after 1s
+module.compute.aws_s3_object.k3s_scripts["k8s-metrics.timer"]: Destruction complete after 1s
+module.storage.terraform_data.bucket: Destroying... [id=1627d47f-2684-dfea-7b65-a11605e10a19]
+module.storage.terraform_data.bucket: Provisioning with 'local-exec'...
+module.storage.terraform_data.bucket (local-exec): Executing: ["bash" "-c" "python modules/storage/scripts/lab_bucket.py delete ci-aibol-amantai-2384-files us-east-1 true"]
+module.network.aws_route_table_association.this["app-b"]: Destruction complete after 2s
+module.network.aws_route_table_association.this["db-a"]: Destruction complete after 2s
+module.network.aws_route_table_association.this["public-a"]: Destruction complete after 2s
+module.network.aws_route_table_association.this["public-b"]: Destruction complete after 1s
+module.network.aws_route_table_association.this["db-b"]: Destruction complete after 1s
+module.network.aws_route_table.public: Destroying... [id=rtb-090cc95ebafd56b70]
+module.network.aws_route_table.public: Destruction complete after 1s
+module.security.aws_kms_key_policy.main: Destruction complete after 6s
+module.security.aws_kms_key.main: Destroying... [id=aadee02e-a2a9-449a-8b23-2fec40502415]
+module.security.aws_kms_key.main: Destruction complete after 1s
+module.network.aws_vpc_endpoint.s3: Still destroying... [id=vpce-0267195673808a925, 00m10s elapsed]
+module.storage.terraform_data.bucket: Still destroying... [id=1627d47f-2684-dfea-7b65-a11605e10a19, 00m10s elapsed]
+module.storage.terraform_data.bucket (local-exec): deleted 14 object versions
+module.storage.terraform_data.bucket (local-exec): bucket ci-aibol-amantai-2384-files deleted
+module.storage.terraform_data.bucket: Destruction complete after 11s
+module.network.aws_vpc_endpoint.s3: Destruction complete after 11s
+module.network.aws_route_table.private[0]: Destroying... [id=rtb-0854b90e79eb38a99]
+module.network.aws_route_table.private[1]: Destroying... [id=rtb-0d0948dbbb56cc869]
+module.network.aws_route_table.private[0]: Destruction complete after 1s
+module.network.aws_route_table.private[1]: Destruction complete after 2s
+module.network.aws_nat_gateway.this[0]: Destroying... [id=nat-0a47c9b43c378d1ac]
+module.network.aws_nat_gateway.this[0]: Still destroying... [id=nat-0a47c9b43c378d1ac, 00m10s elapsed]
+module.network.aws_nat_gateway.this[0]: Still destroying... [id=nat-0a47c9b43c378d1ac, 00m20s elapsed]
+module.network.aws_nat_gateway.this[0]: Still destroying... [id=nat-0a47c9b43c378d1ac, 00m30s elapsed]
+module.network.aws_nat_gateway.this[0]: Still destroying... [id=nat-0a47c9b43c378d1ac, 00m40s elapsed]
+module.network.aws_nat_gateway.this[0]: Still destroying... [id=nat-0a47c9b43c378d1ac, 00m50s elapsed]
+module.network.aws_nat_gateway.this[0]: Still destroying... [id=nat-0a47c9b43c378d1ac, 01m00s elapsed]
+module.network.aws_nat_gateway.this[0]: Destruction complete after 1m2s
+module.network.aws_eip.nat[0]: Destroying... [id=eipalloc-0fd403ffad31bc032]
+module.network.aws_subnet.this["app-a"]: Destroying... [id=subnet-0a9b042e26da1a044]
+module.network.aws_subnet.this["app-b"]: Destroying... [id=subnet-035026ba9b05e7aec]
+module.network.aws_subnet.this["db-b"]: Destroying... [id=subnet-0bb9a6b56ef2db626]
+module.network.aws_subnet.this["db-a"]: Destroying... [id=subnet-01d9f44e7e41a1426]
+module.network.aws_subnet.this["public-b"]: Destroying... [id=subnet-05ba281bd4902ab39]
+module.network.aws_subnet.this["public-a"]: Destroying... [id=subnet-096ea484378d9db82]
+module.network.aws_subnet.this["db-b"]: Destruction complete after 1s
+module.network.aws_subnet.this["public-a"]: Destruction complete after 1s
+module.network.aws_subnet.this["public-b"]: Destruction complete after 2s
+module.network.aws_subnet.this["app-a"]: Destruction complete after 2s
+module.network.aws_subnet.this["db-a"]: Destruction complete after 2s
+module.network.aws_eip.nat[0]: Destruction complete after 2s
+module.network.aws_internet_gateway.this: Destroying... [id=igw-0117fec74fc584787]
+module.network.aws_subnet.this["app-b"]: Destruction complete after 2s
+module.network.aws_internet_gateway.this: Destruction complete after 1s
+module.network.aws_vpc.this: Destroying... [id=vpc-0ee99963ff327a1da]
+module.network.aws_vpc.this: Destruction complete after 1s
+
+Apply complete! Resources: 0 added, 0 changed, 160 destroyed.
+start 2026-12-12T21:08:13  end 2026-12-12T21:12:55  duration 282 s  exit 0

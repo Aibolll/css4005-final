@@ -1,0 +1,17 @@
+﻿===== i-0ef02e1263405fd8b (Success)
+# drill-00 stage A: delete one app pod (self-healing by the ReplicaSet)
+before: 15:44:23Z
+campus-app-56955f869b-bgmk2   1/1   Running   0     21m   10.42.2.7    ip-10-204-10-150   <none>   <none>
+campus-app-56955f869b-jl78x   1/1   Running   0     22m   10.42.1.10   ip-10-204-11-60    <none>   <none>
+t0 delete: 15:44:23.409Z
+pod "campus-app-56955f869b-bgmk2" deleted from campus namespace
+15:44:23Z ready=1/2 available=1 pods_without_deleted=2
+15:44:25Z ready=1/2 available=1 pods_without_deleted=2
+15:44:27Z ready=1/2 available=1 pods_without_deleted=2
+15:44:28Z ready=1/2 available=1 pods_without_deleted=2
+15:44:29Z ready=1/2 available=1 pods_without_deleted=2
+15:44:31Z ready=2/2 available=2 pods_without_deleted=2
+t1 back to 2/2 Ready: 15:44:31.968Z  -> recovery 8.557 s
+campus-app-56955f869b-685h2   1/1   Running   0     9s    10.42.2.8    ip-10-204-10-150   <none>   <none>
+campus-app-56955f869b-jl78x   1/1   Running   0     22m   10.42.1.10   ip-10-204-11-60    <none>   <none>
+
