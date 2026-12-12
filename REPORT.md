@@ -556,6 +556,7 @@ stay enabled for the rest of the code. Screenshots:
 - [ci-01-failed-ruff.png](evidence/ci-01-failed-ruff.png): the failing ruff step; the later steps were skipped;
 - [ci-01b-failed-run-summary.png](evidence/ci-01b-failed-run-summary.png): run #2, Failure;
 - [ci-02-green.png](evidence/ci-02-green.png): runs #3 and #4 green after the fix.
+- [ci-12-actions-history.png](evidence/ci-12-actions-history.png): run history (#1-#13): one red run (#2, ruff, fixed in #3), then all green, incl. #13, the first run of the full step 6 pipeline (push/deploy skipped: `DEPLOY_ENABLED` not set).
 
 ### Full pipeline (code written in step 6; deploy part NOT yet run live)
 Workflow: [.github/workflows/ci.yml](.github/workflows/ci.yml). Decision and trade-offs:
