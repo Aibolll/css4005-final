@@ -79,18 +79,18 @@
   aws kms describe-key --key-id alias/ci-aibol-amantai-2384 --query "KeyMetadata.{Id:KeyId,State:KeyState,Manager:KeyManager}" --output table
   aws kms get-key-rotation-status --key-id alias/ci-aibol-amantai-2384
   ```
-- [ ] `sec-03-outputs-no-secrets.txt`: в outputs только имена и ARN:
+- [x] (2026-12-12) `sec-03-outputs-no-secrets.txt`: в outputs только имена и ARN:
   ```
   terraform output secret_names
   terraform output | Select-String -Pattern "password|result"   # пустой вывод = OK
   ```
-- [ ] `sec-04-no-iam-resources.txt`: в коде нет IAM-ресурсов (лаба запрещает):
+- [x] (2026-12-12) `sec-04-no-iam-resources.txt`: в коде нет IAM-ресурсов (лаба запрещает):
   ```
   git grep -nE "resource \"aws_iam_(role|user|policy|instance_profile)" -- terraform/   # пустой вывод = OK
   ```
 - [ ] `sec-05-labrole.png`: **скриншот** IAM → Roles → LabRole (показать, что роль общая и широкая = gap; рядом `docs/iam/*.json`)
-- [~] DB-ноды: права `-r-------- postgres` видны в `db-03-status-primary.txt` (раздел «secret files»). Осталось для k3s (шаг 4): `sec-06-file-perms.txt`: через SSM на ноде `ls -l /run/secrets/` → `-r-------- ... app`
-- [ ] (шаг CI) gitleaks на всей истории: зелёный прогон
+- [x] DB-ноды: права `-r-------- postgres` видны в `db-03-status-primary.txt` (раздел «secret files»). Поды k3s: снято как `k8s-08-secret.txt` (2026-12-12): файлы в `/run/secrets/campus`, `-r--r----- root app`, в env только `*_FILE`
+- [x] (шаг CI) gitleaks на всей истории: зелёный в CI-прогоне #16 (2026-12-12); скриншот лога — пункт `ci-05` (ещё не загружен)
 
 ## R6 / §6 Storage (модуль storage)
 
@@ -106,18 +106,18 @@
   ```
   aws s3api get-bucket-lifecycle-configuration --bucket ci-aibol-amantai-2384-files > ..\evidence\st-02-lifecycle.json
   ```
-- [ ] `st-03-public-denied.txt`: анонимный доступ запрещён:
+- [x] (2026-12-12) `st-03-public-denied.txt`: анонимный доступ запрещён (403):
   ```
   echo test > t.txt; aws s3 cp t.txt s3://ci-aibol-amantai-2384-files/items/t.txt
   curl -s -o NUL -w "%{http_code}" https://ci-aibol-amantai-2384-files.s3.amazonaws.com/items/t.txt   # ожидаем 403
   ```
-- [ ] `st-04-http-denied.txt`: запрос по HTTP (без TLS) отклоняется bucket policy:
+- [x] (2026-12-12) `st-04-http-denied.txt`: запрос по HTTP (без TLS) отклоняется bucket policy (explicit deny):
   ```
   aws s3 ls s3://ci-aibol-amantai-2384-files --endpoint-url http://s3.us-east-1.amazonaws.com   # ожидаем AccessDenied
   ```
-- [ ] `st-05-versions.txt`: загрузить t.txt два раза → `aws s3api list-object-versions --bucket ci-aibol-amantai-2384-files --prefix items/t.txt` (видны 2 версии)
+- [x] (2026-12-12) `st-05-versions.txt`: загрузить t.txt два раза → `aws s3api list-object-versions --bucket ci-aibol-amantai-2384-files --prefix items/t.txt` (видны 2 версии)
 - [x] `st-06-bucket.png` (+ `st-07`…`st-09`): **скриншот** S3 → бакет → вкладки Properties (Versioning, Encryption) и Permissions (Block public access)
-- [ ] (после изменения приложения) `st-07-presigned.txt`: presigned URL работает (200), после истечения срока → 403 `Request has expired`
+- [ ] (после изменения приложения) `st-07-presigned.txt` (= `k8s-11-presigned.txt` ниже): presigned URL работает (200), после истечения срока → 403 `Request has expired`. **В сессии 4 не снято**
 
 ## R7 / §7 Self-hosted database (модуль database)
 
@@ -142,7 +142,7 @@ Bootstrap занимает ~5–8 минут после `apply`. Прогрес�
 - [x] (2026-12-09, файл `db-05-demo.txt`) `db-05-roles-and-policy.txt`: на primary `sudo /usr/local/lib/campus-db/db-demo.sh`. Ожидаем:
   - app_rw: INSERT OK, `CREATE TABLE` → *permission denied for schema public*, `DROP TABLE` → *must be owner*
   - app_ro: SELECT OK, INSERT → *read-only transaction*, в READ WRITE → *permission denied for table items*
-  - credcheck: `Short1Abc`, `Abcdefghij12`, `studentstartups2384` → ERROR; `StudentStartups2384` (без символа) → CREATE ROLE
+  - credcheck: 9 и 12 символов, 19 без заглавных → ERROR; 19 без символа → CREATE ROLE
 - [x] (2026-12-09, файл `db-09-replication-proof.txt`) `db-06-replication-proof.txt`: строка, вставленная на primary (db-demo.sh), видна на replica:
   `sudo -u postgres psql -d campus -c "select id,title from items order by id desc limit 3"` на replica
 - [x] (2026-12-09, файл `db-06-backup-snapshot-run.txt`) `db-07-backups.txt`: через 15+ минут после bootstrap:
@@ -155,14 +155,15 @@ Bootstrap занимает ~5–8 минут после `apply`. Прогрес�
   aws ec2 describe-snapshots --owner-ids self --filters Name=tag:Project,Values=ci-aibol-amantai-2384 --query "sort_by(Snapshots,&StartTime)[].{Id:SnapshotId,Vol:VolumeId,Start:StartTime,State:State,Name:Tags[?Key=='Name']|[0].Value}" --output table
   ```
 - [x] (2026-12-09, файл `db-08-restore-test.txt`: 3 s, PASS) `db-09-restore-test.txt`: на primary `sudo /usr/local/lib/campus-db/restore-test.sh` → `TOTAL restore time ... RESULT: PASS`
-- [ ] `db-10-failover.txt`: **drill** (время засекаем с момента остановки primary):
+- [ ] `db-10-failover.txt`: **drill** (время засекаем с момента остановки primary). **В сессии 4 не сделан**, следующая сессия:
   1. с ноутбука: `Get-Date; aws ec2 stop-instances --instance-ids <i-primary>`
   2. на replica: `sudo /usr/local/lib/campus-db/failover.sh` (покажет lag = потерю данных, время promote)
   3. после шага k3s: переключить `DB_HOST` приложения и дождаться `/readyz` = 200, затем `Get-Date`
   4. записать RTO (t1 − t0) и RPO (lag) в REPORT §7
 - [x] (2026-12-09, без Reachability Analyzer: `net-11` ноутбук, `net-12` probe-public = BLOCKED, `net-13` probe-app = CONNECTED) `db-11-db-unreachable`: Reachability Analyzer IGW → ENI БД:5432 = not reachable (см. net-12/13)
-- [ ] `db-12-password-ci.png`: скриншот шага CI «Password policy (variant … min 13, symbol not required)» зелёный
-- [ ] После последней сессии: `bash scripts/cleanup-db-snapshots.sh --delete` (снапшоты не удаляются через `terraform destroy`)
+- [ ] `db-12-password-ci.png`: скриншот шага CI «Password policy (variant … min 13, symbol not required)» зелёный (файла нет)
+- [x] (2026-12-12) `db-15-s3-backups-2026-12-12.txt`: 11 dump'ов в S3 (каждые ~15 мин, 18:30–21:00) и 11 снапшотов, снято перед destroy
+- [x] (2026-12-12) после сессии 4: `bash scripts/cleanup-db-snapshots.sh --delete` → 11 удалено, 0 осталось (в конце `destroy-03-teardown-check.txt`). **Повторять после каждой сессии**
 
 ## Пробелы шагов 1–3 (снять в следующую живую сессию, вместе с шагом 4)
 
@@ -173,84 +174,102 @@ Bootstrap занимает ~5–8 минут после `apply`. Прогрес�
   `db-11-s3-backups.png`, `sec-01-secrets-list.png`, `sec-02-kms.png`, `st-06-bucket.png`, `st-07-permissions-console.png`,
   `st-08-properties-console.png`, `st-09-lifecycle-console.png`, `ci-01-failed-ruff.png`, `ci-01b-failed-run-summary.png`,
   `ci-02-green.png`
-- [ ] **`cost-01-lab-counter-2026-12-09.png`: скриншота счётчика расходов лабы среди файлов нет.** Если он есть, положи в `evidence/`;
-  если нет, сними счётчик в начале следующей сессии
-- [ ] `sec-02b-kms-rotation.txt`: на `sec-02-kms.png` не видно ротации. В сессии: `aws kms get-key-rotation-status --key-id alias/ci-aibol-amantai-2384`
-- [ ] `sec-03-outputs-no-secrets.txt` (команда выше в разделе R8)
-- [ ] `sec-04-no-iam-resources.txt`: можно снять **без облака**: `git grep -nE "resource \"aws_iam_" -- terraform/`
-- [ ] `sec-05-labrole.png`: скриншот IAM → Roles → LabRole
-- [ ] `st-03-public-denied.txt`, `st-04-http-denied.txt`, `st-05-versions.txt`: не сняты (`st-06`…`st-09` скриншоты есть)
+- [x] `cost-01-lab-counter-2026-12-12.png`: счётчик в начале сессии 4 ($0.2 of $50). Скриншота за 2026-12-09 нет.
+  [ ] Счётчик в конце сессии 4 (обновляется с задержкой 8–12 ч): значение вписать в COST_LOG.md
+- [x] (2026-12-12) `sec-02b-kms-rotation.txt`: `KeyRotationEnabled: true`, 365 дней (CLI требует key id, alias не принимает)
+- [x] (2026-12-12) `sec-03-outputs-no-secrets.txt`
+- [x] (2026-12-12) `sec-04-no-iam-resources.txt`
+- [ ] `sec-05-labrole.png`: скриншот IAM → Roles → LabRole (файла нет)
+- [x] (2026-12-12) `st-03-public-denied.txt`, `st-04-http-denied.txt`, `st-05-versions.txt`
 - [ ] `db-14-unattended-upgrades.txt` (номер db-11 занят скриншотом бэкапов): на DB-ноде `systemctl status unattended-upgrades --no-pager; cat /etc/apt/apt.conf.d/20auto-upgrades` (в отчёте сейчас утверждение только по коду)
 - [ ] `db-12-ssh-socket.txt`: **находка**: `ss -tulpn` в `db-03` показывает, что на DB-нодах слушает порт 22 (`ssh.socket` Ubuntu 24.04). SG и NACL его не пропускают, но лучше отключить в bootstrap (`systemctl disable --now ssh.socket ssh.service`) и переснять `ss -tulpn`
 - [x] `ci-01-failed-ruff.png`, `ci-01b-failed-run-summary.png`, `ci-02-green.png`
-- [ ] `db-13-check-password-api.txt` (шаг 4): `curl -sk -X POST https://<alb>/api/admin/check-password -H "content-type: application/json" -d '{"password":"Short1Abc"}'` → `ok: false`; с `StudentStartups2384` → `ok: true`
-- [ ] Чистый замер `terraform apply` всей платформы (в сессии 3 apply шёл частями из-за исправлений, поэтому честного времени нет)
+- [x] (2026-12-12) `db-13-check-password-api.txt`: POST `https://<alb>/api/admin/check-password`, 5 тестовых вводов (9, 12, 19 без заглавных → `ok: false`; 19 без символа и 22 с символом → `ok: true`). Литералы тестовых паролей сюда не пишем: gitleaks ловит строку вида JSON с ключом password
+- [ ] Чистый замер `terraform apply` всей платформы. В сессии 4 apply снова шёл частями (WSL bash в PATH, KMS-баг ASG): `apply-01`…`apply-09`. Честного времени пока нет. Destroy 160 ресурсов = 282 с (`destroy-02`)
 
-## Шаг 4: ECR + k3s + приложение (код готов, вживую не проверялся)
+## Шаг 4: ECR + k3s + приложение (вживую, сессия 4, 2026-12-12)
+
+Найдено и исправлено вживую (коммит `775de70`): KMS key policy для `AWSServiceRoleForAutoScaling`
+(`apply-04`, `apply-06`, `apply-07`, скриншот `k8s-asg-kms-error.png`) и `envsubst` для namespace в `deploy.sh`
+(`k8s-05a-deploy-failed-namespace.txt`).
 
 Все kubectl-команды выполняются на k3s-сервере через SSM: `aws ssm start-session --target $(terraform output -raw k3s_server_id)`,
 затем `sudo -i`.
-- [ ] `k8s-01-bootstrap.txt`: `tail -n 30 /var/log/campus-k3s-bootstrap.log` на сервере и на одном агенте (`bootstrap finished`)
-- [ ] `k8s-02-nodes.txt`: `kubectl get nodes -o wide -L topology.kubernetes.io/zone`: 1 server + 2 agents, зоны 1a/1b, у сервера taint
+- [x] (2026-12-12) `k8s-01-bootstrap.txt`: `tail -n 30 /var/log/campus-k3s-bootstrap.log` на сервере и на одном агенте (`bootstrap finished`)
+- [x] (2026-12-12) `k8s-02-nodes.txt`: `kubectl get nodes -o wide -L topology.kubernetes.io/zone`: 1 server + 2 agents, зоны 1a/1b, у сервера taint
   (`kubectl describe node <server> | grep Taints`)
-- [ ] `k8s-03-system-pods.txt`: `kubectl get pods -A -o wide`: **ничего в Pending**, coredns/traefik/metrics-server Running
-- [ ] `k8s-04-ecr.png` + `k8s-04-ecr-scan.txt`: репозиторий IMMUTABLE, scan on push: `aws ecr describe-image-scan-findings --repository-name ci-aibol-amantai-2384-app --image-id imageTag=<sha>`
-- [ ] `k8s-05-deploy.txt`: вывод `deploy.sh <sha>` (rollout status OK)
-- [ ] `k8s-06-workload.txt`: `kubectl -n campus get deploy,rs,pods,svc,ingress,hpa,pdb -o wide`: поды на агентах в **разных зонах**
-- [ ] `k8s-07-pod-security.txt`: `kubectl -n campus get pod <pod> -o jsonpath='{.spec.securityContext}{.spec.containers[0].securityContext}'` + `kubectl -n campus exec <pod> -- id` (uid=10001)
-- [ ] `k8s-08-secret.txt`: `kubectl -n campus get secret campus-app-secrets -o jsonpath='{.data}' | jq 'keys'` (только ключи, **без значений**), `kubectl -n campus exec <pod> -- ls -l /run/secrets/campus`
-- [ ] `k8s-09-rollout-history.txt`: два деплоя (2 SHA) → `kubectl -n campus rollout history deploy/campus-app`, затем `rollback.sh` → снова history
-- [ ] `k8s-10-bad-deploy-autorollback.txt`: деплой несуществующего тега (`deploy.sh doesnotexist`) → ImagePullBackOff → `ROLLOUT FAILED -> automatic rollback`, старые поды продолжают работать. Поставь `ROLLOUT_TIMEOUT=90s`, чтобы не ждать 5 минут
-- [ ] `k8s-11-presigned.txt`: `curl -sk https://<alb>/api/items/<id>/attachment/url` → `curl -s -o /dev/null -w "%{http_code}" "<url>"` = 200; через 5+ минут тот же URL = 403 (`Request has expired`)
+- [x] (2026-12-12) `k8s-03-system-pods.txt`: `kubectl get pods -A -o wide`: **ничего в Pending**, coredns/traefik/metrics-server Running
+- [~] `k8s-04-ecr-scan.txt` [x] (0 CRITICAL / 5 HIGH / 2 MEDIUM на amd64-манифесте: Docker пушит OCI index, скан привязан к манифесту, а не к тегу); `k8s-04-ecr.png` [ ] screenshot pending upload.: репозиторий IMMUTABLE, scan on push: `aws ecr describe-image-scan-findings --repository-name ci-aibol-amantai-2384-app --image-id imageTag=<sha>`
+- [x] (2026-12-12) `k8s-05-deploy.txt` (+ неудачная первая попытка `k8s-05a-deploy-failed-namespace.txt`): вывод `deploy.sh <sha>` (rollout status OK)
+- [x] (2026-12-12) `k8s-06-workload.txt`: `kubectl -n campus get deploy,rs,pods,svc,ingress,hpa,pdb -o wide`: поды на агентах в **разных зонах**
+- [x] (2026-12-12) `k8s-07-pod-security.txt`: `kubectl -n campus get pod <pod> -o jsonpath='{.spec.securityContext}{.spec.containers[0].securityContext}'` + `kubectl -n campus exec <pod> -- id` (uid=10001)
+- [x] (2026-12-12) `k8s-08-secret.txt`: `kubectl -n campus get secret campus-app-secrets -o jsonpath='{.data}' | jq 'keys'` (только ключи, **без значений**), `kubectl -n campus exec <pod> -- ls -l /run/secrets/campus`
+- [~] заменено на `ci-07-deploy-log.txt` + `ci-08-rollback-state.txt` (история 1, 3, 4; две SHA + откат). Ручной `rollback.sh` не снят [ ]. Исходный план: `k8s-09-rollout-history.txt`: два деплоя (2 SHA) → `kubectl -n campus rollout history deploy/campus-app`, затем `rollback.sh` → снова history
+- [x] сделано через CI #18 (`image_tag=doesnotexist`, 90s): состояние после отката в `ci-08-rollback-state.txt`. Исходный план: `k8s-10-bad-deploy-autorollback.txt`: деплой несуществующего тега (`deploy.sh doesnotexist`) → ImagePullBackOff → `ROLLOUT FAILED -> automatic rollback`, старые поды продолжают работать. Поставь `ROLLOUT_TIMEOUT=90s`, чтобы не ждать 5 минут
+- [ ] **не снято в сессии 4**: `k8s-11-presigned.txt`: `curl -sk https://<alb>/api/items/<id>/attachment/url` → `curl -s -o /dev/null -w "%{http_code}" "<url>"` = 200; через 5+ минут тот же URL = 403 (`Request has expired`)
 - [ ] `db-12-ssh-socket.txt`: `ss -tlnp | grep ':22' || echo "no ssh listener"` на DB-ноде и k3s-ноде (после фикса в bootstrap)
 
-## Шаг 5: ALB + HTTPS + автоскейлинг + нагрузка (код готов, вживую не проверялся)
+## Шаг 5: ALB + HTTPS + автоскейлинг + нагрузка (вживую, сессия 4, 2026-12-12)
 
-- [ ] `lb-01-target-health.txt`: `aws elbv2 describe-target-health --target-group-arn $(aws elbv2 describe-target-groups --names ci-aibol-amantai-2384-tg --query "TargetGroups[0].TargetGroupArn" --output text)` → оба агента `healthy`
-- [ ] `lb-02-listeners.png`: EC2 → Load Balancers → `ci-aibol-amantai-2384-alb` → Listeners (80 redirect, 443 HTTPS + policy) и вкладка Network mapping (2 зоны)
-- [ ] `lb-03-http-redirect.txt`: `curl -sI http://<alb-dns>/` → `301`, `Location: https://…`
-- [ ] `lb-04-https.txt`: `curl -sk https://<alb-dns>/readyz` → 200; `curl -vk https://<alb-dns>/ 2>&1 | grep -E "SSL connection|subject|issuer|expire"` (TLS 1.3, self-signed)
-- [ ] `lb-05-acm.png`: ACM → Certificates → импортированный сертификат (Type: Imported, домен = ALB DNS)
-- [ ] `lb-06-scaling-policies.txt`: `aws autoscaling describe-policies --auto-scaling-group-name ci-aibol-amantai-2384-asg-k3s-agents` и `kubectl -n campus get hpa campus-app -o yaml | grep -A6 metrics`
-- [ ] Нагрузочный тест (**клип 1–2 мин** + файлы), инструкция в `loadtest/README.md`:
-  - [ ] `load-01-k6-*.txt/json`: k6 summary (p95, error rate)
-  - [ ] `load-02-hpa-watch.txt` + **клип** `kubectl get hpa -w`: REPLICAS 2 → больше → обратно 2
-  - [ ] `load-03-top.txt`: `kubectl top pods -n campus`
-  - [ ] `load-04-nodes.txt` + `load-04-asg-activity.png`: новый агент от target tracking (если CPU > 60 %)
-  - [ ] `load-05-dashboard.png`: CloudWatch dashboard за время теста (requests, p95, 5xx, CPU, pods)
+- [x] `lb-01-target-health.txt`: оба агента `healthy`, health check `/readyz` на 30080
+- [ ] `lb-02-listeners.png`: EC2 → Load Balancers → `ci-aibol-amantai-2384-alb` → Listeners (80 redirect, 443 HTTPS + policy) и Network mapping (2 зоны). Screenshot pending upload
+- [x] `lb-03-http-redirect.txt`: `301`, `Location: https://…:443/`
+- [x] `lb-04-https.txt`: `/readyz` 200, `/info` 200 с `git_sha`, TLSv1.3, self-signed (openssl). Номер студента в `/info` заменён на `<student-id redacted>`
+- [ ] `lb-05-acm.png`: ACM → Certificates → импортированный сертификат. Screenshot pending upload
+- [ ] `lb-06-scaling-policies.txt`: не снято (политика target tracking 60 % есть в коде `alb.tf`)
+- Нагрузочный тест (k6 в Docker, `loadtest/stepped-root.js`, GET /, до 120 VU, 7 мин):
+  - [x] `load-01-k6.txt` + `load-01-k6-summary.json`: 139 369 запросов, 332 req/s, p95 287 мс, 0 % ошибок
+  - [x] `load-02-hpa-watch.txt`: снимки каждые 30 с + события HPA: 2 → 6 за 45 с (19:53:23 → 19:54:08), 6 → 2 в 20:03:53. Клип: снимает студент
+  - [x] `load-03-top.txt`: пик ~160 m на под, агенты 36 % / 44 %
+  - [x] `load-04-nodes.txt`: ASG 2/2 всё время, **scale-out не было** (CPU нод < 60 %, предел — генератор нагрузки с ноутбука). `load-04-asg-activity.png`: screenshot pending upload
+  - [ ] `load-05-dashboard.png`: CloudWatch dashboard за время теста. Screenshot pending upload
+- Self-healing (сессия 4):
+  - [x] `drill-00-pod-delete.txt`: под удалён → 2/2 Ready через 8,6 с (1 × 502)
+  - [x] `drill-01-curl-loop.txt`: 996 запросов, 1,2 % ошибок (5 × 502, 7 таймаутов), макс. пауза 16,4 с
+  - [x] `drill-02-cluster-watch.txt`, `drill-03-asg-tg.txt`, `drill-04-terminate.txt`: агент 1a убит → новая нода Ready + цель healthy через 1 мин 17 с, поды 2/2 в обеих зонах через ≈ 3 мин
+  - [ ] `drill-04-asg-activity.png`, `drill-05-tg-targets.png`: screenshot pending upload
 
-## Шаг 6: CI/CD (код готов, деплой вживую не проверялся)
+## Шаг 6: CI/CD (вживую, сессия 4, 2026-12-12)
 
 Перед сессией: GitHub → Settings → Secrets and variables → Actions:
 - secrets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN` (свежие из AWS Details);
 - variable `DEPLOY_ENABLED=true`.
 
-После destroy: `DEPLOY_ENABLED` удалить. **Скриншот настроек без значений** (видны только имена).
-- [ ] `ci-03-secrets-names.png`: страница Actions secrets/variables (только имена)
-- [ ] `ci-04-green-pipeline.png`: граф run'а: test, terraform, gitleaks, iac-scan → build → deploy, все зелёные
-- [ ] `ci-05-trivy-gitleaks-logs.png`: логи шагов Trivy config / Trivy image (exit 0) и gitleaks (`no leaks found`)
-- [ ] `ci-06-ecr-sha-tag.png`: ECR → `ci-aibol-amantai-2384-app` → Images: tag = полный git SHA, Scan status
-- [ ] `ci-07-deploy-log.txt`: лог шага Deploy (SSM output: `rollout status … successfully rolled out`) + шаг Smoke (`smoke OK`)
-- [ ] `ci-08-blocked-run.png`: run, остановленный гейтом. Например, временная ветка/PR с HIGH-находкой (контейнер с `privileged: true` в k8s/) → `iac-scan` красный, build/deploy skipped. **Ветку потом удалить, в main не мерджить**
-- [ ] `ci-09-auto-rollback.png` + `.txt`: Run workflow → action=deploy, image_tag=`doesnotexist`, rollout_timeout=`90s` → ImagePullBackOff → `ROLLOUT FAILED -> automatic rollback`, run красный, `/info` показывает старый SHA
-- [ ] `ci-10-manual-rollback.png`: Run workflow → action=rollback → `rollout history` до/после
-- [ ] `ci-11-ssm-history.png`: Systems Manager → Run Command → Command history (команды CI)
+После destroy: секреты и `DEPLOY_ENABLED` удалить (в сессии 4 удалены до push прогона #19). **Скриншоты без значений**.
+- [x] `ci-03-secrets-names.png`: страница Actions secrets (только имена)
+- [ ] `ci-04-green-pipeline.png`: граф прогона #16 (все jobs зелёные, rollback skipped). Screenshot pending upload
+- [ ] `ci-05-trivy-gitleaks-logs.png`: логи Trivy config / Trivy image и gitleaks в #16. Screenshot pending upload
+- [ ] `ci-06-ecr-sha-tag.png`: ECR → Images: теги = полные SHA `e792fc7…` и `775de70…`. Screenshot pending upload
+- [x] `ci-07-deploy-log.txt`: деплой #16 со стороны кластера (SSM-команда CI, rollout history rev 2, `/info.git_sha` = `775de70`). Лог шага Deploy/Smoke из GitHub — скриншотом в `ci-04`/`ci-05`
+- [x] `ci-08-rollback-state.txt`: состояние после автоотката #18 (`image_tag=doesnotexist`): история 1, 3, 4; образ `775de70`; старые поды не тронуты
+- [ ] `ci-09-auto-rollback.png`, `ci-09b-auto-rollback-log.png`: красный #18 и лог `ROLLOUT FAILED -> automatic rollback`. Screenshot pending upload
+- [ ] `ci-10-secrets-removed.png`, `ci-10b-variables-removed.png`: секреты и `DEPLOY_ENABLED` удалены. Screenshot pending upload
+- [ ] `ci-11-run19-deploy-skipped.png`: #19 (после destroy) success 1m42s, deploy/rollback skipped. Screenshot pending upload. Что делал build в #19 (был ли push в ECR): TODO(student, step list of build job #19)
+- [ ] Причина отмены прогона #17: TODO(student)
+- [ ] `ci-13-blocked-run.png` (бывший план `ci-08-blocked-run.png`, номер занят): временная ветка с `privileged: true` в k8s/ → `iac-scan` красный, build/deploy skipped. **Ветку потом удалить, в main не мерджить**
+- [ ] `ci-14-manual-rollback.png` (бывший `ci-10-manual-rollback.png`): Run workflow → action=rollback → `rollout history` до/после
+- [ ] `ci-15-ssm-history.png` (бывший `ci-11-ssm-history.png`): Systems Manager → Run Command → Command history
 
-## Шаг 6: мониторинг (код готов, вживую не проверялся)
+## Шаг 6: мониторинг (вживую, сессия 4, 2026-12-12)
 
-- [ ] `mon-01-dashboard.png`: CloudWatch → Dashboards → `ci-aibol-amantai-2384`, время = нагрузочный тест (все 5 рядов)
-- [ ] `mon-02-alarms.txt`: `aws cloudwatch describe-alarms --alarm-name-prefix ci-aibol-amantai-2384 --query "MetricAlarms[].[AlarmName,StateValue,Threshold]" --output table`
-- [ ] `mon-03-alarm-fire-resolve.png` + клип: на сервере `kubectl -n campus delete hpa campus-app && kubectl -n campus scale deploy/campus-app --replicas=0` (HPA иначе сразу вернёт 2 пода), ждать ~3 мин → `unhealthy-targets` и `app-pods-ready-low` = ALARM → `/usr/local/lib/campus-k3s/deploy.sh <sha>` восстанавливает Deployment и HPA → OK. Скриншот истории alarm'а: ALARM → OK
-- [ ] `mon-04-5xx-alarm.png` (по желанию): при 0 подах ALB отдаёт 503, `for i in $(seq 1 200); do curl -sk -o /dev/null https://<alb>/; done` → `5xx-per-minute` ALARM
+- [ ] `mon-01-dashboard.png`: CloudWatch → Dashboards → `ci-aibol-amantai-2384`, время = нагрузочный тест. Screenshot pending upload
+- [x] `mon-02-alarms.txt`: 11 alarm'ов, все `OK`
+- [ ] `mon-03-alarm-fire-resolve.png` + клип: на сервере `kubectl -n campus delete hpa campus-app && kubectl -n campus scale deploy/campus-app --replicas=0`, ждать ~3 мин → `unhealthy-targets` и `app-pods-ready-low` = ALARM → `deploy.sh <sha>` → OK. **Не сделано**
+- [ ] `mon-04-5xx-alarm.png` (по желанию): при 0 подах ALB отдаёт 503 → `5xx-per-minute` ALARM
 - [ ] `mon-05-sns-email.png`: письмо ALARM/OK (если задан `TF_VAR_alert_email` и подписка подтверждена)
-- [ ] `mon-06-log-groups.png`: CloudWatch → Log groups `/ci-aibol-amantai-2384/app` и `/cluster`: retention 14 days, KMS, streams по подам
-- [ ] `mon-07-request-id-query.png`: `curl -sik https://<alb>/api/items | grep -i x-request-id` → Logs Insights → Saved queries → `follow-one-request-id` с этим id → строка запроса (pod, status, duration_ms)
-- [ ] `mon-08-custom-metrics.txt`: `aws cloudwatch list-metrics --namespace CampusPlatform --query "Metrics[].MetricName" | sort -u` + на сервере `journalctl -u k8s-metrics -n 5`
-- [ ] `mon-09-fluent-bit.txt`: `kubectl -n logging get ds,pods -o wide` (по поду на каждой ноде, Running)
-- [ ] `cost-02-budget.txt`: `TF_VAR_alert_email=... terraform apply -var enable_budget=true` → либо бюджет создан (скриншот Budgets), либо AccessDenied → сохранить текст ошибки, отметить в REPORT §12/§13
+- [ ] `mon-06-log-groups.png`: Log groups `/ci-aibol-amantai-2384/app` и `/cluster`. Screenshot pending upload
+- [x] `mon-07-request-id-query.txt` (текстом вместо `.png`): `x-request-id: 5d46e004bd1646a6` → Logs Insights нашёл запрос (GET /api/items, 200, 9,9 мс, под, нода). Скриншот консоли по желанию
+- [x] `mon-08-custom-metrics.txt`: 9 метрик `CampusPlatform` + `k8s-metrics.timer`
+- [x] `mon-09-fluent-bit.txt`: DaemonSet 3/3, по поду на ноду
+- [ ] `cost-02-budget.txt`: `TF_VAR_alert_email=... terraform apply -var enable_budget=true` → бюджет создан или AccessDenied. **Не пробовали**
+
+## Teardown сессии 4
+
+- [x] `destroy-01-plan.txt`, `destroy-02-destroy.txt`: 160 destroyed за 282 с
+- [x] `destroy-03-teardown-check.txt`: ничего не осталось (бакет 404, ECR not found); снапшоты 11 → 0; **KMS-ключ в PendingDeletion до 2026-12-19**
+- [x] COST_LOG.md: сессия 4 (~3,0 ч, ~$0,61)
 
 ## Следующие модули (будут дополнены)
 
-- [ ] R8: только файлы на нодах (см. выше)
-- [ ] Шаг 7: drills (failover БД, restore, отказ зоны/ноды, self-healing), RTO-замеры
-- [ ] Шаг 8: cost, Well-Architected, чистый apply с таймингом
+- [ ] Шаг 7: failover БД (`db-10`), отказ зоны, restore на заполненной БД, presigned URL (`k8s-11`), `db-12-ssh-socket.txt`, `db-14-unattended-upgrades.txt`, blocked run и ручной rollback в CI, alarm fire/resolve
+- [ ] Шаг 8: cost, Well-Architected, чистый apply с таймингом, попытка бюджета
