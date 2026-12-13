@@ -271,6 +271,12 @@ Validation done without a cloud:
   `ip-10-204-10-10` (1a) with taint `CriticalAddonsOnly=true:NoSchedule`, agents in us-east-1a and us-east-1b.
 - [k8s-03-system-pods.txt](evidence/k8s-03-system-pods.txt): coredns, metrics-server, 2 × traefik Running,
   `--field-selector=status.phase=Pending` → *No resources found*.
+- [compute-01-instances-running.png](evidence/compute-01-instances-running.png): EC2 console, running instances of
+  the session.
+- ECR console: [k8s-04-ecr.png](evidence/k8s-04-ecr.png) (repository and images),
+  [k8s-04b-ecr-scan-console.png](evidence/k8s-04b-ecr-scan-console.png) (scan result of the `linux/amd64`
+  manifest), [k8s-04c-ecr-index-no-scan.png](evidence/k8s-04c-ecr-index-no-scan.png) (the OCI index itself has no
+  scan, see §9).
 - [k8s-05-deploy.txt](evidence/k8s-05-deploy.txt): first `deploy.sh e792fc7…`: Secret from Secrets Manager,
   manifests applied, `deployment "campus-app" successfully rolled out` in 21 s.
 - [k8s-06-workload.txt](evidence/k8s-06-workload.txt): Deployment 2/2, one pod per zone (1a / 1b), both
@@ -334,6 +340,10 @@ How the graphs are captured: [loadtest/README.md](loadtest/README.md).
   self-signed, CN = the ALB DNS name, O = the prefix, valid until 2027-01-11 (`Verify return code: 18`, expected,
   ADR-006). The `/info` and `/` pages print `APP_OWNER`, which contains the student ID; it is redacted in the
   evidence files.
+- Console screenshots: [lb-01b-target-group-console.png](evidence/lb-01b-target-group-console.png) (target group),
+  [lb-02-listeners.png](evidence/lb-02-listeners.png) (listeners 80 / 443),
+  [lb-02a-network-mapping.png](evidence/lb-02a-network-mapping.png) (network mapping, 2 zones),
+  [lb-05-acm.png](evidence/lb-05-acm.png) (imported certificate in ACM).
 
 ### Load test (session 4)
 The steady mix script was not used. For a clear HPA test we used
@@ -345,10 +355,11 @@ The steady mix script was not used. For a clear HPA test we used
 | Requests / rate | 139 369 requests, **332 req/s** average | [load-01-k6.txt](evidence/load-01-k6.txt), [load-01-k6-summary.json](evidence/load-01-k6-summary.json) |
 | Latency (client side, incl. ~0.2 s network to us-east-1) | p50 206 ms, **p95 287 ms**, p99 516 ms, max 4.26 s | same |
 | Errors | **0.00 %** (0 of 139 369); both thresholds (errors < 1 %, p95 < 1500 ms) passed | same |
-| HPA | 19:53:23 → 3, 19:53:38 → 4, 19:53:53 → 5, **19:54:08 → 6 (max)**; CPU up to 174 % of request; **20:03:53 → 2** (`All metrics below target`), 5 min 12 s after the load ended = the 300 s window | [load-02-hpa-watch.txt](evidence/load-02-hpa-watch.txt) (30 s snapshots + HPA events) |
+| HPA | 19:53:23 → 3, 19:53:38 → 4, 19:53:53 → 5, **19:54:08 → 6 (max)**; CPU up to 174 % of request; **20:03:53 → 2** (`All metrics below target`), 5 min 12 s after the load ended = the 300 s window | [load-02-hpa-watch.txt](evidence/load-02-hpa-watch.txt) (30 s snapshots + HPA events), [load-05b-hpa-pods.png](evidence/load-05b-hpa-pods.png) |
 | Pod placement | 6 pods, 3 in us-east-1a + 3 in us-east-1b, none Pending | same |
 | Pod / node CPU at peak | ~160 m per pod (limit 500 m); agents **36 % and 44 %** | [load-03-top.txt](evidence/load-03-top.txt) |
-| ASG | **no scale-out**: desired / in service stayed 2 / 2 | [load-04-nodes.txt](evidence/load-04-nodes.txt) |
+| ASG | **no scale-out**: desired / in service stayed 2 / 2 | [load-04-nodes.txt](evidence/load-04-nodes.txt), [load-04-asg-activity.png](evidence/load-04-asg-activity.png) |
+| Dashboard for the test window | CloudWatch dashboard | [load-05-dashboard.png](evidence/load-05-dashboard.png) |
 
 **Honest reading:**
 - The HPA works as designed. It shows more than 100 % because it measures against the 100 m request, and the pod
@@ -380,6 +391,8 @@ every 0.5 s:
 **Client view:** 996 requests, 984 × 200, 5 × 502, 7 × timeout (5 s), so an **error rate of 1.2 %**, all within
 20:46:14-20:47:00. The longest gap between two 200 responses was **16.4 s**. Outside that window the ALB answered
 200 from the pod in us-east-1b. **RTO for an agent failure ≈ 3 min** (target 30 min).
+Console view: [drill-04-asg-activity.png](evidence/drill-04-asg-activity.png) (ASG activity: terminate + launch),
+[drill-05-tg-targets.png](evidence/drill-05-tg-targets.png) (target group targets).
 
 **Why there were errors, and how to remove them:**
 - The 502s: the ASG terminated the instance at once, while the ALB still had requests in flight to it.
@@ -535,7 +548,7 @@ fails with exactly the quoted error.
   19 characters with upper/lower/digit and **no symbol** → `ok: true`; 22 characters with a symbol → `ok: true`.
   The response always reports `min_length: 13, require_symbol: false`. Test password literals are not repeated in
   this report; they are listed in db-13 as `test input: …` lines (the request body format is in its header).
-  CI step screenshot: TODO(student).
+  CI step: [db-12-password-ci.png](evidence/db-12-password-ci.png).
 
 ### Backups and RPO 15 min
 | Layer | Schedule | Where | Retention |
@@ -643,7 +656,12 @@ values); [sec-02-kms.png](evidence/sec-02-kms.png): the customer-managed key `ci
 - No IAM resources in the code: [sec-04-no-iam-resources.txt](evidence/sec-04-no-iam-resources.txt) (`git grep`
   for `resource "aws_iam_(role|user|policy|instance_profile|group)"` → no matches; only `LabRole` /
   `LabInstanceProfile` by name).
-- TODO(student): LabRole console screenshot (`sec-05-labrole.png`).
+- LabRole console screenshot (`sec-05-labrole.png`): **not captured**, because the Learner Lab session was already
+  closed. The role is used by name only (sec-04 above); the policies it should have in a real account are in
+  [docs/iam/k3s-node-policy.json](docs/iam/k3s-node-policy.json) and
+  [docs/iam/db-node-policy.json](docs/iam/db-node-policy.json).
+- The AWS account number visible in console screenshots is not a secret; the Learner Lab account and its
+  credentials are temporary and the lab is closed.
 
 ### Where secrets are NOT
 - Not in git: `terraform.tfvars` has no secrets. Before each commit, the staged files are checked by a pattern
@@ -722,10 +740,10 @@ with `deploy.sh` through SSM (§4, [k8s-05-deploy.txt](evidence/k8s-05-deploy.tx
 
 | Run | Trigger | Result | What it shows | Evidence |
 |---|---|---|---|---|
-| [#16](https://github.com/Aibolll/css4005-final/actions/runs/48990771354) | push `775de70` | **success**, 2 min 31 s | test, terraform, gitleaks, iac-scan → build (Trivy, push tag = full SHA) → deploy (SSM `deploy.sh`, rollout, smoke); rollback skipped. Cluster: rollout history rev 2 = `775de70…`, `/info.git_sha` = `775de70…`, SSM command `ci-aibol-amantai-2384 ci` = Success | [ci-07-deploy-log.txt](evidence/ci-07-deploy-log.txt); `ci-04-green-pipeline.png`, `ci-05-trivy-gitleaks-logs.png`, `ci-06-ecr-sha-tag.png`: screenshot pending upload |
-| #17 | workflow_dispatch | cancelled | TODO(student): why it was cancelled | — |
-| #18 | workflow_dispatch `deploy`, `image_tag=doesnotexist`, `rollout_timeout=90s` | **failure (by design)** | the new ReplicaSet created 1 pod (ImagePullBackOff), `maxUnavailable: 0` kept both old pods serving; after 90 s `deploy.sh` ran `rollout undo`. Afterwards: history `1, 3 (doesnotexist), 4 (775de70)`; Kubernetes renumbers the restored revision 2 as 4; image `775de70…`; the 2 old pods untouched (age 16 min), 1a + 1b; `/info` 200 with `git_sha` `775de70…` | [ci-08-rollback-state.txt](evidence/ci-08-rollback-state.txt); `ci-09-auto-rollback.png`, `ci-09b-auto-rollback-log.png`: screenshot pending upload |
-| [#19](https://github.com/Aibolll/css4005-final/actions/runs/48997908518) | push `65e3f4e` (evidence only, after `terraform destroy`) | **success**, 1 min 42 s | test, terraform, gitleaks, iac-scan, build green; deploy and rollback **skipped**. The AWS secrets and the `DEPLOY_ENABLED` variable had been removed from GitHub before this push, so no deploy was attempted. Not a deploy demonstration (the platform was already destroyed). What the build job did (whether an ECR push step ran or was skipped): TODO(student, step list of build job #19) | `ci-11-run19-deploy-skipped.png`: screenshot pending upload |
+| [#16](https://github.com/Aibolll/css4005-final/actions/runs/48990771354) | push `775de70` | **success**, 2 min 31 s | test, terraform, gitleaks, iac-scan → build (Trivy, push tag = full SHA) → deploy (SSM `deploy.sh`, rollout, smoke); rollback skipped. Cluster: rollout history rev 2 = `775de70…`, `/info.git_sha` = `775de70…`, SSM command `ci-aibol-amantai-2384 ci` = Success | [ci-07-deploy-log.txt](evidence/ci-07-deploy-log.txt); [ci-04-green-pipeline.png](evidence/ci-04-green-pipeline.png), [ci-04b-deploy-steps.png](evidence/ci-04b-deploy-steps.png), [ci-05-trivy-gitleaks-logs.png](evidence/ci-05-trivy-gitleaks-logs.png), [ci-05a-build-steps.png](evidence/ci-05a-build-steps.png), [ci-05b-iac-scan-steps.png](evidence/ci-05b-iac-scan-steps.png), [ci-06-ecr-sha-tag.png](evidence/ci-06-ecr-sha-tag.png), [ci-06b-ecr-first-push.png](evidence/ci-06b-ecr-first-push.png) |
+| #17 | workflow_dispatch | cancelled | Cancelled manually by the student (workflow_dispatch started by mistake) | — |
+| #18 | workflow_dispatch `deploy`, `image_tag=doesnotexist`, `rollout_timeout=90s` | **failure (by design)** | the new ReplicaSet created 1 pod (ImagePullBackOff), `maxUnavailable: 0` kept both old pods serving; after 90 s `deploy.sh` ran `rollout undo`. Afterwards: history `1, 3 (doesnotexist), 4 (775de70)`; Kubernetes renumbers the restored revision 2 as 4; image `775de70…`; the 2 old pods untouched (age 16 min), 1a + 1b; `/info` 200 with `git_sha` `775de70…` | [ci-08-rollback-state.txt](evidence/ci-08-rollback-state.txt); [ci-09-auto-rollback.png](evidence/ci-09-auto-rollback.png), [ci-09b-auto-rollback-log.png](evidence/ci-09b-auto-rollback-log.png), [ci-09c-auto-rollback-start.png](evidence/ci-09c-auto-rollback-start.png) |
+| [#19](https://github.com/Aibolll/css4005-final/actions/runs/48997908518) | push `65e3f4e` (evidence only, after `terraform destroy`) | **success**, 1 min 42 s | test, terraform, gitleaks, iac-scan, build green; deploy and rollback **skipped**. The AWS secrets and the `DEPLOY_ENABLED` variable had been removed from GitHub before this push, so no deploy was attempted. Not a deploy demonstration (the platform was already destroyed). build: checkout, tag calculation, image build and Trivy image gate (HIGH/CRITICAL) passed; the AWS credentials and Push to ECR steps were skipped (AWS secrets had been removed before the push); deploy and rollback were skipped. | [ci-11-run19-deploy-skipped.png](evidence/ci-11-run19-deploy-skipped.png); [ci-11b-run19-build-skipped.png](evidence/ci-11b-run19-build-skipped.png) |
 
 The ECR scan on push needs a note: the laptop's Docker 29 pushes an **OCI image index** (image + provenance
 attestation). BASIC scanning does not scan an index, so the scan exists on the `linux/amd64` manifest inside it,
@@ -734,8 +752,9 @@ not on the tag ([k8s-04-ecr-scan.txt](evidence/k8s-04-ecr-scan.txt)): **0 CRITIC
 
 Not done yet: a run that a gate blocked (e.g. a branch with `privileged: true` → `iac-scan` red) and a manual
 `action=rollback` run: TODO(шаг 7). After the session the three AWS secrets and the `DEPLOY_ENABLED` variable were
-removed from GitHub (before the push of run #19): `ci-10-secrets-removed.png`, `ci-10b-variables-removed.png`:
-screenshot pending upload.
+removed from GitHub (before the push of run #19): [ci-10-secrets-removed.png](evidence/ci-10-secrets-removed.png),
+[ci-10b-variables-removed.png](evidence/ci-10b-variables-removed.png). Run history after session 4:
+[ci-12-run-history.png](evidence/ci-12-run-history.png).
 
 ## 10. Security checks: findings table
 Steps 1-6 (local scans, CI runs and the live session 4). Rows marked TODO are still open.
@@ -758,7 +777,7 @@ cannot be fixed by us, and blocking on it would block every deploy; it is report
 | IaC: KSV-0109 (HIGH) | Trivy config | `k8s/10-configmap.yaml`: "ConfigMap stores secrets" on keys `PASSWORD_MIN_LENGTH` / `PASSWORD_REQUIRE_SYMBOL` | n/a (false positive) | **accepted** (`.trivyignore`): policy values 13 / false, not secrets; real secrets are a Secret from Secrets Manager; the app reads exactly these env names |
 | IaC: AWS-0053 (HIGH) | Trivy config | `terraform/modules/compute/alb.tf`: "Load balancer is exposed publicly" | low | **accepted** (`.trivyignore`), design: the ALB is the only public entry (assignment: LB on 80/443); :80 → 301, the ALB reaches nodes only on NodePort 30080 |
 | IaC: AWS-0131 (HIGH) | Trivy config | `terraform/modules/database/main.tf`: "Root block device is not encrypted" | n/a (false positive) | **accepted** (`.trivyignore`): the root disk comes from the launch template with `encrypted = true` + our KMS key; Trivy does not follow the template; live proof `evidence/db-02-volumes.txt`; not duplicated on the instance because that can force replacement of a running DB node |
-| IaC scan | Trivy 0.77.0 config (local, 2026-12-11) / Checkov | Terraform + k8s + Dockerfile (incl. step 6 monitoring + `k8s/logging`): 0 CRITICAL, 3 HIGH (the three rows above), all accepted; with `.trivyignore` the gate exits 0 ([sec-07-trivy-config-local.txt](evidence/sec-07-trivy-config-local.txt)). **Known gap**: with no `aws_s3_bucket` resource (ADR-004), the S3 bucket checks do not evaluate the bucket; the settings are proven by the API evidence instead (§6) | n/a | **pass**; CI run: Trivy config gate green in #16; Checkov summary: TODO(student, from the iac-scan job log) |
+| IaC scan | Trivy 0.77.0 config (local, 2026-12-11) / Checkov | Terraform + k8s + Dockerfile (incl. step 6 monitoring + `k8s/logging`): 0 CRITICAL, 3 HIGH (the three rows above), all accepted; with `.trivyignore` the gate exits 0 ([sec-07-trivy-config-local.txt](evidence/sec-07-trivy-config-local.txt)). **Known gap**: with no `aws_s3_bucket` resource (ADR-004), the S3 bucket checks do not evaluate the bucket; the settings are proven by the API evidence instead (§6) | n/a | **pass**; CI run: Trivy config gate green in #16. Checkov (report-only, soft-fail): 15 failed checks in the visible part of the job log; Passed/Skipped totals not captured. Accepted findings: CKV2_AWS_5 (4: 3 in network: alb, app, db; 1 in netprobe: probe_public, a module that is off by default. Security groups are created in the network module and attached in compute/database, Checkov does not follow cross-module use); CKV2_AWS_57 (6, Secrets Manager rotation needs a Lambda and DB access, not feasible in Learner Lab, passwords are rotated manually); CKV2_AWS_28 (1, no WAF, $15 budget); CKV2_AWS_11 (1, no VPC flow logs, cost and Learner Lab limits); CKV2_AWS_41 (2, DB instances: `aws_instance.db` (modules/database/main.tf, lines 119-148) has no `iam_instance_profile` argument of its own; it gets the profile from its launch template, `iam_instance_profile { name = var.instance_profile_name }` (lines 72-74, = `LabInstanceProfile`). Checkov does not follow the launch template, so this is a false positive); CKV2_AWS_15 (1, the agent ASG uses `health_check_type = "EC2"` with a 300 s grace period (modules/compute/k3s.tf, line 120), on purpose: an ELB health check would replace healthy nodes when `/readyz` fails for app reasons such as the DB being down, so node health is EC2 status and app health is the target group + Kubernetes probes). Trivy config is the blocking gate; Checkov is not. Evidence: [ci-05c-checkov-report.png](evidence/ci-05c-checkov-report.png) |
 | IaC: fluent-bit DaemonSet (below gate) | Trivy config | `k8s/logging/30-daemonset.yaml`: KSV-0012 / KSV-0023 / KSV-0125 (MEDIUM: runs as root, hostPath, registry not in Trivy's trusted list), KSV-0020 / 0021 / 0105 (LOW: uid/gid) | medium | **accepted** (below the HIGH gate, not in `.trivyignore`): reading root-owned container logs on the node needs root + hostPath `/var/log` (read-only); no capabilities, no privilege escalation, read-only image FS, own `privileged` namespace; image from the official fluent-bit registry, pinned tag |
 | Code lint (security rules) | ruff (bandit S6xx) | S603/S607: subprocess call in `lab_bucket.py` | low | **accepted** with a per-line `noqa` + reason; CI run 48358026359 |
 | Password policy | DB + app + CI test | DB rejects 9 and 12 characters and no upper-case; accepts 19 characters without a symbol ([db-05-demo.txt](evidence/db-05-demo.txt)); CI test step; live app endpoint ([db-13-check-password-api.txt](evidence/db-13-check-password-api.txt)) | n/a | **pass** |
@@ -865,8 +884,17 @@ deny it. Not tried yet: TODO(шаг 8); if denied, document it here and in §13.
   log streams in `/ci-aibol-amantai-2384/cluster`. `kubectl apply` printed a Pod Security warning for its hostPath
   volumes (namespace `logging`); this is expected and accepted in §10.
 
+Console screenshots:
+- dashboards: [mon-01-dashboard.png](evidence/mon-01-dashboard.png),
+  [mon-01b-dashboard-db.png](evidence/mon-01b-dashboard-db.png), and the load-test window
+  [load-05-dashboard.png](evidence/load-05-dashboard.png);
+- alarms: [mon-02b-alarms-console.png](evidence/mon-02b-alarms-console.png); SNS topic:
+  [mon-05-sns-topic.png](evidence/mon-05-sns-topic.png);
+- log groups: [mon-06-log-groups.png](evidence/mon-06-log-groups.png);
+- Logs Insights: [mon-07-logs-insights.png](evidence/mon-07-logs-insights.png),
+  [mon-07b-logs-insights-like.png](evidence/mon-07b-logs-insights-like.png).
+
 Still TODO:
-- dashboard screenshot for the load-test window (`mon-01` / `load-05`) and log groups (`mon-06`): TODO(student);
 - one alarm firing and resolving (scale the app to 0 for ~3 min): not done. The node drill produced 12 failed
   requests in under a minute, and no alarm state change was captured: TODO(шаг 7).
 
@@ -889,7 +917,12 @@ Still TODO:
     snapshots, NAT, EIP, VPC, LB, secrets; bucket 404; KMS key `PendingDeletion`;
   - session 4: [destroy-03-teardown-check.txt](evidence/destroy-03-teardown-check.txt): 0 instances, VPC, NAT, EIP,
     LB, ASG, volumes, secrets; bucket 404; ECR `RepositoryNotFoundException`; 11 snapshots deleted with the cleanup
-    script → 0. **The KMS key is left in `PendingDeletion`** until 2026-12-19 (AWS minimum waiting period of
+    script → 0. Console screenshots: [destroy-04-ec2-empty.png](evidence/destroy-04-ec2-empty.png),
+    [destroy-04b-ec2-terminated.png](evidence/destroy-04b-ec2-terminated.png),
+    [destroy-05-alb-empty.png](evidence/destroy-05-alb-empty.png),
+    [destroy-06-vpc-only-default.png](evidence/destroy-06-vpc-only-default.png),
+    [destroy-07-nat-deleted.png](evidence/destroy-07-nat-deleted.png),
+    [destroy-08-snapshots-empty.png](evidence/destroy-08-snapshots-empty.png). **The KMS key is left in `PendingDeletion`** until 2026-12-19 (AWS minimum waiting period of
     7 days; it cannot be deleted at once). See the KMS warning in COST_LOG.md.
 
 ## 14. Reflection
@@ -933,13 +966,13 @@ Still TODO:
 | 2.3 ADRs | 8 written | ADR-005…008 confirmed live in session 4; add the KMS key policy lesson to ADR-005 (step 9) |
 | 3 Networking | **done** | none |
 | 4 Compute / k8s | **done** (live, session 4) | ssh.socket live re-check (db-12), unattended-upgrades proof, zone failure (step 7) |
-| 5 LB / autoscaling | **done** (live) | ASG scale-out under load not demonstrated (load generator limit, explained); screenshots lb-02, lb-05, load-04, load-05 (student) |
+| 5 LB / autoscaling | **done** (live) | ASG scale-out under load not demonstrated (load generator limit, explained) |
 | 6 Storage | mostly done | presigned URL live check (k8s-11) |
-| 7 Database | mostly done | **failover drill** (step 7), seeded restore timing, CI step screenshot |
-| 8 Identity / secrets | mostly done | LabRole screenshot (sec-05) |
-| 9 CI/CD | mostly done (live) | blocked-by-gate run, manual rollback run, screenshots ci-04…ci-06, ci-09, reason for #17 |
-| 10 Findings | mostly done | Checkov summary, the 5 ECR HIGH IDs vs Trivy |
+| 7 Database | mostly done | **failover drill** (step 7), seeded restore timing |
+| 8 Identity / secrets | mostly done | LabRole screenshot not captured (lab session closed); docs/iam JSON instead |
+| 9 CI/CD | mostly done (live) | blocked-by-gate run, manual rollback run |
+| 10 Findings | mostly done | the 5 ECR HIGH IDs vs Trivy; Checkov Passed/Skipped totals not captured |
 | 11 IaC | partial | clean apply timing (step 8) |
-| 12 Monitoring | mostly done (live) | dashboard + log-group screenshots, alarm fire/resolve, budget attempt |
+| 12 Monitoring | mostly done (live) | alarm fire/resolve, budget attempt |
 | 13 HA / WA / cost | partial | zone + DB drills, WA paragraphs, calculator estimate, end-of-session lab counter |
 | 14 Reflection | questions only | written by the student |
