@@ -1,16 +1,8 @@
 # CSS4005 Final Project Report: ci-aibol-amantai-2384
 
-> Built from REPORT_TEMPLATE. Every claim links to a file in this repo or to an
-> evidence item in `evidence/` (see EVIDENCE_TODO.md). Sections marked TODO are filled
-> in as each module is finished.
->
-> **Working status (remove before submission).** Done and evidenced live: steps 1-3 (network, security + storage,
-> database; session 3, 2026-12-09) and steps 4-6 (k3s + workload, ALB/HTTPS + load test, CI/CD + monitoring;
-> session 4, 2026-12-12), plus the pod-delete and node-failure drills of step 7. Each session ended with
-> `terraform destroy`. Markers `TODO(шаг N)` refer to what is left:
-> шаг 7 = DB failover drill, zone failure, seeded restore; шаг 8 = cost, Well-Architected, final clean
-> apply/destroy timing; шаг 9 = final report polish. `TODO(student)` = only the student can provide it.
-> The section-by-section status table is at the end of this file.
+> Built from REPORT_TEMPLATE. Every claim links to a file in this repo or to an evidence item in `evidence/`
+> (checklist: EVIDENCE_TODO.md). The platform was built and evidenced live in sessions 3 (2026-12-09) and 4
+> (2026-12-12); each session ended with `terraform destroy`. Items that were not done live are stated as such.
 
 ## 0. Cover
 
@@ -21,7 +13,7 @@
 | Track | AWS: AWS Academy Learner Lab |
 | Region / zones | `us-east-1`, zones `us-east-1a`, `us-east-1b` |
 | Repository | https://github.com/Aibolll/css4005-final (TODO(student): make sure it is public before submission) |
-| Demo video (if torn down) | TODO(шаг 9) |
+| Demo video (if torn down) | TODO(student): link to the demo video |
 | Submission date | TODO(student) |
 
 ## 1. Variant applied
@@ -1061,26 +1053,3 @@ TODO(student): confirm both in the AWS Pricing Calculator for us-east-1.
 - AI assistant: Claude Code (Anthropic) was used to draft the Terraform modules, the ADR and this report skeleton.
   The student reviewed every file and can explain it.
 
----
-
-## Report status (working table, remove before submission)
-
-| Section | Status | Missing |
-|---|---|---|
-| 0 Cover | partial | stream, public-repo check, submission date, demo video |
-| 1 Variant | **done** (live) | DB failover value in the rto row (step 7); budget attempt (step 8) |
-| 2.1 Diagram | partial | fix labels, drop "WAL", match the final build |
-| 2.2 Shared responsibility | done | none |
-| 2.3 ADRs | 8 written | ADR-005…008 confirmed live in session 4; add the KMS key policy lesson to ADR-005 (step 9) |
-| 3 Networking | **done** | none |
-| 4 Compute / k8s | **done** (live, session 4) | ssh.socket live re-check (db-12), unattended-upgrades proof, zone failure (step 7) |
-| 5 LB / autoscaling | **done** (live) | ASG scale-out under load not demonstrated (load generator limit, explained) |
-| 6 Storage | mostly done | presigned URL live check (k8s-11) |
-| 7 Database | mostly done | **failover drill** (step 7), seeded restore timing |
-| 8 Identity / secrets | mostly done | LabRole screenshot not captured (lab session closed); docs/iam JSON instead |
-| 9 CI/CD | mostly done (live) | blocked-by-gate run, manual rollback run |
-| 10 Findings | mostly done | the 5 ECR HIGH IDs vs Trivy; Checkov Passed/Skipped totals not captured |
-| 11 IaC | partial | clean apply timing (step 8) |
-| 12 Monitoring | mostly done (live) | alarm fire/resolve, budget attempt |
-| 13 HA / WA / cost | partial | zone + DB drills, WA paragraphs, calculator estimate, end-of-session lab counter |
-| 14 Reflection | questions only | written by the student |
