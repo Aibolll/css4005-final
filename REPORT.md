@@ -1042,6 +1042,12 @@ TODO(student): confirm both in the AWS Pricing Calculator for us-east-1.
   wrong or did it need correcting (e.g. bootstrap bugs it wrote and then fixed live)? How did you verify the code
   you can defend orally?
 
+### AI use
+I used Claude (Anthropic) through Claude Code. It drafted and reviewed the Terraform modules, the Kubernetes
+manifests, the CI workflow and the report text, and it ran commands during the live session. I applied the variant
+values and made the architecture decisions, approved every command before it ran, ran the live session myself and
+took the screenshots.
+
 ### Sources and tools
 - k3s networking requirements (inbound ports): https://docs.k3s.io/installation/requirements#networking
 - AWS VPC docs: NACL rules and ephemeral ports; traffic that NACLs and SGs do not filter (Amazon DNS, IMDS, Time Sync).
@@ -1050,6 +1056,7 @@ TODO(student): confirm both in the AWS Pricing Calculator for us-east-1.
 - KodeKloud forum: Terraform `aws_s3_bucket` read blocked by a lab SCP (similar case, `GetAccelerateConfiguration`):
   https://kodekloud.com/community/t/terraform-error-accessdenied-scp-on-s3-getaccelerateconfiguration-in-lab/492667
 - credcheck extension: https://github.com/HexaCluster/credcheck; PostgreSQL apt repository (PGDG): https://wiki.postgresql.org/wiki/Apt
+- k6 load testing tool (Grafana Labs), run in Docker as `grafana/k6`: https://grafana.com/docs/k6/latest/
 - AI assistant: Claude Code (Anthropic) was used to draft the Terraform modules, the ADR and this report skeleton.
   The student reviewed every file and can explain it.
 
