@@ -1025,22 +1025,18 @@ Not in the total, because they depend on traffic or data volume that we did not 
   and Savings Plans or Spot for the agents. None of these were built or tested here.
 
 ## 14. Reflection
-*To be written by the student in their own words. Questions to answer (delete this line and the questions):*
 
-- **The hardest problem and how you solved it.** Candidates from steps 1-3:
-  - the orphaned NAT after an interrupted apply (`terraform import`);
-  - the Learner Lab SCP that broke `aws_s3_bucket` (ADR-004);
-  - bootstrap bugs found only on real VMs (`conf.d`, credcheck table permissions, launch template + fixed IP).
-
-  Which one taught you the most, and why?
-- **What would you do differently / next?** E.g.:
-  - test boot scripts on a single throwaway VM before the full stack;
-  - a seeded DB for a meaningful restore time;
-  - disable `ssh.socket` from the start.
-- **How did you use the AI assistant?** What did you ask it to do, and what did you check yourself? Where was it
-  wrong or did it need correcting (e.g. bootstrap bugs it wrote and then fixed live)? How did you verify the code
-  you can defend orally?
-
+The hardest part was working inside the Learner Lab limits: the Auto Scaling group could not launch a single agent
+until I added a KMS key policy that lets the Auto Scaling service-linked role use our key, the lab's service
+control policy denies `s3:GetBucketObjectLockConfiguration`, so the bucket is created by `lab_bucket.py` instead of
+`aws_s3_bucket` (ADR-004), and every instance has to use the shared, broad `LabRole`. I learned that a streaming
+replica is not a backup: it protects against losing a VM or a zone, while a bad DELETE reaches it within seconds,
+so the 15-minute `pg_dump` and EBS snapshots are what protect the data (ADR-003). I learned to chain security
+groups (ALB → app → DB) instead of opening CIDR ranges, and why the agent ASG uses EC2 health checks: an ELB check
+would replace healthy nodes whenever `/readyz` fails for an app reason such as the database being down. Run #18
+showed that a failed rollout can roll back on its own while the old pods keep serving. Next time I would use VPC
+endpoints instead of the NAT Gateway to cut cost, run the DB failover drill, use a real domain with an ACM
+certificate instead of a self-signed one, and rotate the secrets automatically.
 ### AI use
 I used Claude (Anthropic) through Claude Code. It drafted and reviewed the Terraform modules, the Kubernetes
 manifests, the CI workflow and the report text, and it ran commands during the live session. I applied the variant
