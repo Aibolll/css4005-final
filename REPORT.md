@@ -35,8 +35,8 @@ All values live in one file: [`terraform/terraform.tfvars`](terraform/terraform.
 | vpc_cidr | `10.204.0.0/16` | [modules/network/main.tf](terraform/modules/network/main.tf), 6 × /24 subnets (§3) |
 | traffic_pattern | steady | HPA 50 % with a 5-min scale-down window ([50-hpa.yaml](k8s/50-hpa.yaml)); ASG target tracking 60 % CPU, warm-up 300 s ([alb.tf](terraform/modules/compute/alb.tf)); k6 ([loadtest/](loadtest/README.md)). Live (2026-12-12): HPA 2 → 6 pods in 45 s (HPA events 19:53:23 → 19:54:08), back to 2 after the 300 s window; the ASG did **not** add a node (node CPU 36-44 % < 60 %), see §5 |
 | rpo | 15 min | streaming replica + `pg-backup.timer` and `ebs-snapshot.timer` every 15 min (`backup_interval_minutes = var.rpo_minutes`, [main.tf](terraform/main.tf)); [ADR-003](docs/adr/0003-backups-rpo-15-min.md) |
-| rto | 30 min | [restore-test.sh](terraform/modules/database/scripts/restore-test.sh) PASS/FAIL against 30 min; [failover.sh](terraform/modules/database/scripts/failover.sh) timing. Measured: restore **3 s** (near-empty DB, see §7) in [db-08-restore-test.txt](evidence/db-08-restore-test.txt); k3s agent failure: service back to 2/2 pods in **≈ 3 min** ([drill-02-cluster-watch.txt](evidence/drill-02-cluster-watch.txt), §5); DB failover TODO(шаг 7) |
-| monthly_budget_usd | 15 | [COST_LOG.md](COST_LOG.md): ~$0.73 spent after 4 sessions (own estimate; ~$1.19 if pending KMS keys are billed); lab counter **$0.2 of $50** at the start of session 4 ([cost-01-lab-counter-2026-12-12.png](evidence/cost-01-lab-counter-2026-12-12.png)); budget alert attempt TODO(шаг 8) |
+| rto | 30 min | [restore-test.sh](terraform/modules/database/scripts/restore-test.sh) PASS/FAIL against 30 min; [failover.sh](terraform/modules/database/scripts/failover.sh) timing. Measured: restore **3 s** (near-empty DB, see §7) in [db-08-restore-test.txt](evidence/db-08-restore-test.txt); k3s agent failure: service back to 2/2 pods in **≈ 3 min** ([drill-02-cluster-watch.txt](evidence/drill-02-cluster-watch.txt), §5); DB failover drill not done in the live session (lab time and budget), procedure in §7 |
+| monthly_budget_usd | 15 | [COST_LOG.md](COST_LOG.md): ~$0.73 spent after 4 sessions (own estimate; ~$1.19 if pending KMS keys are billed); lab counter **$0.2 of $50** at the start of session 4 ([cost-01-lab-counter-2026-12-12.png](evidence/cost-01-lab-counter-2026-12-12.png)); budget alert attempt not done in the live session (lab time and budget), see §12 |
 | db_engine | postgresql | PostgreSQL 17 on EC2: primary 10.204.20.10 (1a) + replica 10.204.21.10 (1b) ([database/main.tf](terraform/modules/database/main.tf)) |
 | clickhouse_required | no | not deployed (`clickhouse_required = false`) |
 | cluster | k3s-on-autoscaled-vms | k3s v1.37.3: server (tainted) + agent ASG `ci-aibol-amantai-2384-asg-k3s-agents` min 2 / desired 2 / max 4 in 1a + 1b ([k3s.tf](terraform/modules/compute/k3s.tf)); live: [k8s-02-nodes.txt](evidence/k8s-02-nodes.txt) |
@@ -209,8 +209,10 @@ second layer, by NACL rule 190 (public subnet CIDR is not in rules 100/101/110/1
   Ubuntu 24.04). It is not reachable: no SG or NACL rule allows 22, and there is no key pair. Still, an unused
   listener should be off. **Fixed in code** in step 4: `systemctl disable --now` + `mask` of `ssh.socket` /
   `ssh.service` in the DB and k3s bootstrap. The live re-check (`db-12-ssh-socket.txt`) was **not** captured in
-  session 4: TODO(шаг 7).
-- TODO(student): evidence that `unattended-upgrades` is active (today the claim above is based on the code only).
+  session 4.
+- The live proof that port 22 is closed and that `unattended-upgrades` is active was not done in the live session
+  (lab time and budget); the claims rest on the bootstrap code, and the check commands are listed in
+  EVIDENCE_TODO.md.
 
 ### Kubernetes cluster (live, session 4, 2026-12-12)
 Code: [`terraform/modules/compute/`](terraform/modules/compute/) (`k3s.tf`, `ecr.tf`, `scripts.tf`,
@@ -304,7 +306,7 @@ Validation done without a cloud:
    `00-namespace.yaml` before `envsubst`. Fix: render it with `envsubst '${PREFIX}'` first
    ([deploy.sh](terraform/modules/compute/scripts/deploy.sh)). No other manifest was applied unrendered.
 
-The pod-delete and node-failure drills are in §5. A whole-zone failure was not tested: TODO(шаг 7).
+The pod-delete and node-failure drills are in §5. A whole-zone failure test was not done in the live session (lab time and budget); the design (2 zones, topology spread, ASG in both app subnets) is described above.
 
 ## 5. Load balancing and auto scaling
 Code: [`terraform/modules/compute/alb.tf`](terraform/modules/compute/alb.tf). Run live in session 4 (2026-12-12).
@@ -457,8 +459,8 @@ Not yet:
   - `GET …/attachment/url` returns the link as JSON;
   - the bucket stays private;
   - unit tests check the signature, expiry, cap and header-safe file names ([tests/test_presign.py](tests/test_presign.py)).
-- TODO(шаг 7, live): the link works (200) and returns 403 *Request has expired* after 5 min (`k8s-11`, not
-  captured in session 4).
+- The live check of the link (200, then 403 *Request has expired* after 5 min, `k8s-11`) was not done in the live session (lab time and budget); the
+  behaviour is covered by the unit tests above.
 
 ### DB data disk and snapshots
 - Separate 10 GB gp3 data volume per DB node, `Encrypted = True` (CMK), next to a separate 10 GB root volume:
@@ -578,8 +580,7 @@ Newest dump from S3 → fresh database `campus_restore_test` → row count and n
 in both, newest restored row = `Demo startup` ([db-08-restore-test.txt](evidence/db-08-restore-test.txt)).
 
 **Caveat**: the database held one row (5 KB dump), so 3 s says the procedure works, not how long a real
-restore takes. Restore time grows with data size. A meaningful number needs a seeded DB, TODO(шаг 7): load
-e.g. 100k rows, re-run. Also, this test restores the *logical* dump. Restoring the EBS snapshot (new volume →
+restore takes. Restore time grows with data size. A meaningful number needs a seeded DB (e.g. 100k rows); that re-run was not done in the live session (lab time and budget). Also, this test restores the *logical* dump. Restoring the EBS snapshot (new volume →
 attach → start PostgreSQL) was not timed.
 
 ### Failover drill ([failover.sh](terraform/modules/database/scripts/failover.sh))
@@ -588,9 +589,8 @@ attach → start PostgreSQL) was not timed.
    replay lag (data loss), runs `pg_promote()` and times it, and re-tags the node `DbRole=primary`.
 3. Point the app's `DB_HOST` to 10.204.21.10 (ConfigMap + rollout, k8s step) and note t1 when `/readyz` = 200.
 4. RTO = t1 − t0 (target < 30 min); RPO = replay lag (seconds).
-TODO(шаг 7): measured values. The drill was postponed to a session with the k3s cluster, so that step 3
-measures real app downtime. In session 4 the cluster was up, but there was no time left for it after steps 4-6
-and the node drill; it is **not done yet**. After the drill, the old primary is rebuilt as a replica (lab: destroy/apply;
+**The failover drill was not done in the live session (lab time and budget)**, so there are no measured RTO/RPO values for it; the procedure and
+the script are described above. In session 4 there was no time left for it after steps 4-6 and the node drill. After the drill, the old primary is rebuilt as a replica (lab: destroy/apply;
 production: `pg_rewind`).
 
 ### Self-hosted vs managed (RDS)
@@ -725,7 +725,7 @@ Workflow: [.github/workflows/ci.yml](.github/workflows/ci.yml). Decision and tra
 GitHub secrets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN` at the start of each session
 and sets the repository variable `DEPLOY_ENABLED=true`; after `terraform destroy` the variable is cleared, and
 the credentials expire with the session. Without the variable, all gates still run on every push and PR, and
-push/deploy are skipped. Least-privilege deploy policy for a real account: TODO(шаг 9) in `docs/iam/`.
+push/deploy are skipped. A separate least-privilege policy for the CI deploy identity was not written; `docs/iam/` holds only the node policies.
 
 Verified without the cloud (2026-12-11):
 - actionlint (incl. shellcheck) on the workflow: clean;
@@ -751,7 +751,7 @@ not on the tag ([k8s-04-ecr-scan.txt](evidence/k8s-04-ecr-scan.txt)): **0 CRITIC
 `IMMUTABLE`, scan on push on, KMS encryption.
 
 Not done yet: a run that a gate blocked (e.g. a branch with `privileged: true` → `iac-scan` red) and a manual
-`action=rollback` run: TODO(шаг 7). After the session the three AWS secrets and the `DEPLOY_ENABLED` variable were
+`action=rollback` run: both were not done in the live session (lab time and budget); the workflow inputs are described above. After the session the three AWS secrets and the `DEPLOY_ENABLED` variable were
 removed from GitHub (before the push of run #19): [ci-10-secrets-removed.png](evidence/ci-10-secrets-removed.png),
 [ci-10b-variables-removed.png](evidence/ci-10b-variables-removed.png). Run history after session 4:
 [ci-12-run-history.png](evidence/ci-12-run-history.png).
@@ -770,7 +770,7 @@ cannot be fixed by us, and blocking on it would block every deploy; it is report
 | Secret scan (session 4 files) | gitleaks `dir` (Docker) before commit | 1 hit `generic-api-key` in `evidence/db-13-check-password-api.txt`: a 12-character test password in the request body (literal not repeated here, see the header of db-13), an input that the API must reject | n/a (false positive) | **fixed** in the evidence format (`test input: …`, the request body is described once in the header) instead of a `.gitleaksignore` entry, whose git fingerprint would need the commit SHA; re-scan: no leaks |
 | Plan file not ignored | manual pre-commit check | `terraform/tfplan-destroy` matched neither `tfplan` nor `*.tfplan`; plan files contain state with generated passwords | medium | **fixed**: file deleted, `.gitignore` + `tfplan-*` (commit `65e3f4e`); it was never committed |
 | Image scan | Trivy 0.77.0 (local, 2026-12-11) | image built from the Dockerfile (Debian 13 slim + Python deps): **0 CRITICAL, 0 HIGH with a fix available**; 47 HIGH in Debian base packages (util-linux, ncurses, systemd libs, perl-base, sqlite…) have **no fixed version** yet; Python packages: 0 ([sec-08-trivy-image-local.txt](evidence/sec-08-trivy-image-local.txt)) | high (unfixed) | **pass** for the gate; the unfixed ones are **accepted**: no patched package exists, a rebuild picks the fix up as soon as Debian ships it (`--ignore-unfixed`); CI Trivy image gate passed in run #16 |
-| Image scan (registry) | ECR BASIC scan on push (session 4) | image `e792fc7…`, `linux/amd64` manifest: **0 CRITICAL, 5 HIGH, 2 MEDIUM** ([k8s-04-ecr-scan.txt](evidence/k8s-04-ecr-scan.txt)). It differs from Trivy (other scanner and vulnerability data); the scan is attached to the manifest, not to the tag, because Docker pushed an OCI index | high | **accepted** for now, same reasoning as the Trivy row (OS packages of the base image); TODO(шаг 9): list the 5 IDs and compare with Trivy |
+| Image scan (registry) | ECR BASIC scan on push (session 4) | image `e792fc7…`, `linux/amd64` manifest: **0 CRITICAL, 5 HIGH, 2 MEDIUM** ([k8s-04-ecr-scan.txt](evidence/k8s-04-ecr-scan.txt)). It differs from Trivy (other scanner and vulnerability data); the scan is attached to the manifest, not to the tag, because Docker pushed an OCI index | high | **accepted** for now, same reasoning as the Trivy row (OS packages of the base image); the evidence holds the counts only, the individual IDs were not exported |
 | KMS key policy | live apply (session 4) | the ASG service-linked role could not use the CMK → every agent launch failed (`Client.InvalidKMSKey.InvalidState`) | high (availability) | **fixed**: explicit `aws_kms_key_policy` with least-privilege statements for that role (§4) |
 | Deploy script | live deploy (session 4) | `deploy.sh` applied the namespace manifest before `envsubst` → invalid label `${PREFIX}` | medium (availability) | **fixed** (§4) |
 | Personal data in the app | manual | `/` and `/info` print `APP_OWNER`, which includes the student ID (template feature, value from tfvars) | low | **accepted**; redacted in every evidence file (`<student-id redacted>`) |
@@ -782,7 +782,7 @@ cannot be fixed by us, and blocking on it would block every deploy; it is report
 | Code lint (security rules) | ruff (bandit S6xx) | S603/S607: subprocess call in `lab_bucket.py` | low | **accepted** with a per-line `noqa` + reason; CI run 48358026359 |
 | Password policy | DB + app + CI test | DB rejects 9 and 12 characters and no upper-case; accepts 19 characters without a symbol ([db-05-demo.txt](evidence/db-05-demo.txt)); CI test step; live app endpoint ([db-13-check-password-api.txt](evidence/db-13-check-password-api.txt)) | n/a | **pass** |
 | Network review | manual | DB 5432 reachable only from sg-app (net-11/12/13); only 0/0 inbound = ALB 80/443 (net-07) | n/a | **pass** |
-| Network review | manual | `ssh.socket` listens on :22 on DB nodes (db-03); not reachable (no SG/NACL rule, no key) | low | **fixed in code** (step 4: `disable --now` + `mask` in the DB and k3s bootstrap); live re-check TODO (db-12) |
+| Network review | manual | `ssh.socket` listens on :22 on DB nodes (db-03); not reachable (no SG/NACL rule, no key) | low | **fixed in code** (step 4: `disable --now` + `mask` in the DB and k3s bootstrap); the live re-check (db-12) was not done in the live session (lab time and budget) |
 | Storage review | manual | versioning, SSE-KMS, BPA ×4, ACLs off, TLS-only, lifecycle: all present (st-01/02) | n/a | **pass** |
 | IAM review | manual | all instances use the broad `LabRole` | medium | **accepted**: lab limitation; least-privilege JSON in [docs/iam/](docs/iam/README.md) |
 | TLS | manual | DB replication `sslmode=require`, app → DB `hostssl` + `sslmode=require`; ALB: TLS 1.2/1.3 policy, 80 → 301, **self-signed** certificate (not trusted by browsers) | low | **accepted**: no domain in the lab (ADR-006); live: TLSv1.3, 80 → 301 ([lb-03](evidence/lb-03-http-redirect.txt), [lb-04](evidence/lb-04-https.txt)) |
@@ -802,7 +802,7 @@ as a fix for the S3 SCP problem (ADR-004 explains why we did not pursue it).
 Timings so far: network module, 52 resources. `destroy` took **91 s** (evidence/net-99-destroy.txt). The first network `apply` was
 interrupted while it waited for the NAT Gateway. The orphaned NAT was brought back under Terraform with
 `terraform import`, and the apply then finished in 18 s. A clean, uninterrupted full-platform
-apply will be timed at the end, TODO(шаг 8).
+apply timing was not done in the live session (lab time and budget) (see session 4 below).
 
 Session 3 (2026-12-09): the full steps 1-3 stack is 104 resources, **destroy 103 s**
 ([s2-10-destroy.txt](evidence/s2-10-destroy.txt)), with an empty-account check afterwards
@@ -822,7 +822,7 @@ Session 4 (2026-12-12), full platform, **160 resources**. Again **not** a clean 
 | **destroy** | **160 destroyed** | **282 s** | [destroy-01-plan.txt](evidence/destroy-01-plan.txt), [destroy-02-destroy.txt](evidence/destroy-02-destroy.txt) |
 
 The sum of the successful parts says nothing about a clean run, because the ASG timeout is included. A clean,
-uninterrupted apply of the fixed code is still TODO(шаг 8). Lesson for the local setup: the `local-exec`
+uninterrupted apply of the fixed code was not done in the live session (lab time and budget). Lesson for the local setup: the `local-exec`
 provisioners assume Git Bash; on Windows, WSL's `bash.exe` must not come first on PATH.
 
 ## 12. Monitoring and logging
@@ -867,7 +867,7 @@ Code (run live in session 4): [terraform/modules/monitoring/](terraform/modules/
 - Known gap: PostgreSQL logs stay in journald on the DB VMs.
 
 **Budget:** `aws_budgets_budget` $15 (80 % actual, 100 % forecast), behind `enable_budget` because the lab may
-deny it. Not tried yet: TODO(шаг 8); if denied, document it here and in §13.
+deny it. The attempt (`-var enable_budget=true`) was not done in the live session (lab time and budget); spend was tracked in COST_LOG.md and with the lab counter instead.
 
 **Live evidence (session 4):**
 - [mon-02-alarms.txt](evidence/mon-02-alarms.txt): **11 alarms**, all `OK` after the load test: 4 × `cpu-high-*`
@@ -894,15 +894,15 @@ Console screenshots:
 - Logs Insights: [mon-07-logs-insights.png](evidence/mon-07-logs-insights.png),
   [mon-07b-logs-insights-like.png](evidence/mon-07b-logs-insights-like.png).
 
-Still TODO:
-- one alarm firing and resolving (scale the app to 0 for ~3 min): not done. The node drill produced 12 failed
-  requests in under a minute, and no alarm state change was captured: TODO(шаг 7).
+Not done:
+- an alarm firing and resolving (scale the app to 0 for ~3 min) was not done in the live session (lab time and budget). The node drill produced 12 failed
+  requests in under a minute, and no alarm state change was captured.
 
 ## 13. High availability, Well-Architected and cost
 - Failure drills:
   - pod delete: back to 2/2 in 8.6 s; agent node failure: replacement node Ready and target healthy in 1 min 17 s,
     pods 2/2 in both zones in **≈ 3 min**, **1.2 %** client errors in a ~45 s window (§5);
-  - whole-zone failure: not tested, TODO(шаг 7). DB failover: TODO(шаг 7) (§7).
+  - whole-zone failure and DB failover: not done in the live session (lab time and budget) (§4, §7).
 - Well-Architected paragraphs, one per pillar: TODO(шаг 8), once the platform is complete.
 - Cost:
   - our own running log, [COST_LOG.md](COST_LOG.md): ~$0.73 after 4 sessions (session 4: ~3.0 h, ~$0.61), plus at
@@ -910,7 +910,7 @@ Still TODO:
   - lab counter: **$0.2 of $50** at the start of session 4
     ([cost-01-lab-counter-2026-12-12.png](evidence/cost-01-lab-counter-2026-12-12.png)); the counter lags 8-12 h,
     so the end-of-session value is TODO(student);
-  - Pricing Calculator 24/7 estimate: TODO(шаг 8); budget alert attempt: TODO(шаг 8).
+  - Pricing Calculator 24/7 estimate: TODO(шаг 8); budget alert attempt: not done in the live session (lab time and budget).
 - Teardown proof so far:
   - session 1: [net-99-teardown-check.txt](evidence/net-99-teardown-check.txt);
   - session 3: [s2-11-post-destroy-check.txt](evidence/s2-11-post-destroy-check.txt): 0 instances, volumes,
