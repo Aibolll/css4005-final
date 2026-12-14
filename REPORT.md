@@ -900,8 +900,9 @@ Not done:
   - our own running log, [COST_LOG.md](COST_LOG.md): ~$0.73 after 4 sessions (session 4: ~3.0 h, ~$0.61), plus at
     worst $0.23 per KMS key pending deletion (2 keys so far → ~$1.19 in the worst case);
   - lab counter: **$0.2 of $50** at the start of session 4
-    ([cost-01-lab-counter-2026-12-12.png](evidence/cost-01-lab-counter-2026-12-12.png)); the counter lags 8-12 h,
-    so the end-of-session value is TODO(student);
+    ([cost-01-lab-counter-2026-12-12.png](evidence/cost-01-lab-counter-2026-12-12.png)). End-of-session counter
+    value not captured: the Learner Lab was no longer accessible; spend is tracked in COST_LOG.md (about $0.73 by
+    our own log);
   - 24/7 estimate: see "Cost estimate for 24/7 operation" below; budget alert attempt: not done in the live session
     (lab time and budget).
 - Teardown proof so far:
