@@ -910,7 +910,8 @@ Not done:
   - lab counter: **$0.2 of $50** at the start of session 4
     ([cost-01-lab-counter-2026-12-12.png](evidence/cost-01-lab-counter-2026-12-12.png)); the counter lags 8-12 h,
     so the end-of-session value is TODO(student);
-  - Pricing Calculator 24/7 estimate: TODO(шаг 8); budget alert attempt: not done in the live session (lab time and budget).
+  - 24/7 estimate: see "Cost estimate for 24/7 operation" below; budget alert attempt: not done in the live session
+    (lab time and budget).
 - Teardown proof so far:
   - session 1: [net-99-teardown-check.txt](evidence/net-99-teardown-check.txt);
   - session 3: [s2-11-post-destroy-check.txt](evidence/s2-11-post-destroy-check.txt): 0 instances, volumes,
@@ -978,6 +979,59 @@ as money. The instance types are small, the HPA returns to 2 pods when the load 
 without limit: backups, noncurrent object versions, snapshots and logs are kept for 14 days
 ([st-02-lifecycle.json](evidence/st-02-lifecycle.json), §12). We did not measure the carbon footprint, and we did
 not try Graviton (ARM) instances.
+
+### Cost estimate for 24/7 operation
+
+**This is an estimate**, not a bill and not an AWS Pricing Calculator export. It takes the resources from the code
+(`terraform.tfvars` and the module defaults) and AWS list prices for us-east-1, on-demand, looked up on 2026-12-14.
+A month is 730 hours. Free tiers are **not** subtracted (the Learner Lab account is not a normal free-tier account).
+
+Resources from the code: 5 × `t3.small` (k3s server, 2 agents at the ASG desired size, DB primary, DB replica);
+100 GB gp3 (server root 20 + agent roots 2 × 20 + DB roots 2 × 10 + DB data disks 2 × 10); 1 NAT Gateway with
+1 Elastic IP; 1 internet-facing ALB in 2 zones; 2 KMS customer-managed keys (security and monitoring modules);
+6 secrets (4 DB roles, app secret key, k3s token); 11 alarms, 9 custom metric names, 1 dashboard; 1 ECR repository.
+
+| Item | Formula | USD / month | Price source |
+|---|---|---|---|
+| EC2 `t3.small` × 5 | 5 × $0.0208/h × 730 h | 75.92 | [DoiT](https://www.doit.com/compute/spot/us-east-1/t3.small), [Holori](https://calculator.holori.com/aws/ec2/t3.small/us-east-1) (us-east-1 Linux on-demand) |
+| EBS gp3, 100 GB | 100 GB × $0.08/GB-month (*) | 8.00 | [AWS EBS pricing](https://aws.amazon.com/ebs/pricing/) (worked example) |
+| NAT Gateway, hours | 1 × $0.045/h × 730 h | 32.85 | [AWS VPC pricing](https://aws.amazon.com/vpc/pricing/), [AWS NAT gateway pricing doc](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html) |
+| Public IPv4 addresses | 3 (NAT EIP + 2 ALB nodes) × $0.005/h × 730 h | 10.95 | [AWS News Blog: public IPv4 charge](https://aws.amazon.com/blogs/aws/new-aws-public-ipv4-address-charge-public-ip-insights/) |
+| ALB, hours | 1 × $0.0225/h × 730 h | 16.43 | [AWS ELB pricing](https://aws.amazon.com/elasticloadbalancing/pricing/) (us-east-1 example) |
+| ALB, capacity units | assumed 1 LCU × $0.008/LCU-h × 730 h | 5.84 | same |
+| KMS keys | 2 × $1/month | 2.00 | [AWS KMS pricing](https://aws.amazon.com/kms/pricing/) |
+| Secrets Manager | 6 × $0.40/month | 2.40 | [AWS Secrets Manager pricing](https://aws.amazon.com/secrets-manager/pricing/) |
+| CloudWatch alarms | 11 × $0.10/month | 1.10 | [AWS CloudWatch pricing](https://aws.amazon.com/cloudwatch/pricing/) |
+| CloudWatch custom metrics | 9 × $0.30/month (each extra dimension value counts as one more metric) | 2.70 | same |
+| CloudWatch dashboard | 1 dashboard, within the 3 free ones | 0.00 | same |
+| ECR storage | ~0.23 GB (2 images × ~116 MB, [ci-06-ecr-sha-tag.png](evidence/ci-06-ecr-sha-tag.png)) × $0.10/GB-month | 0.02 | [AWS ECR pricing](https://aws.amazon.com/ecr/pricing) |
+| **Total, fixed part** | | **≈ 158.21** | |
+
+Not in the total, because they depend on traffic or data volume that we did not measure over a month:
+- NAT data processing: $0.045 per GB through the NAT (image pulls, package updates, AWS API calls) (same sources as
+  the NAT row);
+- CloudWatch Logs ingestion: $0.50 per GB, storage $0.03 per GB-month (CloudWatch pricing page). TODO(student):
+  monthly log volume;
+- EBS snapshots: $0.05 per GB-month (*) of changed blocks; every 15 min with 14-day retention, but the size of the
+  incremental chain was not measured. TODO(student): snapshot storage size;
+- S3 Standard storage for the backups and attachments: the price table did not render on the
+  [AWS S3 pricing](https://aws.amazon.com/s3/pricing/) page, so the rate is **not verified**. The data is small (each
+  dump is a few KB, 14-day lifecycle). TODO(student): S3 Standard price from the Pricing Calculator;
+- KMS and Secrets Manager API requests, and the KMS rotation fee ($1 per key for each of the first two rotations).
+
+(*) The gp3 and snapshot rates come from worked examples on the AWS EBS pricing page that do not name the region.
+TODO(student): confirm both in the AWS Pricing Calculator for us-east-1.
+
+**Comparison:**
+- The fixed part is about **$158 per month**, roughly **10.5 × the $15 variant budget**. The biggest items are EC2
+  (48 %), the NAT Gateway (21 %), the ALB with its capacity units (14 %) and the three public IPv4 addresses (7 %).
+- Per hour that is $158.21 / 730 ≈ **$0.22/h**, close to our own estimate of ~$0.20/h in [COST_LOG.md](COST_LOG.md).
+  So $15 buys about **69 hours** of the full platform.
+- The real spend after four sessions is about **$0.73** (own log; the lab counter lags 8-12 h), because the platform
+  only ran for the evidence sessions and was destroyed after each one.
+- For 24/7 operation within a small budget, the options would be: no NAT Gateway (VPC endpoints for ECR, S3 and SSM,
+  or a NAT instance), fewer and smaller nodes (e.g. the k3s server as a `t3.micro`, one agent outside peak hours),
+  and Savings Plans or Spot for the agents. None of these were built or tested here.
 
 ## 14. Reflection
 *To be written by the student in their own words. Questions to answer (delete this line and the questions):*
