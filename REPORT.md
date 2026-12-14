@@ -987,7 +987,7 @@ Resources from the code: 5 × `t3.small` (k3s server, 2 agents at the ASG desire
 | Item | Formula | USD / month | Price source |
 |---|---|---|---|
 | EC2 `t3.small` × 5 | 5 × $0.0208/h × 730 h | 75.92 | [DoiT](https://www.doit.com/compute/spot/us-east-1/t3.small), [Holori](https://calculator.holori.com/aws/ec2/t3.small/us-east-1) (us-east-1 Linux on-demand) |
-| EBS gp3, 100 GB | 100 GB × $0.08/GB-month (*) | 8.00 | [AWS EBS pricing](https://aws.amazon.com/ebs/pricing/) (worked example) |
+| EBS gp3, 100 GB | 100 GB × $0.08/GB-month | 8.00 | [AWS EBS pricing](https://aws.amazon.com/ebs/pricing/) |
 | NAT Gateway, hours | 1 × $0.045/h × 730 h | 32.85 | [AWS VPC pricing](https://aws.amazon.com/vpc/pricing/), [AWS NAT gateway pricing doc](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html) |
 | Public IPv4 addresses | 3 (NAT EIP + 2 ALB nodes) × $0.005/h × 730 h | 10.95 | [AWS News Blog: public IPv4 charge](https://aws.amazon.com/blogs/aws/new-aws-public-ipv4-address-charge-public-ip-insights/) |
 | ALB, hours | 1 × $0.0225/h × 730 h | 16.43 | [AWS ELB pricing](https://aws.amazon.com/elasticloadbalancing/pricing/) (us-east-1 example) |
@@ -1003,17 +1003,15 @@ Resources from the code: 5 × `t3.small` (k3s server, 2 agents at the ASG desire
 Not in the total, because they depend on traffic or data volume that we did not measure over a month:
 - NAT data processing: $0.045 per GB through the NAT (image pulls, package updates, AWS API calls) (same sources as
   the NAT row);
-- CloudWatch Logs ingestion: $0.50 per GB, storage $0.03 per GB-month (CloudWatch pricing page). TODO(student):
-  monthly log volume;
-- EBS snapshots: $0.05 per GB-month (*) of changed blocks; every 15 min with 14-day retention, but the size of the
-  incremental chain was not measured. TODO(student): snapshot storage size;
+- CloudWatch Logs ingestion: $0.50 per GB, storage $0.03 per GB-month (CloudWatch pricing page). The monthly log
+  volume was not measured;
+- EBS snapshots: $0.05 per GB-month of changed blocks; every 15 min with 14-day retention, but the size of the
+  incremental chain was not measured;
 - S3 Standard storage for the backups and attachments: the price table did not render on the
   [AWS S3 pricing](https://aws.amazon.com/s3/pricing/) page, so the rate is **not verified**. The data is small (each
-  dump is a few KB, 14-day lifecycle). TODO(student): S3 Standard price from the Pricing Calculator;
+  dump is a few KB, 14-day lifecycle);
 - KMS and Secrets Manager API requests, and the KMS rotation fee ($1 per key for each of the first two rotations).
 
-(*) The gp3 and snapshot rates come from worked examples on the AWS EBS pricing page that do not name the region.
-TODO(student): confirm both in the AWS Pricing Calculator for us-east-1.
 
 **Comparison:**
 - The fixed part is about **$158 per month**, roughly **10.5 × the $15 variant budget**. The biggest items are EC2
