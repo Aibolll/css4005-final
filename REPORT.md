@@ -941,7 +941,7 @@ with a NACL as a second layer ([net-08-nacl.txt](evidence/net-08-nacl.txt),
 [net-12-from-public-probe.txt](evidence/net-12-from-public-probe.txt),
 [net-13-from-app-probe.txt](evidence/net-13-from-app-probe.txt)), and only the ALB is public on 80/443
 ([net-07-no-public-inbound.txt](evidence/net-07-no-public-inbound.txt)). There is no SSH
-access (SSM only), secrets live in Secrets Manager under a customer-managed KMS key with rotation enabled
+access (SSM only), secrets live in Secrets Manager under a customer-managed KMS key with automatic key rotation enabled (the secrets themselves are not rotated automatically, see §10 Checkov CKV2_AWS_57)
 ([sec-02b-kms-rotation.txt](evidence/sec-02b-kms-rotation.txt)), and pods read them from read-only files
 ([k8s-08-secret.txt](evidence/k8s-08-secret.txt)). Pods run as non-root with a read-only root filesystem and all
 capabilities dropped ([k8s-07-pod-security.txt](evidence/k8s-07-pod-security.txt)); the ALB serves TLS 1.3
