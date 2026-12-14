@@ -444,7 +444,7 @@ Evidence (session 3, read back from the AWS API after apply):
   - [st-05-versions.txt](evidence/st-05-versions.txt): two uploads of `items/t.txt` → two versions, `IsLatest`
     True / False.
 
-Not yet:
+Not done live:
 - Presigned URLs (code done in step 4, [app/storage.py](app/storage.py)):
   - with `STORAGE_BACKEND=s3`, `GET /api/items/{id}/attachment` answers **307** to a SigV4 presigned S3 URL,
     valid **300 s** (`PRESIGN_EXPIRES_SECONDS`, capped at 3600);
@@ -680,11 +680,11 @@ Automatic rotation needs a Lambda with its own IAM role, which the lab cannot cr
 2. Write the new password to the secret as a new version, `AWSPENDING`, then promote it to `AWSCURRENT`.
 3. Re-run the deploy job: it recreates the k8s Secret, and a rolling restart makes pods reconnect with the new
    credentials while old pods still work.
-4. Once all pods are on the new user, disable the old login. TODO: perform it once (stretch).
+4. Once all pods are on the new user, disable the old login. Not done in the live session (lab time and budget).
 
 ## 9. Containers and CI/CD
-Current CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) = the template's lint + tests, plus a separate step
-**Password policy (variant ci-aibol-amantai-2384 - min 13, symbol not required)**.
+The workflow ([.github/workflows/ci.yml](.github/workflows/ci.yml)) has the stages in the table below; its first
+stages are the template's lint + tests plus a separate Password policy step (variant: min 13, symbol not required).
 
 A real "failed run that a check blocked": the first push of steps 1-3 failed on `ruff check` (bandit rules
 S603/S607, `subprocess.run(["aws", …])` in [lab_bucket.py](terraform/modules/storage/scripts/lab_bucket.py)):
@@ -742,7 +742,7 @@ attestation). BASIC scanning does not scan an index, so the scan exists on the `
 not on the tag ([k8s-04-ecr-scan.txt](evidence/k8s-04-ecr-scan.txt)): **0 CRITICAL, 5 HIGH, 2 MEDIUM**. The repo is
 `IMMUTABLE`, scan on push on, KMS encryption.
 
-Not done yet: a run that a gate blocked (e.g. a branch with `privileged: true` → `iac-scan` red) and a manual
+Not done in the live session: a run that a gate blocked (e.g. a branch with `privileged: true` → `iac-scan` red) and a manual
 `action=rollback` run: both were not done in the live session (lab time and budget); the workflow inputs are described above. After the session the three AWS secrets and the `DEPLOY_ENABLED` variable were
 removed from GitHub (before the push of run #19): [ci-10-secrets-removed.png](evidence/ci-10-secrets-removed.png),
 [ci-10b-variables-removed.png](evidence/ci-10b-variables-removed.png). Run history after session 4:
