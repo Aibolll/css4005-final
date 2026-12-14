@@ -903,7 +903,7 @@ Not done:
   - pod delete: back to 2/2 in 8.6 s; agent node failure: replacement node Ready and target healthy in 1 min 17 s,
     pods 2/2 in both zones in **≈ 3 min**, **1.2 %** client errors in a ~45 s window (§5);
   - whole-zone failure and DB failover: not done in the live session (lab time and budget) (§4, §7).
-- Well-Architected paragraphs, one per pillar: TODO(шаг 8), once the platform is complete.
+- Well-Architected review: see the six pillars below.
 - Cost:
   - our own running log, [COST_LOG.md](COST_LOG.md): ~$0.73 after 4 sessions (session 4: ~3.0 h, ~$0.61), plus at
     worst $0.23 per KMS key pending deletion (2 keys so far → ~$1.19 in the worst case);
@@ -924,6 +924,60 @@ Not done:
     [destroy-07-nat-deleted.png](evidence/destroy-07-nat-deleted.png),
     [destroy-08-snapshots-empty.png](evidence/destroy-08-snapshots-empty.png). **The KMS key is left in `PendingDeletion`** until 2026-12-19 (AWS minimum waiting period of
     7 days; it cannot be deleted at once). See the KMS warning in COST_LOG.md.
+
+### Well-Architected review (six pillars)
+
+**Operational excellence.** The whole platform is Terraform modules plus Kubernetes manifests, so one `apply`
+rebuilds it and one `destroy` removes 160 resources in 282 s ([destroy-02-destroy.txt](evidence/destroy-02-destroy.txt)).
+Every push runs the same gates (test, terraform fmt/validate, gitleaks, IaC scan, build with Trivy), and deploys go
+through `deploy.sh` over SSM with `rollout status` and a smoke test (run #16, [ci-07-deploy-log.txt](evidence/ci-07-deploy-log.txt)).
+A failed rollout rolls back on its own: run #18 with a missing image tag left the old pods serving
+([ci-08-rollback-state.txt](evidence/ci-08-rollback-state.txt)). Two bugs found live in session 4 (the KMS key policy
+for the ASG role and the unrendered namespace in `deploy.sh`) were fixed in code, not by hand (§4). Not shown: a manual
+rollback run and a clean, uninterrupted apply timing.
+
+**Security.** The network has three tiers in two zones; PostgreSQL accepts 5432 only from the app security group,
+with a NACL as a second layer ([net-08-nacl.txt](evidence/net-08-nacl.txt),
+[net-12-from-public-probe.txt](evidence/net-12-from-public-probe.txt),
+[net-13-from-app-probe.txt](evidence/net-13-from-app-probe.txt)), and only the ALB is public on 80/443
+([net-07-no-public-inbound.txt](evidence/net-07-no-public-inbound.txt)). There is no SSH
+access (SSM only), secrets live in Secrets Manager under a customer-managed KMS key with rotation enabled
+([sec-02b-kms-rotation.txt](evidence/sec-02b-kms-rotation.txt)), and pods read them from read-only files
+([k8s-08-secret.txt](evidence/k8s-08-secret.txt)). Pods run as non-root with a read-only root filesystem and all
+capabilities dropped ([k8s-07-pod-security.txt](evidence/k8s-07-pod-security.txt)); the ALB serves TLS 1.3
+([lb-04-https.txt](evidence/lb-04-https.txt)); the password policy (min 13, no symbol required) is enforced in the
+DB and in the app ([db-05-demo.txt](evidence/db-05-demo.txt), [db-13-check-password-api.txt](evidence/db-13-check-password-api.txt)).
+Known gaps: every instance uses the broad `LabRole` (least-privilege JSON in [docs/iam/](docs/iam/README.md)), and the
+certificate is self-signed ([ADR-006](docs/adr/0006-self-signed-tls-acm.md)).
+
+**Reliability.** The app runs in two zones with at least 2 pods, zone topology spread and a PodDisruptionBudget
+([k8s-06-workload.txt](evidence/k8s-06-workload.txt)). A deleted pod came back in 8.6 s, and a terminated agent node
+was replaced by the ASG; pods were 2/2 in both zones again after about 3 min, with 1.2 % failed client requests
+during the switch (§5, [drill-01-curl-loop.txt](evidence/drill-01-curl-loop.txt)). The database has a streaming
+replica in the other zone ([ADR-002](docs/adr/0002-postgresql-async-replication.md)) and backups every ~15 min
+(longest gap between dumps 16 min 8 s, [db-15-s3-backups-2026-12-12.txt](evidence/db-15-s3-backups-2026-12-12.txt));
+a restore test passed in 3 s, but on a one-row database ([db-08-restore-test.txt](evidence/db-08-restore-test.txt)).
+The DB failover drill and a whole-zone failure were not tested, so the 30 min RTO is shown for the app tier only.
+
+**Performance efficiency.** A 7-minute stepped load test from one laptop reached 332 req/s with p95 287 ms and
+0 % errors ([load-01-k6.txt](evidence/load-01-k6.txt)). The HPA (target 50 % CPU) went from 2 to 6 pods in 45 s and
+back to 2 after the 300 s window ([load-02-hpa-watch.txt](evidence/load-02-hpa-watch.txt)). Node scaling (ASG
+target tracking at 60 % CPU) was **not** exercised: the agents peaked at 36-44 % CPU, because the load generator
+was the limit ([load-03-top.txt](evidence/load-03-top.txt), [load-04-nodes.txt](evidence/load-04-nodes.txt)).
+Small `t3.small` instances fit this steady traffic pattern.
+
+**Cost optimization.** The variant cap is $15, so the platform exists only during evidence sessions and is
+destroyed after each one, with a teardown check ([destroy-03-teardown-check.txt](evidence/destroy-03-teardown-check.txt)).
+One NAT Gateway serves both zones ([ADR-001](docs/adr/0001-single-nat-gateway.md)), all instances are `t3.small`,
+and detailed EC2 monitoring is off. Our own log puts the spend at about $0.73 after four sessions
+([COST_LOG.md](COST_LOG.md)); a 24/7 estimate is in the next subsection. The AWS budget alert was not created
+(§12), so spend is tracked by hand and with the lab counter.
+
+**Sustainability.** Resources run only for the hours of a session, which is the biggest saving in energy as well
+as money. The instance types are small, the HPA returns to 2 pods when the load ends, and data does not grow
+without limit: backups, noncurrent object versions, snapshots and logs are kept for 14 days
+([st-02-lifecycle.json](evidence/st-02-lifecycle.json), §12). We did not measure the carbon footprint, and we did
+not try Graviton (ARM) instances.
 
 ## 14. Reflection
 *To be written by the student in their own words. Questions to answer (delete this line and the questions):*
