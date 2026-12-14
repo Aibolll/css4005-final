@@ -749,7 +749,7 @@ removed from GitHub (before the push of run #19): [ci-10-secrets-removed.png](ev
 [ci-12-run-history.png](evidence/ci-12-run-history.png).
 
 ## 10. Security checks: findings table
-Steps 1-6 (local scans, CI runs and the live session 4). Rows marked TODO are still open.
+Sources: local scans, CI runs and the live session 4. Every row has a status; nothing is left open.
 
 **Gate policy (decided 2026-12-11):** Trivy config and Trivy image both run with `--severity HIGH,CRITICAL --exit-code 1`,
 so any HIGH or CRITICAL fails the build. Accepted findings are listed by ID with a reason in [`.trivyignore`](.trivyignore);
