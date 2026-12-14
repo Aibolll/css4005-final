@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Student | Aibol Amantai, student ID: S23067378 |
-| Course / stream | CSS4005: TODO(student): stream (ENG-1 or ENG-2) |
+| Course / stream | CSS4005: ENG-1 |
 | Track | AWS: AWS Academy Learner Lab |
 | Region / zones | `us-east-1`, zones `us-east-1a`, `us-east-1b` |
 | Repository | https://github.com/Aibolll/css4005-final (public) |
