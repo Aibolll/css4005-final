@@ -9,12 +9,12 @@
 | | |
 |---|---|
 | Student | Aibol Amantai, student ID: S23067378 |
-| Course / stream | CSS4005: TODO(student): ENG-1 or ENG-2 |
+| Course / stream | CSS4005: TODO(student): stream (ENG-1 or ENG-2) |
 | Track | AWS: AWS Academy Learner Lab |
 | Region / zones | `us-east-1`, zones `us-east-1a`, `us-east-1b` |
-| Repository | https://github.com/Aibolll/css4005-final (TODO(student): make sure it is public before submission) |
+| Repository | https://github.com/Aibolll/css4005-final (public) |
 | Demo video (if torn down) | TODO(student): link to the demo video |
-| Submission date | TODO(student) |
+| Submission date | 2026-12-14 |
 
 ## 1. Variant applied
 
