@@ -50,13 +50,13 @@ All values live in one file: [`terraform/terraform.tfvars`](terraform/terraform.
 ## 2. Architecture
 
 ### 2.1 Diagram
-![Architecture](docs/architecture.drawio.png)
+![Architecture](docs/architecture.png)
 
-Source: [docs/architecture.drawio](docs/architecture.drawio). The diagram was drawn as the target design before the
-build. TODO(шаг 9):
-- fix the overlapping labels and add the `us-east-1b` zone label;
-- replace the "WAL / dumps" arrow with "pg_dump every 15 min": there is **no** WAL archiving, see ADR-003;
-- re-check it against the final k3s/ALB/monitoring build.
+File: [docs/architecture.png](docs/architecture.png). The diagram shows the final build of session 4: two zones,
+three subnet tiers, the ALB → NodePort 30080 → k3s agents path, PostgreSQL 17 primary + streaming replica, backups
+as `pg_dump` every 15 min plus EBS snapshots (there is **no** WAL archiving, see ADR-003), the CI/CD gates, and the
+managed services (Secrets Manager + KMS, CloudWatch, SNS, SSM, S3, ECR). The budget box says "alert not enabled",
+because the budget resource was not created (§12).
 
 ### 2.2 Shared responsibility
 | Layer | AWS (provider) | Us (this design) |
